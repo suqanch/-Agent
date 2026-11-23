@@ -66,7 +66,8 @@ Use head_limit to cap the number of results returned."""  # ignore: E501
             "pattern": {
                 "type": "string",
                 "description": "The glob pattern to match against "
-                "(e.g., '**/*.py', 'src/**/*.ts')",
+                "(e.g., '**/*.py', 'src/**/*.ts'). Absolute patterns are "
+                "also supported and override path.",
             },
             "path": {
                 "type": "string",
@@ -101,12 +102,17 @@ Use head_limit to cap the number of results returned."""  # ignore: E501
         backend: BackendBase | None = None,
         glob_helper_path: str | None = None,
         middlewares: List[ToolMiddlewareBase] | None = None,
+        *,
+        cwd: str | None = None,
     ) -> None:
         """Initialize the glob tool.
 
         Args:
             middlewares (`List[ToolMiddlewareBase] | None`, optional):
                 Tool middlewares wrapping the tool execution.
+            cwd (`str | None`, optional):
+                Default search directory. Relative paths resolve against it;
+                absolute patterns retain their original meaning.
             backend (`BackendBase | None`, optional):
                 The sandbox backend to use. When ``None``, a
                 :class:`LocalBackend` is created automatically.
@@ -122,6 +128,7 @@ Use head_limit to cap the number of results returned."""  # ignore: E501
 
         super().__init__(middlewares=middlewares)
         self._backend = backend or LocalBackend()
+        self._cwd = cwd
         # When running against the host, invoke the helper with the
         # current interpreter (``sys.executable``) rather than assuming
         # ``python3`` is on PATH.
@@ -204,6 +211,8 @@ Use head_limit to cap the number of results returned."""  # ignore: E501
                 A single suggested rule covering the search directory
         """
         backend_cwd = await self._backend.getcwd()
+        if self._cwd is not None:
+            backend_cwd = self._backend.abspath(self._cwd, cwd=backend_cwd)
         path = tool_input.get("path") or backend_cwd
 
         # Normalize path and build a glob pattern. Glob patterns are
@@ -276,7 +285,21 @@ Use head_limit to cap the number of results returned."""  # ignore: E501
                 is_last=True,
             )
 
-        base_dir = path if path else await self._backend.getcwd()
+        backend_cwd = await self._backend.getcwd()
+        if self._cwd is not None:
+            backend_cwd = self._backend.abspath(self._cwd, cwd=backend_cwd)
+        base_dir = self._backend.abspath(path or backend_cwd, cwd=backend_cwd)
+        effective_pattern = pattern
+        if self._backend.isabs(pattern):
+            # Use the fixed prefix as the search root. Besides honoring an
+            # absolute pattern independently of `path`, this avoids searching
+            # from / and reports the actual directory in empty-result errors.
+            base_dir = self._backend.dirname(pattern)
+            parts = [self._backend.basename(pattern)]
+            while any(char in base_dir for char in "*?"):
+                parts.insert(0, self._backend.basename(base_dir))
+                base_dir = self._backend.dirname(base_dir)
+            effective_pattern = "/".join(parts)
 
         # The base must be an existing directory; a regular file would
         # otherwise be accepted here and fail later with a confusing
@@ -300,7 +323,7 @@ Use head_limit to cap the number of results returned."""  # ignore: E501
         command = [
             python,
             self._glob_helper_path,
-            f"--pattern={pattern}",
+            f"--pattern={effective_pattern}",
             f"--base-dir={base_dir}",
         ]
         result = await self._backend.exec_shell(command, timeout=30.0)
@@ -326,18 +349,33 @@ Use head_limit to cap the number of results returned."""  # ignore: E501
             matches = json.loads(
                 result.stdout.decode("utf-8", errors="replace"),
             )
+            if not isinstance(matches, list) or not all(
+                isinstance(match, str) for match in matches
+            ):
+                raise ValueError("Expected a list of file paths")
         except (json.JSONDecodeError, ValueError):
-            matches = []
+            return ToolChunk(
+                content=[TextBlock(text="Glob helper returned invalid results.")],
+                state=ToolResultState.ERROR,
+                is_last=True,
+            )
 
         if len(matches) == 0:
             return ToolChunk(
                 content=[
                     TextBlock(
-                        text=f"No files found matching pattern: {pattern}",
+                        text=f"No files found matching pattern: {pattern}\n"
+                        f"Search directory: {base_dir}\n"
+                        "Zero files matched; the requested file has not been "
+                        "located and the lookup is not complete. Check the "
+                        "directory and filename against an index, or broaden "
+                        "the pattern. Do not repeat the unchanged call unless "
+                        "the files have changed.",
                     ),
                 ],
-                state=ToolResultState.RUNNING,
+                state=ToolResultState.SUCCESS,
                 is_last=True,
+                metadata={"reason": "no_matches", "match_count": 0},
             )
 
         effective_limit = (
@@ -348,6 +386,18 @@ Use head_limit to cap the number of results returned."""  # ignore: E501
             if effective_limit
             else matches[offset:]
         )
+        if not limited:
+            return ToolChunk(
+                content=[
+                    TextBlock(
+                        text=f"No results on this page: {len(matches)} files "
+                        f"matched, but offset={offset} is past the last result. "
+                        "Use a smaller offset to read the existing matches.",
+                    ),
+                ],
+                state=ToolResultState.SUCCESS,
+                metadata={"match_count": len(matches), "returned_count": 0},
+            )
         output = "\n".join(limited)
         if effective_limit and len(matches) - offset > effective_limit:
             output += (

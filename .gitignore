@@ -166,3 +166,17 @@ yarn-error.log*
 lerna-debug.log*
 
 **/workspaces/
+# Local company credential file
+/OPENAI_API_KEY
+
+# Local automotive baseline results
+/outputs/auto_weekly/
+
+# Local runtime and browser artifacts
+/outputs/
+/tmp/
+/.playwright-cli/
+/.playwright-mcp/
+
+# Local notes containing service credentials
+/模型api.md

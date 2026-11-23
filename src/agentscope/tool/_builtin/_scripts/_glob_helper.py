@@ -161,6 +161,16 @@ def glob_match(pattern: str, base_dir: str) -> list[str]:
         modification time).
     """
     results: list[str] = []
+    if os.path.isabs(pattern):
+        # Start at the literal prefix, including symlinks such as macOS /var.
+        # Walking from / would reject these as intermediate symlinks because
+        # wildcard traversal deliberately uses follow_symlinks=False.
+        base_dir = os.path.dirname(pattern)
+        parts = [os.path.basename(pattern)]
+        while any(char in base_dir for char in "*?"):
+            parts.insert(0, os.path.basename(base_dir))
+            base_dir = os.path.dirname(base_dir)
+        pattern = "/".join(parts)
     parts = [p for p in re.split(r"[\\/]+", pattern) if p and p != "."]
     _match_parts(parts, 0, base_dir, results)
     return results
@@ -192,7 +202,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    if not os.path.isdir(args.base_dir):
+    if not os.path.isdir(args.base_dir) and not os.path.isabs(args.pattern):
         # Empty result for non-existent directory (caller handles
         # the "directory not found" error message).
         json.dump([], sys.stdout)

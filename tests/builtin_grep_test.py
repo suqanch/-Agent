@@ -215,6 +215,10 @@ class GrepToolTest(IsolatedAsyncioTestCase):
         )
 
         self.assertIn("No matches found", chunk.content[0].text)
+        self.assertEqual(chunk.state, ToolResultState.SUCCESS)
+        self.assertEqual(chunk.metadata, {"reason": "no_matches", "match_count": 0})
+        self.assertIn(self.temp_dir, chunk.content[0].text)
+        self.assertIn("Do not repeat the unchanged call", chunk.content[0].text)
 
     async def test_type_filter(self) -> None:
         """Test filtering by file type."""

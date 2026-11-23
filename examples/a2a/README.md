@@ -26,23 +26,44 @@ conversation (`context_id`) and the Task the next message continues
 
   From an AgentScope source checkout, use `uv sync --extra a2a` instead.
 
-- A DashScope API key for the server's model.
+- An OpenAI-compatible model API. This checkout is configured from
+  `模型api.md` using `https://openai.uniin.cn/openapi/v2`.
+
+Model profiles and credentials are stored in `model_config.json.local` next to
+`server.py`. This file is ignored by Git. The default profile is
+`Qwen3-235B-A22B-Private`; the other profiles are `deepseek-V3.2`,
+`Doubao-Seed-2.0-pro`, and `deepseek-v4-flash-czf0`. The DeepSeek V3.2 profile
+maps to API model ID `ep-20251211085253-x6k2c`.
+
+For another checkout, copy `model_config.example.json` to
+`model_config.json.local` and fill in the API key, or set `OPENAI_API_KEY`,
+`OPENAI_BASE_URL`, and `OPENAI_MODEL` in the environment. Environment values
+override the local configuration; `--model` and `--base-url` override the
+corresponding environment values. The default config path is relative to
+`server.py`, so launching from the repository root also works.
+
+`--thinking` sends the selected profile's `thinking.type=enabled` option.
+Timeout defaults to 600 seconds with two model-call retries, matching the
+source configuration. Model vision support is not enabled by this example.
 
 ## Run it
 
-In one terminal:
+Activate the repository virtual environment, then in one terminal:
 
 ```bash
-export DASHSCOPE_API_KEY=sk-...
-python server.py                 # http://127.0.0.1:9999
-python server.py --port 8080 --model qwen3.7-max
+source .venv/bin/activate        # run from the repository root
+python examples/a2a/server.py    # http://127.0.0.1:9999
+# Alternatively:
+python examples/a2a/server.py --port 8080 --model deepseek-V3.2
+python examples/a2a/server.py --model Doubao-Seed-2.0-pro --thinking
 ```
 
 In another:
 
 ```bash
-python client.py
-python client.py --url http://127.0.0.1:8080 --verbosity debug
+source .venv/bin/activate
+python examples/a2a/client.py
+python examples/a2a/client.py --url http://127.0.0.1:8080 --verbosity debug
 ```
 
 Type a message and the reply streams back through A2A artifact chunks. `exit`,

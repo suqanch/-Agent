@@ -41,11 +41,13 @@ dependencies = [
     "rich",
     "shortuuid",
     "python-frontmatter",
+    "python-dotenv",
     "jinja2",
     "aiofiles",
     "tree_sitter",
     "tree_sitter_bash",
     "jsonschema",
+    "sqlglot>=30.27,<31",
     "pypdf",
     # The IANA timezone database, which is absent on Windows and slim images
     "tzdata",
@@ -195,6 +197,10 @@ full = [
 ]
 
 # ------------ Development ------------
+auto-weekly-dev = ["tokenizers>=0.21,<1", "huggingface-hub>=0.30,<2", "PyMySQL>=1.1,<2", "qdrant-client>=1.14,<2", "socksio>=1,<2", "ruff>=0.14,<1", "pyright>=1.1,<2", "coverage>=7,<8"]
+auto-weekly2 = ["openai>=1.0", "python-dotenv>=1", "PyMySQL>=1.1,<2", "markdown-it-py>=3,<5", "socksio>=1,<2"]
+auto-weekly3 = ["agentscope[tui]", "PyMySQL>=1.1,<2", "socksio>=1,<2"]
+auto-weekly4 = ["agentscope[sql]", "aiosqlite>=0.20,<1", "PyMySQL>=1.1,<2", "python-dotenv>=1", "socksio>=1,<2"]
 dev = [
     # Include full dependencies from local package
     "agentscope[full]",

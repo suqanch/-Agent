@@ -132,6 +132,7 @@ class Agent:
         context_config: ContextConfig | None = None,
         react_config: ReActConfig | None = None,
         injection_config: InjectionConfig | None = None,
+        compression_model: ChatModelBase | None = None,
     ) -> None:
         """Initialize the agent class in AgentScope.
 
@@ -141,6 +142,8 @@ class Agent:
             system_prompt (`str`):
                 The agent's system prompt. Additional instructions may be
                 appended to it dynamically during operation.
+            compression_model (`ChatModelBase | None`, optional):
+                Model used only for context summaries. Defaults to model.
             model (`ChatModelBase`):
                 The chat model/llm used for this agent.
             toolkit (`Toolkit | None`, optional):
@@ -172,6 +175,9 @@ class Agent:
         self.name = name
         self._system_prompt = system_prompt
         self.model = model
+        self.compression_model = (
+            compression_model if compression_model is not None else model
+        )
         self.state = state or AgentState()
 
         self.model_config = model_config or ModelConfig()
@@ -623,23 +629,23 @@ class Agent:
             },
         ]
         context_overflow = False
-        estimated_compression_tokens = await self.model.count_tokens(
+        estimated_compression_tokens = await self.compression_model.count_tokens(
             messages,
             compression_tool_schema,
         )
-        if estimated_compression_tokens > self.model.context_size:
+        if estimated_compression_tokens > self.compression_model.context_size:
             logger.warning(
                 "The current context length exceeds the model's context "
                 "length (%d tokens), the compression maybe failed due to "
                 "insufficient reserved context for compression.",
-                self.model.context_size,
+                self.compression_model.context_size,
             )
             context_overflow = True
 
         # Compress the messages
         res = None
         try:
-            res = await self.model.generate_structured_output(
+            res = await self.compression_model.generate_structured_output(
                 messages=messages,
                 structured_model=cfg.summary_schema,
             )
@@ -664,7 +670,7 @@ class Agent:
                         ]
                     )
                     estimated_compression_tokens = (
-                        await self.model.count_tokens(
+                        await self.compression_model.count_tokens(
                             messages,
                             compression_tool_schema,
                         )
@@ -673,12 +679,12 @@ class Agent:
                     # tokens for compression response
                     if (
                         estimated_compression_tokens
-                        < self.model.context_size * cfg.trigger_ratio
+                        < self.compression_model.context_size * cfg.trigger_ratio
                     ):
                         break
 
                 try:
-                    res = await self.model.generate_structured_output(
+                    res = await self.compression_model.generate_structured_output(
                         messages=messages,
                         structured_model=cfg.summary_schema,
                     )

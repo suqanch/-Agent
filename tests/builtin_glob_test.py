@@ -6,6 +6,7 @@ from unittest.async_case import IsolatedAsyncioTestCase
 
 from utils import AnyString
 from agentscope.tool import Glob
+from agentscope.tool._builtin._scripts._glob_helper import glob_match
 from agentscope.permission import (
     PermissionContext,
     PermissionBehavior,
@@ -120,6 +121,42 @@ class GlobToolTest(IsolatedAsyncioTestCase):
         self.assertIn("test1.py", content)
         self.assertIn("test2.py", content)
         self.assertIn("test3.py", content)
+
+    async def test_absolute_patterns_override_search_path(self) -> None:
+        """Absolute filenames and wildcard parents ignore an unrelated base."""
+        with tempfile.TemporaryDirectory() as unrelated:
+            for pattern in (
+                os.path.join(self.temp_dir, "test1.py"),
+                os.path.join(self.temp_dir, "*.py"),
+                os.path.join(self.temp_dir, "**", "*.py"),
+                os.path.join(self.temp_dir, "sub*", "*.py"),
+            ):
+                with self.subTest(pattern=pattern):
+                    expected = sorted(glob_match(pattern, unrelated))
+                    self.assertTrue(expected)
+                    chunk = await self.glob_tool(
+                        pattern=pattern,
+                        path=os.path.join(unrelated, "missing"),
+                    )
+                    self.assertEqual(
+                        sorted(chunk.content[0].text.splitlines()), expected,
+                    )
+
+    async def test_absolute_unicode_pattern(self) -> None:
+        """Match the absolute Chinese report paths used by app4."""
+        directory = os.path.join(self.temp_dir, "用户洞察")
+        os.makedirs(directory)
+        target = os.path.join(directory, "03-预算.json")
+        await self.glob_tool._backend.write_file(target, b"")
+        chunk = await self.glob_tool(pattern=os.path.join(directory, "*.json"))
+        self.assertEqual(chunk.content[0].text, target)
+
+    async def test_pagination_exhausted_is_not_a_missing_file(self) -> None:
+        """An empty page must explain that files matched on earlier pages."""
+        chunk = await self.glob_tool(pattern="*.py", path=self.temp_dir, offset=20)
+        self.assertEqual(chunk.state, "success")
+        self.assertEqual(chunk.metadata["match_count"], 2)
+        self.assertIn("offset=20", chunk.content[0].text)
 
     async def test_current_directory_segments(self) -> None:
         """Standalone dot segments do not change the matched files."""
@@ -294,11 +331,11 @@ class GlobToolTest(IsolatedAsyncioTestCase):
             path=self.temp_dir,
         )
 
-        self.assertEqual(chunk.state, "running")
-        self.assertEqual(
-            chunk.content[0].text,
-            "No files found matching pattern: *.nonexistent",
-        )
+        self.assertEqual(chunk.state, "success")
+        self.assertEqual(chunk.metadata, {"reason": "no_matches", "match_count": 0})
+        self.assertIn("No files found matching pattern: *.nonexistent", chunk.content[0].text)
+        self.assertIn(self.temp_dir, chunk.content[0].text)
+        self.assertIn("Do not repeat the unchanged call", chunk.content[0].text)
 
     async def test_match_rule_path(self) -> None:
         """Test match_rule with path patterns."""

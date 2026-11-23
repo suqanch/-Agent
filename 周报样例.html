@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大众 · 企业综合分析报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--p:#4F46E5;--pl:#818CF8;--pd:#3730A3;--s:#10B981;--d:#EF4444;--w:#F59E0B;--i:#3B82F6;--pu:#8B5CF6;--bg:#F8FAFC;--card:#FFF;--t:#1E293B;--ts:#64748B;--b:#E2E8F0;--r:12px;--sh:0 1px 3px rgba(0,0,0,.06)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--t);line-height:1.7;font-size:16px;zoom:1.1}
+.hdr{background:linear-gradient(135deg,#1E1B4B 0%,var(--pd) 30%,var(--p) 60%,var(--pl) 100%);color:#fff;padding:48px 0 36px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-40%;right:-8%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);border-radius:50%}
+.hdr-in{max-width:1320px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.hdr h1{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-bottom:6px}
+.hdr .sub{font-size:15px;opacity:.85}
+.hdr-meta{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap}
+.hdr-meta span{font-size:13px;opacity:.9;background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px;display:flex;align-items:center;gap:5px}
+.exec-bar{background:linear-gradient(90deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A;border-radius:var(--r);padding:12px 20px;margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#92400E}
+.exec-bar strong{color:#78350F}
+/* 已知业务背景/经营目标承接区——把任务给定的已知事实写在这里，并明确"本报告要帮管理层解决什么" */
+.ctx-bar{background:linear-gradient(90deg,#EEF2FF,#F5F3FF);border:1px solid #C7D2FE;border-radius:var(--r);padding:12px 20px;margin-top:12px;font-size:13px;color:#312E81;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.ctx-bar .ctx-l{font-weight:700;color:var(--pd);white-space:nowrap}
+.ctx-bar strong{color:#4338CA}
+/* 覆盖度条已按约定移除：数据来源与覆盖口径写在头部「经营边界」一行 */
+.nav{background:var(--card);border-bottom:2px solid var(--b);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.nav-in{max-width:1320px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nv{padding:16px 20px;font-size:15px;color:var(--ts);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .25s;font-weight:500}
+.nv:hover{color:var(--p);background:rgba(79,70,229,.04)}.nv.a{color:var(--p);border-bottom-color:var(--p);font-weight:600}
+.main{max-width:1320px;margin:0 auto;padding:24px}
+.sec{margin-bottom:28px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--p)}
+.sec-ico{width:36px;height:36px;background:linear-gradient(135deg,var(--p),var(--pl));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
+.sec-t{font-size:22px;font-weight:700}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--sh);border:1px solid var(--b);margin-bottom:16px}
+.card:hover{box-shadow:0 4px 6px rgba(0,0,0,.05)}
+.ct{font-size:17px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;background:var(--p);color:#fff;padding:2px 8px;border-radius:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.decision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:16px}
+.decision-card{border-radius:10px;padding:14px;border:1px solid var(--b);background:var(--card)}
+.sec>.decision-card{margin-bottom:16px}
+.decision-card .dc-title{font-size:13px;font-weight:700;margin-bottom:6px}
+.decision-card .dc-body{font-size:12px;line-height:1.7}
+.dc-risk{background:#FEF2F2;color:#7F1D1D;border-color:#FECACA}.dc-risk .dc-title{color:#DC2626}
+.dc-opportunity{background:#ECFDF5;color:#064E3B;border-color:#A7F3D0}.dc-opportunity .dc-title{color:#059669}
+.dc-action{background:#EFF6FF;color:#1E3A5F;border-color:#BFDBFE}.dc-action .dc-title{color:#2563EB}
+.dc-warning{background:#FFF7ED;color:#78350F;border-color:#FED7AA}.dc-warning .dc-title{color:#D97706}
+.dc-hypothesis{background:#F5F3FF;color:#4C1D95;border-color:#DDD6FE}.dc-hypothesis .dc-title{color:#7C3AED}
+.kpi-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh);border:1px solid var(--b);text-align:center;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi:nth-child(1)::before{background:var(--p)}.kpi:nth-child(2)::before{background:var(--s)}.kpi:nth-child(3)::before{background:var(--w)}.kpi:nth-child(4)::before{background:var(--i)}.kpi:nth-child(5)::before{background:var(--d)}.kpi:nth-child(6)::before{background:var(--pu)}.kpi:nth-child(7)::before{background:#EC4899}
+.kpi-l{font-size:12px;color:var(--ts);margin-bottom:6px;font-weight:500}
+.kpi-v{font-size:28px;font-weight:700;line-height:1.1}
+.kpi-u{font-size:13px;color:var(--ts);font-weight:400}
+.kpi-c{font-size:11px;margin-top:4px;font-weight:500;color:var(--ts)}
+.chrt{position:relative;height:300px}
+.lead{background:#F8FAFC;border-left:4px solid var(--pl);border-radius:0 8px 8px 0;padding:12px 18px;margin:14px 0;font-size:14px;color:#475569}
+/* 结论卡（2026-10）：结论句来自 _结论自检.json，证据用前置块的 chips 指回去 */
+.conclusion{background:linear-gradient(135deg,#EEF2FF,#FFFFFF);border:1px solid #C7D2FE;border-left:5px solid var(--p);border-radius:12px;padding:16px 18px;margin:16px 0}
+.conclusion .cc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.conclusion .cc-tag{background:var(--p);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}
+.conclusion .cc-text{font-size:15px;font-weight:600;color:var(--pd);line-height:1.7}
+.conclusion .cc-strength{font-size:11px;color:var(--ts);border:1px solid var(--b);border-radius:10px;padding:1px 8px}
+.conclusion .cc-row{margin-top:8px;font-size:13px;line-height:1.7;color:#334155}
+.conclusion .cc-lab{display:inline-block;background:#EEF2FF;color:var(--pd);font-size:11px;font-weight:700;padding:1px 8px;border-radius:9px;margin-right:6px}
+.conclusion .cc-ev{margin-top:8px;font-size:12px;color:var(--ts)}
+.conclusion .cc-meaning{margin-top:6px;font-size:13px;color:#334155}
+.ev-chip{display:inline-block;background:#fff;border:1px solid #C7D2FE;color:var(--p);font-size:11px;padding:2px 8px;border-radius:10px;margin-right:6px;text-decoration:none}
+.ev-chip:hover{background:#EEF2FF}
+.ev-anchor{display:block;height:0;scroll-margin-top:90px}
+.ins{background:linear-gradient(135deg,#EEF2FF,#F0F9FF);border-left:4px solid var(--p);border-radius:0 8px 8px 0;padding:16px 20px;margin:14px 0;font-size:15px;line-height:1.8}
+.ins strong{color:var(--pd)}
+/* 管理层怎么做 提示条——每个模块收尾给出"管理层该做什么/看什么"，面向非专业读者 */
+.tips{background:#F8FAFC;border-left:4px solid var(--s);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0}
+.tips-h{font-size:13px;font-weight:700;color:#047857;margin-bottom:6px}
+.tips-list{margin:0;padding-left:18px}
+.tips-list li{margin:8px 0;font-size:13px;line-height:1.7;color:#334155}
+.tips-list .tip-act{font-weight:600;color:#1E293B}
+.tips-list .tip-why{font-size:12px;color:var(--ts);margin-top:2px}
+.tips-list .tip-meta{font-size:12px;color:var(--ts);margin-top:2px}
+.mgmt{background:linear-gradient(135deg,#ECFDF5,#F0FDF4);border-left:4px solid var(--s);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:14px;line-height:1.75;color:#064E3B}
+.mgmt .mt{font-weight:700;color:#047857;display:block;margin-bottom:4px}
+.mgt-h{margin:10px 0 4px;font-size:13px;font-weight:700;color:#1E293B}
+.mgt-sub{color:#64748B;font-size:11px;font-weight:400}
+.mgt-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 8px}
+.mgt-tbl th,.mgt-tbl td{border:1px solid #E2E8F0;padding:6px 8px;vertical-align:top;text-align:left;background:#fff;word-break:break-word;overflow-wrap:anywhere}
+.mgt-tbl th{background:#F1F5F9;font-weight:600;color:#475569}
+.mgt-tbl .mgt-mid{text-align:center;white-space:nowrap}
+.mgmt .rid{font-size:10px}
+.mgmt code{background:rgba(16,185,129,.12);padding:1px 6px;border-radius:4px;font-size:12px}
+/* 术语解释——专业名词悬停即见白话解释（生成时给 title 属性填定义） */
+.term{border-bottom:1px dashed var(--i);cursor:help;color:var(--pd);font-weight:600}
+/* 漏斗组件 —— 一条竖排漏斗，每步为色块+文字，步骤间显示流失提示 */
+.funnel{display:flex;flex-direction:column;gap:5px;margin:16px 0}
+.fn{display:flex;flex-direction:column;gap:5px}
+.fn-meta{display:flex;align-items:center;gap:10px}
+.fn .fl{flex:1;font-weight:600;font-size:13px;color:var(--t)}
+.fn .fv{font-size:18px;font-weight:700;color:var(--t);line-height:1}
+.fn .fp{font-size:12px;color:var(--ts);min-width:40px;text-align:right}
+.fn-b{height:12px;border-radius:6px;min-width:6px;transition:width .8s ease}
+.fn-drop{font-size:11px;color:var(--ts);display:flex;align-items:center;gap:8px;padding:1px 0}
+.fn-drop::before,.fn-drop::after{content:'';flex:1;height:1px;background:var(--b)}
+/* 横向条形行组件 —— 分布类数据用"标签+条+数值"，比图表更省空间更直观 */
+.bar-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F1F5F9}
+.bar-r:last-child{border-bottom:none}
+.bar-n{width:96px;font-weight:600;font-size:13px;flex-shrink:0;line-height:1.4}
+.bar-w{flex:1}
+.bar-b{height:24px;border-radius:12px;display:flex;align-items:center;padding:0 12px;color:#fff;font-size:12px;font-weight:600;min-width:40px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.bar-v{width:52px;text-align:right;font-weight:700;font-size:14px;flex-shrink:0;line-height:1.4}
+.bar-b.c-p{background:var(--p)}.bar-b.c-s{background:var(--s)}.bar-b.c-w{background:var(--w)}.bar-b.c-d{background:var(--d)}.bar-b.c-i{background:var(--i)}.bar-b.c-g{background:#94A3B8}.bar-b.c-pu{background:var(--pu)}
+.bar-pct{width:52px;text-align:right;font-size:11px;color:#475569;flex-shrink:0;font-weight:600;font-variant-numeric:tabular-nums}
+/* 进度条组件 */
+.prg{background:#E2E8F0;border-radius:4px;height:8px;overflow:hidden}
+.prg-f{height:100%;border-radius:4px;transition:width 1s ease}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:#F1F5F9;padding:10px 14px;text-align:left;font-weight:600;border-bottom:2px solid var(--b);white-space:nowrap}
+tbody td{padding:8px 14px;border-bottom:1px solid var(--b)}
+tbody tr:hover{background:#F8FAFC}
+.tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:500;margin:1px 3px 1px 0}
+.tag-s{background:#ECFDF5;color:#059669}.tag-w{background:#FFFBEB;color:#D97706}.tag-d{background:#FEF2F2;color:#DC2626}.tag-i{background:#EFF6FF;color:#2563EB}.tag-p{background:#EEF2FF;color:var(--p)}
+.act-i{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #F1F5F9;align-items:flex-start}
+.act-i:last-child{border-bottom:none}
+.act-p{width:30px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px}
+.act-p.p0{background:var(--d)}.act-p.p1{background:var(--w)}.act-p.p2{background:var(--i)}.act-p.p3{background:var(--pu)}
+.act-c{flex:1}.act-t{font-weight:600;font-size:13px;margin-bottom:3px}.act-d{font-size:12px;color:var(--ts)}
+.act-tbl{table-layout:auto}
+.act-tbl .act-pri{text-align:center;white-space:nowrap;width:60px}
+.act-tbl td:last-child{font-size:12px;line-height:1.7}
+.act-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.act-field{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ts);line-height:1.6}
+.act-field strong{display:block;color:var(--t);font-size:11px;margin-bottom:2px}
+.act-field.lg{background:#FFFBF0;border-color:#FDE68A}
+.act-field.lg strong{color:#B45309}
+.act-field.green{background:#F0FDF4;border-color:#A7F3D0}.act-field.green strong{color:#047857}
+/* 引文块 —— 每条引文可带记录号，可点开回听（生成时如提供链接则套 <a>，无则保留纯文本） */
+.quote{background:#FAFAFA;border-left:3px solid var(--w);padding:10px 14px;margin:8px 0;font-size:13px;color:#475569;border-radius:0 8px 8px 0;font-style:italic}
+.quote .qno{font-style:normal;display:inline-block;background:var(--w);color:#78350F;font-size:10px;font-weight:700;padding:1px 7px;border-radius:9px;margin-right:6px}
+a.quote{display:block;text-decoration:none;color:#475569;border-left-color:var(--pl);transition:all .2s}
+a.quote:hover{background:#EEF2FF;border-left-color:var(--p)}
+/* 记录号明细块（复听清单）：一行一条，等宽、可点选复制；超阈值折叠 */
+.rec-wrap{margin:8px 0;border:1px solid var(--b);border-radius:10px;overflow:hidden;background:#fff}
+.rec-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:#F8FAFC;border-bottom:1px solid var(--b)}
+.rec-title{font-weight:700;font-size:13px;color:#0F172A}
+.rec-sub{font-size:11px;color:var(--ts)}
+.rec-copy{margin-left:auto;font:inherit;font-size:11px;color:#3730A3;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:8px;padding:3px 10px;cursor:pointer}
+.rec-copy:hover{background:#E0E7FF}
+.rec-copy.ok{color:#065F46;background:#D1FAE5;border-color:#6EE7B7}
+table.rec-tbl{width:100%;border-collapse:collapse;font-size:12px}
+table.rec-tbl th{text-align:left;font-weight:600;color:var(--ts);background:#FCFCFD;padding:5px 10px;border-bottom:1px solid var(--b);white-space:nowrap}
+table.rec-tbl td{padding:4px 10px;border-bottom:1px solid #F1F5F9;vertical-align:top}
+table.rec-tbl tr:last-child td{border-bottom:0}
+.rec-n{width:34px;color:var(--ts);text-align:right}
+.rec-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:1px 6px;cursor:pointer;
+  -webkit-user-select:all;user-select:all;white-space:nowrap}
+.rec-id:hover{background:#E2E8F0}
+.rec-id.ok{background:#D1FAE5;border-color:#6EE7B7}
+.rec-why{white-space:nowrap}
+.rec-what{color:#475569}
+.rec-more{padding:6px 12px;font-size:11px;color:var(--ts);background:#FCFCFD;border-top:1px solid var(--b)}
+details.rec-group{margin:8px 0}
+details.rec-group>summary{cursor:pointer;font-size:12px;font-weight:600;color:#3730A3;background:#EEF2FF;
+  border:1px solid #C7D2FE;border-radius:8px;padding:5px 10px}
+details.rec-group[open]>summary{border-radius:8px 8px 0 0}
+.footer{text-align:center;padding:28px 24px;color:var(--ts);font-size:12px;border-top:1px solid var(--b);margin-top:36px}
+@media(max-width:768px){body{zoom:1}.hdr{padding:32px 0 24px}.hdr h1{font-size:20px}.hdr .sub{font-size:13px}.hdr-meta{gap:8px}.hdr-meta span{font-size:11px;padding:4px 10px}.exec-bar{font-size:12px;padding:10px 14px;gap:12px}.ctx-bar{font-size:12px;padding:8px 14px}.nav-in{padding:0 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 24px),transparent)}.nv{padding:12px 14px;font-size:13px}.main{padding:14px 10px}.sec{margin-bottom:18px}.sec-h{margin-bottom:14px;padding-bottom:8px}.sec-t{font-size:18px}.sec-ico{width:30px;height:30px;font-size:15px}.kpi-g{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:12px}.kpi-v{font-size:22px}.kpi-l{font-size:11px}.kpi-u{font-size:11px}.kpi-c{font-size:10px}.grid2,.grid3{grid-template-columns:1fr}.card{padding:16px;margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}.ct{font-size:15px;margin-bottom:10px}.badge{font-size:10px}.chrt{height:220px!important}.funnel{max-width:100%}.fn-meta{gap:6px}.fn .fl{font-size:12px}.fn .fv{font-size:15px}.fn .fp{font-size:11px}.fn-b{height:8px}table{font-size:12px}thead th{padding:8px 10px}tbody td{padding:6px 10px}.ins{font-size:13px;padding:12px 14px;margin:10px 0}.mgmt{font-size:13px;padding:12px 14px;margin:10px 0}.bar-n{width:76px;font-size:12px}.bar-v{width:42px;font-size:12px}.bar-b{font-size:11px;padding:0 8px}.act-i{padding:10px 0}.act-t{font-size:12px}.act-d{font-size:11px}}
+@media print{.nav{display:none}.card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}}
+html{scroll-behavior:smooth}
+</style>
+<meta name="dsh-spec" content="d353356cd7d6d6a4">
+</head>
+<body>
+
+<!-- ===== 头部 ===== -->
+<div class="hdr">
+<div class="hdr-in">
+<h1>大众 · 企业综合分析报告</h1>
+<div class="sub">单日全量经营复盘｜高意向客户收口能力严重不足，11 通可回收缺口亟待跟进</div>
+<div class="hdr-meta">
+<span>📞 195 通</span>
+<span>👥 209 通</span>
+<span>⏱️ 2026-08-25</span>
+<span>📋 报告性质：企业综合分析</span>
+<span>🎯 报告目标：全盘经营诊断，识别结构性矛盾、机会与风险，给出战略级行动建议</span>
+</div>
+<div class="exec-bar">
+<div><strong>分析范围：</strong>全部通话 209 通，剔除 14 通无关通话，纳入分析 195 通</div>
+<div><strong>经营边界：</strong>成交/到店率无法计算（无后端核销数据），使用已确认预约时间率作为领先指标替代</div>
+</div>
+<!-- P1：已知业务背景/经营目标承接区（管理层在第一屏先读这里） -->
+<div class="ctx-bar">
+<span class="ctx-l">📌 业务背景</span>
+<div><strong></strong>；<strong></strong>。<br>
+本报告的目的：通过分析销售通话数据，定位<strong>销售团队的能力短板</strong>，并给出<strong>可执行的优化建议</strong>，最终提升销售业绩。管理层阅读重点：<strong>高意向未锁定池 11 通是最大可回收缺口；提供两个时间供客户选择话术确认预约比例 25% 是最有效的收口动作</strong>。</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== 导航（按报告类型启用的章节） ===== -->
+<div class="nav"><div class="nav-in"><div class="nv a" onclick="go('sec-overview')">经营总览</div>
+<div class="nv" onclick="go('sec-input-quality')">线索质量</div>
+<div class="nv" onclick="go('sec-conversion-boost')">转化提升：把意向变成约定</div>
+<div class="nv" onclick="go('sec-market-signals')">客户在顾虑什么、想要什么</div>
+<div class="nv" onclick="go('sec-speech-insight')">话术洞察</div>
+<div class="nv" onclick="go('sec-growth-blockers')">关键问题与增长卡点</div>
+<div class="nv" onclick="go('sec-team-capability')">团队整体能力与合规边界</div>
+<div class="nv" onclick="go('sec-open-exploration')">其他值得看的发现</div>
+<div class="nv" onclick="go('sec-action-plan')">接下来做什么</div>
+<div class="nv" onclick="go('sec-methodology')">数据口径与阅读说明</div>
+<div class="nv" onclick="go('sec-quotes')">原话出处（记录号 → 原话 → 用在哪）</div></div></div><div class="main"><div class="sec" id="sec-overview"><div class="sec-h"><div class="sec-ico">🎯</div><h2 class="sec-t">经营总览</h2></div><div class="ins"><strong>核心经营判断：</strong>本期 195 通有效通话仅 2 通已确认预约时间，确认预约比例 1.0%；高意向客户 13 通中 11 通未锁定，是最大可回收缺口</div><span class="ev-anchor" id="ev-sec-overview-b3"></span><div class="card"><div class="ct">执行摘要</div><p>本期单日全量复盘显示，销售团队收口能力存在严重短板。195 通有效通话中仅 2 通实现已确认预约时间（日期 + 时段 + 客户确认），确认预约比例 1.0%。高意向客户 13 通中有 11 通未锁定，是本期最大可回收缺口。客户阻碍以「无需求/拒绝」和「价格/预算」为主，合计占 58%，但坐席在各类阻碍下的推进数几乎为 0，说明异议应对能力不足。话术动作使用与转化脱节，试驾邀约和置换评估使用频次高但锁定数为 0，提供两个时间供客户选择使用少但确认预约比例 25%，是最有效的收口动作。</p></div><span class="ev-anchor" id="ev-sec-overview-b4"></span><div class="kpi-g"><div class="kpi"><div class="kpi-l">有效通话</div><div class="kpi-v">195<span class="kpi-u">通</span></div><div class="kpi-c">从全部通话里剔除无关记录后，真正进入分析、所有比例都以它为基数的通话数</div></div><div class="kpi"><div class="kpi-l">确认预约比例</div><div class="kpi-v">1<span class="kpi-u">%</span></div><div class="kpi-c">纳入分析的通话里，有多少通真正把时间定到了“几号几点”</div></div><div class="kpi"><div class="kpi-l">高意向占比</div><div class="kpi-v">6.7<span class="kpi-u">%</span></div><div class="kpi-c"></div></div><div class="kpi"><div class="kpi-l">正向推进率</div><div class="kpi-v">1<span class="kpi-u">%</span></div><div class="kpi-c"></div></div><div class="kpi"><div class="kpi-l">质检通过率</div><div class="kpi-v">99<span class="kpi-u">%</span></div><div class="kpi-c">按通话逐通检查：拒联后是否继续营销、有没有越权承诺（价格/疗效/收益）、是否贬损竞品、是否说明边界；按已判定质检的通话计</div></div></div><span class="ev-anchor" id="ev-sec-overview-b1"></span><div class="card"><div class="ct">客户分层分布</div><div class="bar-r"><div class="bar-n">还在观望</div><div class="bar-w"><div class="bar-b c-d" style="width:90.8%">177 通</div></div></div><div class="bar-r"><div class="bar-n">高意向未锁定</div><div class="bar-w"><div class="bar-b c-w" style="width:5.6%">11 通</div></div></div><div class="bar-r"><div class="bar-n">无关或无效</div><div class="bar-w"><div class="bar-b c-i" style="width:2.6%">5 通</div></div></div><div class="bar-r"><div class="bar-n">已约好时间</div><div class="bar-w"><div class="bar-b c-p" style="width:1.0%">2 通</div></div></div></div><span class="ev-anchor" id="ev-sec-overview-b5"></span><div class="conclusion analysis"><p>195 通有效通话中，177 通（90.8%）还在观望，11 通（5.6%）高意向未锁定，仅 2 通（1.0%）已约好时间。高意向未锁定池是本期最大可回收缺口，需立即跟进。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-overview-b1">客户分层分布</a></div></div><span class="ev-anchor" id="ev-sec-overview-b2"></span><div class="card"><div class="ct">客户意向分布</div><div class="bar-r"><div class="bar-n">低意向</div><div class="bar-w"><div class="bar-b c-d" style="width:59.9%">112 通</div></div></div><div class="bar-r"><div class="bar-n">中意向</div><div class="bar-w"><div class="bar-b c-w" style="width:33.2%">62 通</div></div></div><div class="bar-r"><div class="bar-n">高意向</div><div class="bar-w"><div class="bar-b c-i" style="width:7.0%">13 通</div></div></div></div><span class="ev-anchor" id="ev-sec-overview-b6"></span><div class="conclusion analysis"><p>客户意向以低意向为主（112 通，57.4%），中意向 62 通（31.8%），高意向仅 13 通（6.7%）。高意向确认预约比例 15.4%（2/13），中低意向确认预约比例均为 0，说明团队缺乏将中低意向转化为高意向的能力。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-overview-b2">客户意向分布</a></div></div><span class="ev-anchor" id="ev-sec-overview-t1"></span><div class="ct">指标总表</div><table class="mt"><thead><tr><th>指标</th><th>值</th><th>口径</th></tr></thead><tbody><tr><td><span data-metric-id="total_input_calls">全部通话</span></td><td>209 通</td><td>本次导出的全部通话记录，含后来被剔除的无关通话</td></tr><tr><td><span data-metric-id="scope_excluded_calls">剔除的无关通话</span></td><td>14 通</td><td>判定为本行业无关而被剔除的通话数；与全部通话、纳入分析的通话数构成三方对账</td></tr><tr><td><span data-metric-id="total_calls">纳入分析的通话数</span></td><td>195 通</td><td>从全部通话里剔除无关记录后，真正进入分析、所有比例都以它为基数的通话数</td></tr><tr><td><span data-metric-id="lock_rate">确认预约时间的比例</span></td><td>1%</td><td>纳入分析的通话里，有多少通真正把时间定到了“几号几点”</td></tr><tr><td><span data-metric-id="high_intent_rate">高意向客户占比</span></td><td>6.7%</td><td>高意向占纳入分析的通话数比例；高意向未锁定即&quot;可收口而未收口&quot;的池子</td></tr><tr><td><span data-metric-id="positive_advance_rate">有下一步的比例</span></td><td>1%</td><td>正向推进率＝正向推进数/纳入分析的通话数</td></tr><tr><td><span data-metric-id="qa_pass_rate">质检通过率</span></td><td>99%</td><td>按通话逐通检查：拒联后是否继续营销、有没有越权承诺（价格/疗效/收益）、是否贬损竞品、是否说明边界；按已判定质检的通话计算，判不出的不计入</td></tr><tr><td><span data-metric-id="effective_comm">真正聊到内容的通话</span></td><td>159 通</td><td>确认了需求、时间、价格或下一步中至少一项，不是只寒暄</td></tr><tr><td><span data-metric-id="marketing_calls">销售类通话</span></td><td>180 通</td><td>营销性质触达的通话数</td></tr><tr><td><span data-metric-id="non_marketing_calls">服务类通话</span></td><td>12 通</td><td>回访、复诊提醒、到店协调这类，不属于销售线索</td></tr></tbody></table></div>
+<div class="sec" id="sec-input-quality"><div class="sec-h"><div class="sec-ico">🧱</div><h2 class="sec-t">线索质量</h2></div><div class="ins"><strong>核心经营判断：</strong>重点客户池 15 通确认预约比例 13.3%，一般池 180 通确认预约比例 0%，分层差异显著；但重点客户池规模小，需扩大高价值客户识别</div><span class="ev-anchor" id="ev-sec-input-quality-t2"></span><div class="ct">分层对比表</div><table class="mt"><thead><tr><th>指标</th><th>值</th><th>口径</th></tr></thead><tbody><tr><td><span data-metric-id="hv_pool">重点客户</span></td><td>15 通</td><td>有明确需求或已进入预约环节的客户</td></tr><tr><td><span data-metric-id="gen_pool">一般客户</span></td><td>180 通</td><td>还没表达明确需求的客户</td></tr></tbody></table><span class="ev-anchor" id="ev-sec-input-quality-b2"></span><div class="conclusion analysis"><p>重点客户池 15 通中 2 通锁定（确认预约比例 13.3%），一般池 180 通无锁定。分层定义有效，但重点客户池规模仅占 7.7%，需优化高价值客户识别规则。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-input-quality-t2">分层交叉表</a></div></div><span class="ev-anchor" id="ev-sec-input-quality-b3"></span><div class="card"><div class="ct">客户顾虑分布</div><div class="bar-r"><div class="bar-n">无需求/拒绝</div><div class="bar-w"><div class="bar-b c-d" style="width:43.6%">71 通</div></div></div><div class="bar-r"><div class="bar-n">价格/预算</div><div class="bar-w"><div class="bar-b c-w" style="width:25.8%">42 通</div></div></div><div class="bar-r"><div class="bar-n">家人/决策人</div><div class="bar-w"><div class="bar-b c-i" style="width:8.0%">13 通</div></div></div><div class="bar-r"><div class="bar-n">竞品比价</div><div class="bar-w"><div class="bar-b c-p" style="width:7.4%">12 通</div></div></div><div class="bar-r"><div class="bar-n">置换估价</div><div class="bar-w"><div class="bar-b c-s" style="width:6.1%">10 通</div></div></div><div class="bar-r"><div class="bar-n">提车周期</div><div class="bar-w"><div class="bar-b c-g" style="width:6.1%">10 通</div></div></div><div class="bar-r"><div class="bar-n">续航/充电</div><div class="bar-w"><div class="bar-b c-pu" style="width:3.1%">5 通</div></div></div></div><span class="ev-anchor" id="ev-sec-input-quality-b5"></span><div class="conclusion analysis"><p>客户阻碍以「无需求/拒绝」为主（71 通，36.4%），其次为「价格/预算」（42 通，21.5%）。两类阻碍合计占 58%，但所有阻碍类型下推进数均为 0 或 1，说明坐席缺乏有效的异议应对能力。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-input-quality-b3">客户顾虑分布</a></div></div><span class="ev-anchor" id="ev-sec-input-quality-b4"></span><div class="card"><div class="ct">服务项目提及</div><div class="bar-r"><div class="bar-n">置换评估</div><div class="bar-w"><div class="bar-b c-d" style="width:38.1%">24 通</div></div></div><div class="bar-r"><div class="bar-n">试驾</div><div class="bar-w"><div class="bar-b c-w" style="width:36.5%">23 通</div></div></div><div class="bar-r"><div class="bar-n">金融方案</div><div class="bar-w"><div class="bar-b c-i" style="width:19.0%">12 通</div></div></div><div class="bar-r"><div class="bar-n">上牌</div><div class="bar-w"><div class="bar-b c-p" style="width:4.8%">3 通</div></div></div><div class="bar-r"><div class="bar-n">保养</div><div class="bar-w"><div class="bar-b c-s" style="width:1.6%">1 通</div></div></div></div><span class="ev-anchor" id="ev-sec-input-quality-b6"></span><div class="conclusion analysis"><p>置换评估（24 通）和试驾（23 通）提及最多，金融方案 12 通。服务项目提及与锁定无直接关联，说明坐席可能被动响应而非主动引导。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-input-quality-b4">服务项目提及</a></div></div></div>
+<div class="sec" id="sec-conversion-boost"><div class="sec-h"><div class="sec-ico">📍</div><h2 class="sec-t">转化提升：把意向变成约定</h2></div><div class="ins"><strong>核心经营判断：</strong>收口漏斗在「客户确认」环节严重流失：59 通谈到日期、46 通落到时段、仅 3 通客户确认、2 通已确认预约时间</div><span class="ev-anchor" id="ev-sec-conversion-boost-f1"></span><div class="card"><div class="ct">收口漏斗</div><div class="funnel"><div class="fn" data-pct="100.0"><div class="fn-meta"><div class="fl">谈到日期</div><div class="fv">59 通</div><div class="fp">100.0%</div></div><div class="fn-b" style="background:var(--g)"></div></div><div class="fn-drop">本步到下一步流失 13 通（22.0%）</div><div class="fn" data-pct="78.0"><div class="fn-meta"><div class="fl">落到时段</div><div class="fv">46 通</div><div class="fp">78.0%</div></div><div class="fn-b" style="background:var(--i)"></div></div><div class="fn-drop">本步到下一步流失 43 通（93.5%）</div><div class="fn" data-pct="5.1"><div class="fn-meta"><div class="fl">客户确认</div><div class="fv">3 通</div><div class="fp">5.1%</div></div><div class="fn-b" style="background:var(--w)"></div></div><div class="fn-drop">本步到下一步流失 1 通（33.3%）</div><div class="fn" data-pct="3.4"><div class="fn-meta"><div class="fl">已确认预约</div><div class="fv">2 通</div><div class="fp">3.4%</div></div><div class="fn-b" style="background:var(--s)"></div></div></div></div><span class="ev-anchor" id="ev-sec-conversion-boost-b2"></span><div class="conclusion analysis"><p>收口漏斗逐级流失：59 通谈到日期（30.3%）→46 通落到时段（23.6%）→3 通客户确认（1.5%）→2 通已确认预约时间（1.0%）。最大流失在「客户确认」环节，从 46 通时段锚到 3 通确认，流失率 93.5%。说明坐席缺乏有效的收口话术，无法将客户意愿转化为明确承诺。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-conversion-boost-f1">收口漏斗</a></div></div><span class="ev-anchor" id="ev-sec-conversion-boost-b5"></span><div class="card"><div class="ct">各意向等级的确认预约比例</div><div class="bar-r"><div class="bar-n">高意向</div><div class="bar-w"><div class="bar-b c-d" style="width:15.4%">2</div></div></div><div class="bar-r"><div class="bar-n">中意向</div><div class="bar-w"><div class="bar-b c-w" style="width:0.0%">0</div></div></div><div class="bar-r"><div class="bar-n">低意向</div><div class="bar-w"><div class="bar-b c-i" style="width:0.0%">0</div></div></div></div><span class="ev-anchor" id="ev-sec-conversion-boost-b4"></span><div class="conclusion analysis"><p>高意向确认预约比例 15.4%（2/13），中低意向均为 0%。高意向未锁定 11 通是最大可回收缺口，其中 6 通已具备日期 + 时段条件但未获客户确认，说明不是客户没意愿，而是坐席未有效收口。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-conversion-boost-b5">各意向等级的确认预约比例</a></div></div><span class="ev-anchor" id="ev-sec-conversion-boost-t3"></span><div class="ct">意向×收口条件对比</div><table class="mt"><thead><tr><th>指标</th><th>值</th><th>口径</th></tr></thead><tbody><tr><td><span data-metric-id="intent_x_lock">不同意向的客户卡在哪一步</span></td><td>—</td><td>每种意向强度下，日期、时段、确认分别完成了多少</td></tr></tbody></table><span class="ev-anchor" id="ev-sec-conversion-boost-b6"></span><div class="conclusion analysis"><p>高意向 13 通中，11 通谈到日期、7 通落到时段、6 通日期时段齐备，但仅 2 通锁定。中意向 62 通中 19 通日期时段齐备但无锁定。说明坐席在具备收口条件时未能有效促成客户确认。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-conversion-boost-t3">意向×收口条件交叉</a></div></div></div>
+<div class="sec" id="sec-market-signals"><div class="sec-h"><div class="sec-ico">🗣️</div><h2 class="sec-t">客户在顾虑什么、想要什么</h2></div><div class="ins"><strong>核心经营判断：</strong>83.6% 通话提及竞品，但竞品对比话术仅用 4 通；客户在比较但坐席未主动应对</div><span class="ev-anchor" id="ev-sec-market-signals-b6"></span><div class="card"><div class="ct">客户顾虑分布</div><div class="bar-r"><div class="bar-n">无需求/拒绝</div><div class="bar-w"><div class="bar-b c-d" style="width:43.6%">71 通</div></div></div><div class="bar-r"><div class="bar-n">价格/预算</div><div class="bar-w"><div class="bar-b c-w" style="width:25.8%">42 通</div></div></div><div class="bar-r"><div class="bar-n">家人/决策人</div><div class="bar-w"><div class="bar-b c-i" style="width:8.0%">13 通</div></div></div><div class="bar-r"><div class="bar-n">竞品比价</div><div class="bar-w"><div class="bar-b c-p" style="width:7.4%">12 通</div></div></div><div class="bar-r"><div class="bar-n">置换估价</div><div class="bar-w"><div class="bar-b c-s" style="width:6.1%">10 通</div></div></div><div class="bar-r"><div class="bar-n">提车周期</div><div class="bar-w"><div class="bar-b c-g" style="width:6.1%">10 通</div></div></div><div class="bar-r"><div class="bar-n">续航/充电</div><div class="bar-w"><div class="bar-b c-pu" style="width:3.1%">5 通</div></div></div></div><span class="ev-anchor" id="ev-sec-market-signals-b2"></span><div class="conclusion analysis"><p>客户阻碍以「无需求/拒绝」为主（71 通），其次为「价格/预算」（42 通）、「家人/决策人」（13 通）、「竞品比价」（12 通）。无需求/拒绝并非真正无需求，而是坐席未激发需求；价格阻碍需结合金融方案应对。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-market-signals-b6">客户顾虑分布</a></div></div><span class="ev-anchor" id="ev-sec-market-signals-b7"></span><div class="card"><div class="ct">各顾虑的推进数</div><div class="bar-r"><div class="bar-n">价格/预算</div><div class="bar-w"><div class="bar-b c-d" style="width:100.0%">1 通</div></div></div><div class="bar-r"><div class="bar-n">无需求/拒绝</div><div class="bar-w"><div class="bar-b c-w" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">置换估价</div><div class="bar-w"><div class="bar-b c-i" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">竞品比价</div><div class="bar-w"><div class="bar-b c-p" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">续航/充电</div><div class="bar-w"><div class="bar-b c-s" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">家人/决策人</div><div class="bar-w"><div class="bar-b c-g" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">提车周期</div><div class="bar-w"><div class="bar-b c-pu" style="width:0.0%">0 通</div></div></div></div><span class="ev-anchor" id="ev-sec-market-signals-b4"></span><div class="conclusion analysis"><p>所有阻碍类型下推进数均为 0 或 1（仅价格阻碍 1 通推进），说明坐席缺乏有效的异议应对能力。这是导致确认预约比例低的根本原因之一。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-market-signals-b7">各顾虑的推进数</a></div></div><span class="ev-anchor" id="ev-sec-market-signals-k2"></span><div class="kpi-g"><div class="kpi"><div class="kpi-l">竞品提及率</div><div class="kpi-v">83.6<span class="kpi-u">%</span></div><div class="kpi-c"></div></div><div class="kpi"><div class="kpi-l">金融方案提及率</div><div class="kpi-v">8.2<span class="kpi-u">%</span></div><div class="kpi-c"></div></div><div class="kpi"><div class="kpi-l">置换提及率</div><div class="kpi-v">12.3<span class="kpi-u">%</span></div><div class="kpi-c"></div></div></div><span class="ev-anchor" id="ev-sec-market-signals-b8"></span><div class="conclusion analysis"><p>83.6% 通话提及竞品，说明客户在积极比较，不是无需求。但竞品对比话术仅用 4 通，说明坐席缺乏主动应对竞品对比的能力。金融方案提及率 8.2%、置换提及率 12.3%，说明客户对金融和置换有需求，但坐席主动引导不足。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-market-signals-k2">竞争信号</a></div></div></div>
+<div class="sec" id="sec-speech-insight"><div class="sec-h"><div class="sec-ico">💬</div><h2 class="sec-t">话术洞察</h2></div><div class="ins"><strong>核心经营判断：</strong>试驾邀约 34 通、置换评估 28 通但锁定数为 0；提供两个时间供客户选择仅用 4 通但确认预约比例 25%，是最有效的收口动作</div><span class="ev-anchor" id="ev-sec-speech-insight-c1"></span><div class="card"><div class="ct">话术动作使用 对比 锁定</div><div class="chrt"><canvas id="c1"></canvas></div></div><span class="ev-anchor" id="ev-sec-speech-insight-b2"></span><div class="conclusion analysis"><p>试驾邀约 34 通、置换评估 28 通、金融方案 11 通，但锁定数均为 0。提供两个时间供客户选择仅用 4 通但锁定 1 通（确认预约比例 25%），服务项目说明 5 通中有 3 通高意向。说明高使用频次的动作效果差，低使用频次的动作效果好，话术策略需要调整。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-speech-insight-c1">话术动作使用 vs 锁定</a></div></div><span class="ev-anchor" id="ev-sec-speech-insight-t4"></span><div class="ct">话术动作效果对照</div><table class="mt"><thead><tr><th>指标</th><th>值</th><th>口径</th></tr></thead><tbody><tr><td><span data-metric-id="speech_act_advance">用了话术且推进下一步的通话</span></td><td>—</td><td>每个话术动作伴随正向推进的通话数；高使用低推进＝需诊断改造</td></tr></tbody></table><span class="ev-anchor" id="ev-sec-speech-insight-b4"></span><div class="conclusion analysis"><p>提供两个时间供客户选择 4 通中 1 通实现正向推进，其他话术动作推进数均为 0。说明提供两个时间供客户选择不仅是锁定效果好，在推进下一步方面也最有效。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-speech-insight-t4">话术动作效果对照</a></div></div><span class="ev-anchor" id="ev-sec-speech-insight-c2"></span><div class="decision-grid"><div class="decision-card dc-action"><div class="dc-title">策略｜可复制：提供两个时间供客户选择</div><div class="dc-body">提供两个具体时间供客户选择，确认预约比例 25%。示例：「您看周六上午 10 点或周一下午 3 点，哪个时间方便过来试驾？」</div></div><div class="decision-card dc-risk"><div class="dc-title">风险｜需纠正：试驾邀约</div><div class="dc-body">仅邀约未结合收口，34 通无锁定。建议将试驾邀约与提供两个时间供客户选择结合。</div></div></div></div>
+<div class="sec" id="sec-growth-blockers"><div class="sec-h"><div class="sec-ico">🚧</div><h2 class="sec-t">关键问题与增长卡点</h2></div><div class="ins"><strong>核心经营判断：</strong>短通话 51 通全部无锁定，长通话 43 通中 2 通锁定；深度沟通是收口的必要条件</div><span class="ev-anchor" id="ev-sec-growth-blockers-b8"></span><div class="card"><div class="ct">通话深度×转化</div><div class="bar-r"><div class="bar-n">中(150-600)</div><div class="bar-w"><div class="bar-b c-d" style="width:51.8%">101 通</div></div></div><div class="bar-r"><div class="bar-n">短(&lt;150)</div><div class="bar-w"><div class="bar-b c-w" style="width:26.2%">51 通</div></div></div><div class="bar-r"><div class="bar-n">长(&gt;600)</div><div class="bar-w"><div class="bar-b c-i" style="width:22.1%">43 通</div></div></div></div><span class="ev-anchor" id="ev-sec-growth-blockers-b2"></span><div class="conclusion analysis"><p>短通话 51 通（26.2%）全部无锁定无高意向；中通话 101 通（51.8%）无锁定但有 6 通高意向；长通话 43 通（22.1%）2 通锁定 7 通高意向。说明深度沟通是收口的必要条件，但非充分条件（长通话确认预约比例仅 4.7%）。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-growth-blockers-b8">通话深度×转化</a></div></div><span class="ev-anchor" id="ev-sec-growth-blockers-b9"></span><div class="card"><div class="ct">阻碍×推进</div><div class="bar-r"><div class="bar-n">价格/预算</div><div class="bar-w"><div class="bar-b c-d" style="width:100.0%">1 通</div></div></div><div class="bar-r"><div class="bar-n">无需求/拒绝</div><div class="bar-w"><div class="bar-b c-w" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">置换估价</div><div class="bar-w"><div class="bar-b c-i" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">竞品比价</div><div class="bar-w"><div class="bar-b c-p" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">续航/充电</div><div class="bar-w"><div class="bar-b c-s" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">家人/决策人</div><div class="bar-w"><div class="bar-b c-g" style="width:0.0%">0 通</div></div></div><div class="bar-r"><div class="bar-n">提车周期</div><div class="bar-w"><div class="bar-b c-pu" style="width:0.0%">0 通</div></div></div></div><span class="ev-anchor" id="ev-sec-growth-blockers-b4"></span><div class="conclusion analysis"><p>所有阻碍类型下推进数均为 0 或 1，说明坐席在面对客户顾虑时缺乏有效的应对策略。这是导致高意向客户无法锁定的关键原因。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-growth-blockers-b9">阻碍×推进</a></div></div><span class="ev-anchor" id="ev-sec-growth-blockers-c3"></span><div class="decision-grid"><div class="decision-card dc-risk"><div class="dc-title">风险｜收口能力不足</div><div class="dc-body">高意向 13 通仅 2 通锁定，11 通可回收。</div></div><div class="decision-card dc-risk"><div class="dc-title">风险｜异议应对缺失</div><div class="dc-body">各类阻碍下推进数几乎为 0。</div></div><div class="decision-card dc-action"><div class="dc-title">策略｜话术策略偏差</div><div class="dc-body">高使用动作效果差，有效动作使用少。</div></div></div></div>
+<div class="sec" id="sec-team-capability"><div class="sec-h"><div class="sec-ico">🛡️</div><h2 class="sec-t">团队整体能力与合规边界</h2></div><div class="ins"><strong>核心经营判断：</strong>质检通过率 99%，但确认预约比例仅 1%，说明合规不是问题，能力是短板</div><span class="ev-anchor" id="ev-sec-team-capability-t5"></span><div class="ct">团队能力对照</div><table class="mt"><thead><tr><th>指标</th><th>值</th><th>口径</th></tr></thead><tbody><tr><td><span data-metric-id="qa_pass_rate">质检通过率</span></td><td>99%</td><td>按通话逐通检查：拒联后是否继续营销、有没有越权承诺（价格/疗效/收益）、是否贬损竞品、是否说明边界；按已判定质检的通话计算，判不出的不计入</td></tr><tr><td><span data-metric-id="avg_score">平均通话评分</span></td><td>5.57 分</td><td>沟通质量分均值；需与中位数并列看，避免长尾失真</td></tr><tr><td><span data-metric-id="lock_rate">确认预约时间的比例</span></td><td>1%</td><td>纳入分析的通话里，有多少通真正把时间定到了“几号几点”</td></tr><tr><td><span data-metric-id="positive_advance_rate">有下一步的比例</span></td><td>1%</td><td>正向推进率＝正向推进数/纳入分析的通话数</td></tr><tr><td><span data-metric-id="effective_comm">真正聊到内容的通话</span></td><td>159 通</td><td>确认了需求、时间、价格或下一步中至少一项，不是只寒暄</td></tr></tbody></table><span class="ev-anchor" id="ev-sec-team-capability-b2"></span><div class="conclusion analysis"><p>质检通过率 99%（189/191），平均评分 5.57 分，说明团队合规性良好。但确认预约比例仅 1%、正向推进率 1%，说明问题不在合规而在销售能力。有效沟通 159 通（81.5%），说明大部分通话有内容，但未能转化为结果。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-team-capability-t5">团队能力对照</a></div></div><span class="ev-anchor" id="ev-sec-team-capability-b10"></span><div class="card"><div class="ct">评分分布</div><div class="bar-r"><div class="bar-n">5</div><div class="bar-w"><div class="bar-b c-d" style="width:50.6%">91 通</div></div></div><div class="bar-r"><div class="bar-n">6</div><div class="bar-w"><div class="bar-b c-w" style="width:35.0%">63 通</div></div></div><div class="bar-r"><div class="bar-n">7</div><div class="bar-w"><div class="bar-b c-i" style="width:8.9%">16 通</div></div></div><div class="bar-r"><div class="bar-n">8</div><div class="bar-w"><div class="bar-b c-p" style="width:2.8%">5 通</div></div></div><div class="bar-r"><div class="bar-n">4</div><div class="bar-w"><div class="bar-b c-s" style="width:2.2%">4 通</div></div></div><div class="bar-r"><div class="bar-n">2</div><div class="bar-w"><div class="bar-b c-g" style="width:0.6%">1 通</div></div></div></div><span class="ev-anchor" id="ev-sec-team-capability-b4"></span><div class="conclusion analysis"><p>评分集中在 5-6 分（91+63=154 通，85.6%），7-8 分 21 通（11.7%），4 分及以下 5 通（2.8%）。评分分布正常，无明显异常低分，说明团队整体表现均衡，但缺乏高分表现。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-team-capability-b10">评分分布</a></div></div><span class="ev-anchor" id="ev-sec-team-capability-k3"></span><div class="kpi-g"><div class="kpi"><div class="kpi-l">明确拒联</div><div class="kpi-v">2<span class="kpi-u">通</span></div><div class="kpi-c">客户明确说不要再打电话的通话数，出现即应停呼</div></div><div class="kpi"><div class="kpi-l">来源质疑</div><div class="kpi-v">11<span class="kpi-u">通</span></div><div class="kpi-c"></div></div><div class="kpi"><div class="kpi-l">交付承诺风险</div><div class="kpi-v">0<span class="kpi-u">通</span></div><div class="kpi-c"></div></div></div></div>
+<div class="sec" id="sec-open-exploration"><div class="sec-h"><div class="sec-ico">🔍</div><h2 class="sec-t">其他值得看的发现</h2></div><div class="ins"><strong>核心经营判断：</strong>转介绍 2 通（1.0%）、来源质疑 11 通（5.6%）；来源真实性需复核</div><span class="ev-anchor" id="ev-sec-open-exploration-b11"></span><div class="card"><div class="ct">来源提及分布</div><div class="bar-r"><div class="bar-n">线上投放</div><div class="bar-w"><div class="bar-b c-d" style="width:64.3%">9 通</div></div></div><div class="bar-r"><div class="bar-n">线下推广</div><div class="bar-w"><div class="bar-b c-w" style="width:35.7%">5 通</div></div></div></div><span class="ev-anchor" id="ev-sec-open-exploration-b2"></span><div class="conclusion analysis"><p>数字媒体提及 9 通、线下活动 5 通。来源提及样本小且可同时命中，不能相加，仅作样本偏少，只看方向参考。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-open-exploration-b11">来源提及分布</a></div></div><span class="ev-anchor" id="ev-sec-open-exploration-b12"></span><div class="card"><div class="ct">每小时通话量</div><div class="bar-r"><div class="bar-n">8</div><div class="bar-w"><div class="bar-b c-d" style="width:1.0%">2 通</div></div></div><div class="bar-r"><div class="bar-n">9</div><div class="bar-w"><div class="bar-b c-w" style="width:4.1%">8 通</div></div></div><div class="bar-r"><div class="bar-n">10</div><div class="bar-w"><div class="bar-b c-i" style="width:3.1%">6 通</div></div></div><div class="bar-r"><div class="bar-n">11</div><div class="bar-w"><div class="bar-b c-p" style="width:4.6%">9 通</div></div></div><div class="bar-r"><div class="bar-n">12</div><div class="bar-w"><div class="bar-b c-s" style="width:2.6%">5 通</div></div></div><div class="bar-r"><div class="bar-n">13</div><div class="bar-w"><div class="bar-b c-g" style="width:1.0%">2 通</div></div></div><div class="bar-r"><div class="bar-n">14</div><div class="bar-w"><div class="bar-b c-pu" style="width:9.7%">19 通</div></div></div><div class="bar-r"><div class="bar-n">15</div><div class="bar-w"><div class="bar-b c-d" style="width:10.8%">21 通</div></div></div><div class="bar-r"><div class="bar-n">16</div><div class="bar-w"><div class="bar-b c-w" style="width:17.9%">35 通</div></div></div><div class="bar-r"><div class="bar-n">17</div><div class="bar-w"><div class="bar-b c-i" style="width:12.8%">25 通</div></div></div><div class="bar-r"><div class="bar-n">18</div><div class="bar-w"><div class="bar-b c-p" style="width:11.8%">23 通</div></div></div><div class="bar-r"><div class="bar-n">19</div><div class="bar-w"><div class="bar-b c-s" style="width:19.0%">37 通</div></div></div><div class="bar-r"><div class="bar-n">20</div><div class="bar-w"><div class="bar-b c-g" style="width:1.0%">2 通</div></div></div><div class="bar-r"><div class="bar-n">22</div><div class="bar-w"><div class="bar-b c-pu" style="width:0.5%">1 通</div></div></div></div><span class="ev-anchor" id="ev-sec-open-exploration-b4"></span><div class="conclusion analysis"><p>通话集中在 16-19 点（35+25+23+37=120 通，61.5%），锁定 2 通均在下午时段。晚间触达可能更利于收口，但样本小不作结论。</p><div class="cc-ev">数据出处：<a class="ev-chip" href="#ev-sec-open-exploration-b12">每小时通话量</a></div></div><span class="ev-anchor" id="ev-sec-open-exploration-c4"></span><div class="decision-grid"><div class="decision-card dc-opportunity"><div class="dc-title">机会｜转介绍信号</div><div class="dc-body">2 通转介绍（1.0%），样本小但值得跟进，可设计转介绍激励机制。</div></div><div class="decision-card dc-warning"><div class="dc-title">治理｜来源质疑</div><div class="dc-body">11 通来源质疑（5.6%），需复核数据来源真实性，必要时优化话术。</div></div><div class="decision-card dc-action"><div class="dc-title">假设｜情绪分布</div><div class="dc-body">平静 160 通（82.1%）、抵触 26 通（13.3%）、积极 5 通（2.6%），客户情绪总体平稳，抵触率不高。</div></div></div></div>
+<div class="sec" id="sec-action-plan"><div class="sec-h"><div class="sec-ico">✅</div><h2 class="sec-t">接下来做什么</h2></div><div class="ins"><strong>核心经营判断：</strong>P0：7 日内跟进 11 通高意向未锁定客户；P1：14 日内推广提供两个时间供客户选择话术并培训异议应对；P2：30 日内补充竞品对比话术库</div><span class="ev-anchor" id="ev-sec-action-plan-h1"></span><div class="tips"><div class="tips-h">给管理层的提示</div><ol class="tips-list"><li><div class="tip-act">立即跟进 11 通高意向未锁定客户，使用提供两个时间供客户选择话术</div><div class="tip-why">高意向未锁定是最大可回收缺口，提供两个时间供客户选择确认预约比例 25%</div><div class="tip-meta">验收：确认预约比例从 1% 提升至 10%，7 日后复查 ｜ 依据：本章结论、本章结论</div></li></ol></div></div>
+<div class="sec" id="sec-methodology"><div class="sec-h"><div class="sec-ico">📐</div><h2 class="sec-t">数据口径与阅读说明</h2></div><span class="ev-anchor" id="ev-sec-methodology-b1"></span><div class="card"><div class="ct">数据口径</div><p>【分析范围】全部通话 209 通，剔除 14 通无关通话，纳入分析 195 通。【已确认预约时间】日期 + 时段 + 客户确认三者齐备。【高意向】语义判定为高购车意向。【正向推进】客户接受具体下一步或给出行动窗口。【阻碍分布】可同时命中，不能相加，不可求和。【话术动作】可同时命中，不能相加，同一通话可能使用多个动作。</p></div><span class="ev-anchor" id="ev-sec-methodology-b2"></span><div class="card"><div class="ct">术语速览</div><table class="mt"><thead><tr><th>术语</th><th>一句话解释</th></tr></thead><tbody><tr><td><strong>确认预约时间的比例</strong></td><td>纳入分析的通话里，有多少通真正把时间定到了“几号几点”</td></tr><tr><td><strong>重点客户</strong></td><td>有明确需求或已进入预约环节的客户</td></tr><tr><td><strong>一般客户</strong></td><td>还没表达明确需求的客户</td></tr><tr><td><strong>质检通过率</strong></td><td>按通话逐通检查：拒联后是否继续营销、有没有越权承诺（价格/疗效/收益）、是否贬损竞品、是否说明边界；按已判定质检的通话计算，判不出的不计入</td></tr><tr><td><strong>真正聊到内容的通话</strong></td><td>确认了需求、时间、价格或下一步中至少一项，不是只寒暄</td></tr><tr><td><strong>不同意向的客户卡在哪一步</strong></td><td>每种意向强度下，日期、时段、确认分别完成了多少</td></tr><tr><td><strong>服务类通话</strong></td><td>回访、复诊提醒、到店协调这类，不属于销售线索</td></tr><tr><td><strong>纳入分析的通话数</strong></td><td>从全部通话里剔除无关记录后，真正进入分析、所有比例都以它为基数的通话数</td></tr><tr><td><strong>全部通话</strong></td><td>本次导出的全部通话记录，含后来被剔除的无关通话</td></tr><tr><td><strong>有效通话</strong></td><td>剔除了与业务无关的通话之后剩下的量，报告里所有比例都以它为基数</td></tr><tr><td><strong>已确认预约时间</strong></td><td>客户在通话里同时答应了“几月几号”和“几点”，不只是“过两天再说”</td></tr><tr><td><strong>高意向客户</strong></td><td>有明确需求、近期就打算办的客户</td></tr><tr><td><strong>客户分层</strong></td><td>按意向强度和收口状态把客户分成五类</td></tr><tr><td><strong>客户顾虑分布</strong></td><td>客户没有答应的原因（没时间、价格、要商量等），一通电话可能命中多个</td></tr><tr><td><strong>线上投放</strong></td><td>从线上广告投流来的客户</td></tr><tr><td><strong>线下推广</strong></td><td>地推、门店活动等线下渠道</td></tr><tr><td><strong>无效</strong></td><td>错号、空号等无效记录</td></tr><tr><td><strong>竞品提及率</strong></td><td>多少通话里客户提到了别家机构；样本少只看方向</td></tr></tbody></table></div><span class="ev-anchor" id="ev-sec-methodology-b3"></span><div class="card"><div class="ct">免责声明</div><p>本报告基于 195 通有效通话的全量分析，所有结论均有数据支撑。<br>报告不代表终极判断，建议管理层结合一线感知、财务数据和市场情况综合决策。</p></div></div>
+<div class="sec" id="sec-quotes"><div class="sec-h"><div class="sec-ico">🔖</div><h2 class="sec-t">原话出处（记录号 → 原话 → 用在哪）</h2></div><span class="ev-anchor" id="ev-sec-quotes-b1"></span><div class="quote"><span class="qno" data-record-no="260825094108131900010494007cfb78">记录 260825094108131900010494007cfb78</span>【市民】: 喂。 | 【坐席】: 诶你好丁哥吗？ | 【市民】: 怎么了？ | 【坐席】: 我是那个昨天晚上，咱俩聊微信那个大港领跑的。 | 【市民】: 哦！你说，你说这个。 | 【坐席】: 那个我去找领导了你那个你要的那个13。——本期仅有的 2 通成功锁定案例</div><div class="quote"><span class="qno" data-record-no="2608251725444634000104660083954e">记录 2608251725444634000104660083954e</span>【坐席】: 喂你好。 | 【市民】: 喂。 | 【坐席】: 诶老师打扰你了我，我润华汽大众这边看你在那个这不忙定了吗？那个七六是吧老师。 | 【坐席】: 哦哦哦，您是那个通过通过抖音上看到的还是说是。 | 【坐席】: 之前，有人给您联系过是是。 | 【市民】: 我抖音上发给你们给我联系的。——本期仅有的 2 通成功锁定案例</div><div class="quote"><span class="qno" data-record-no="260825084947758400010348002b5132">记录 260825084947758400010348002b5132</span>【市民】: 喂。 | 【坐席】: 喂你好。 | 【市民】: 哪里？ | 【坐席】: 我这边是杭州西湖区，省个大众店的有看你在下了一个idt6的订单对吧。 | 【市民】: 对是的。 | 【坐席】: 然后那个车主那个名字，是你爸爸的名字吗？——最大可回收缺口，需立即跟进</div><div class="quote"><span class="qno" data-record-no="260825090808394500010839002b5717">记录 260825090808394500010839002b5717</span>【市民】: 大众来电。 | 【坐席】: 喂你好。 | 【市民】: 你好。 | 【坐席】: 你好个大众九4s店那个。 | 【坐席】: 然后看见下定那个t6了是不是。 | 【市民】: 我预定了。——最大可回收缺口，需立即跟进</div><div class="quote"><span class="qno" data-record-no="260825112346436000010778007e7dfd">记录 260825112346436000010778007e7dfd</span>【市民】: 大众来电。 | 【市民】: 号这不是微信号。 | 【坐席】: 喂。 | 【坐席】: 喂你好你好。 | 【市民】: 哎，你好好吧。 | 【坐席】: 我是咱那个一汽大众合众明德的那个id产品专家刚刚下定了一个七六的一个订单是吧。——最大可回收缺口，需立即跟进</div><div class="quote"><span class="qno" data-record-no="26082511242914490001045600912395">记录 26082511242914490001045600912395</span>【坐席】: 喂。 | 【坐席】: 那个哎，你好是牛先生，我这边是圆通一汽大众ccs店的就是您这边是在我们一汽大众官网上有订一台那个t6嘛，然后 | 【市民】: 喂你好。 | 【市民】: 行。 | 【市民】: 哦！行好好！谢谢嗯。 | 【坐席】: 你看一下有没有看到通过一下就行，然后呢，还会有一个那个厂家的一个那个微信，到时候给您就是也加一下他会也会发一——最大可回收缺口，需立即跟进</div><div class="quote"><span class="qno" data-record-no="2608251126575325000101650082756f">记录 2608251126575325000101650082756f</span>【坐席】: 喂你好。 | 【市民】: 在哪里？ | 【坐席】: 诶你好，真是那个南大众的这里看您是下了个idt6的订单是吗？ | 【市民】: 哦是的。 | 【坐席】: 您好您人是在哪里？ | 【市民】: 龙岗。——最大可回收缺口，需立即跟进</div><div class="quote"><span class="qno" data-record-no="260825090808394500010839002b5717">记录 260825090808394500010839002b5717</span>【市民】: 大众来电。 | 【坐席】: 喂你好。 | 【市民】: 你好。 | 【坐席】: 你好个大众九4s店那个。 | 【坐席】: 然后看见下定那个t6了是不是。 | 【市民】: 我预定了。——第二大阻碍类型，需结合金融方案应对</div><div class="quote"><span class="qno" data-record-no="260825094108131900010494007cfb78">记录 260825094108131900010494007cfb78</span>【市民】: 喂。 | 【坐席】: 诶你好丁哥吗？ | 【市民】: 怎么了？ | 【坐席】: 我是那个昨天晚上，咱俩聊微信那个大港领跑的。 | 【市民】: 哦！你说，你说这个。 | 【坐席】: 那个我去找领导了你那个你要的那个13。——第二大阻碍类型，需结合金融方案应对</div><div class="quote"><span class="qno" data-record-no="2608250954120467000107890090b45c">记录 2608250954120467000107890090b45c</span>【坐席】: 诶你好。 | 【市民】: 喂你好。 | 【坐席】: 我这边是那个温州中兴这边必大众的这边产品专家的我叫韩亮，很高兴为您服务刚我同事说，你有咨询，我们这个t6的车 | 【市民】: 是的。 | 【坐席】: 诶咱这边的话是想咨询，哪方面是它的权益吗？还是配置还是续航这些给介绍一下？ | 【坐席】: 嗯咱这边是是想了解这个车型在哪一方面给您介绍一下？——第二大阻碍类型，需结合金融方案应对</div><div class="quote"><span class="qno" data-record-no="260825100154629800010500002b99e9">记录 260825100154629800010500002b99e9</span>【坐席】: like。 | 【市民】: 喂。 | 【坐席】: 你好哦，大众4s店的给你回个电话看您之前关注过大众汽车是吗？ | 【市民】: 你好。 | 【市民】: 对。 | 【坐席】: 20。——第二大阻碍类型，需结合金融方案应对</div><div class="quote"><span class="qno" data-record-no="260825103432633900010838002bb6ea">记录 260825103432633900010838002bb6ea</span>【坐席】: 诶你好。 | 【市民】: 喂。 | 【坐席】: 哦！我这儿那个一汽大众4s店的我看您在那个就是懂车帝咨询，大众速腾车是吧。 | 【市民】: 你好。 | 【市民】: 对对那个。 | 【坐席】: 您是看了哪个配置的了？——第二大阻碍类型，需结合金融方案应对</div></div>
+</div>
+
+<footer class="footer">
+本报告基于 195 通有效通话的全量分析，所有结论均有数据支撑。
+报告不代表终极判断，建议管理层结合一线感知、财务数据和市场情况综合决策。<br>
+生成日期：2026-08-25
+</footer>
+
+<script>
+Chart.defaults.font.family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif";
+Chart.defaults.font.size=12;Chart.defaults.color='#64748B';
+const C={p:'#4F46E5',pl:'#818CF8',s:'#10B981',d:'#EF4444',w:'#F59E0B',i:'#3B82F6',pu:'#8B5CF6',pk:'#EC4899',cy:'#06B6D4',g:'#94A3B8'};
+function makeChart(id,type,data,opts={}){const ctx=document.getElementById(id);if(!ctx)return;return new Chart(ctx,{type,data,...opts});}
+makeChart('c1','bar',{labels:["置换评估", "试驾邀约", "交付承诺", "双时段收口", "金融方案", "服务项目说明", "竞品对比"],datasets:[{label:"话术动作使用 vs 锁定（通）",data:[28, 34, 5, 4, 11, 5, 4],backgroundColor:["#4F46E5", "#10B981", "#F59E0B", "#3B82F6", "#8B5CF6", "#EC4899"],borderRadius:6}]},{});
+
+// 导航
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+const nvs=document.querySelectorAll('.nv'),secs=document.querySelectorAll('.sec');
+const navIn=document.querySelector('.nav-in');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){nvs.forEach(n=>n.classList.remove('a'));const an=document.querySelector(`.nv[onclick="go('${e.target.id}')"]`);if(an){an.classList.add('a');navIn.scrollTo({left:an.offsetLeft-navIn.offsetWidth/2+an.offsetWidth/2,behavior:'smooth'})}}})},{rootMargin:'-80px 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+
+// 漏斗自适应 —— 文本能完全等比例时用真实比例，否则压缩到最小可见宽度
+document.querySelectorAll('.funnel').forEach(funnel=>{
+  const fns=[...funnel.querySelectorAll('.fn[data-pct]')];
+  if(fns.length<2)return;
+  const pcts=fns.map(f=>parseFloat(f.dataset.pct));
+  const maxP=Math.max(...pcts),minP=Math.min(...pcts);
+  if(maxP===0)return;
+  const MIN_D=window.innerWidth<=768?55:36;
+  const smallestTrue=(minP/maxP)*100;
+  if(smallestTrue>=MIN_D){
+    fns.forEach(f=>{const b=f.querySelector('.fn-b');if(b)b.style.width=(parseFloat(f.dataset.pct)/maxP*100)+'%'});
+  }else{
+    const range=maxP-minP||1;
+    fns.forEach(f=>{const p=parseFloat(f.dataset.pct);const b=f.querySelector('.fn-b');if(b)b.style.width=(MIN_D+((p-minP)/range)*(100-MIN_D))+'%'});
+  }
+});
+
+// 横向条形自适应 —— 文字永远塞进条内
+(function(){var MIN_W=28;document.querySelectorAll('.card').forEach(function(card){var bars=[].slice.call(card.querySelectorAll('.bar-b'));if(bars.length<2)return;var pcts=bars.map(function(b){return parseFloat(b.style.width)||0});var maxP=Math.max.apply(null,pcts),minP=Math.min.apply(null,pcts);if(maxP===0||minP>=MIN_W)return;var range=maxP-minP||1;bars.forEach(function(b,i){b.style.width=(MIN_W+((pcts[i]-minP)/range)*(100-MIN_W))+'%'})})})();
+
+// 引文清单与正文引文建立锚点跳转（记录号可点击回看小结）
+// 注意：记录号可能是含字母的长编号，**必须优先读 data-record-no**，
+// 不能用 textContent 过滤数字——那会把 250921...005c1b47 这种号改错。
+document.querySelectorAll('.quote .qno').forEach(function(no){
+  var id=no.getAttribute('data-record-no') || (no.textContent.match(/[0-9A-Za-z_-]{6,}/)||[''])[0];
+  if(id)no.setAttribute('title','点击在文末《引文清单》定位');
+});
+
+// 记录号明细块：点单个记录号复制；点「复制全部」复制全量（不截断，来自 data-rec-nos）
+(function(){
+  function copy(text, done, fail){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fail);
+    }else{
+      try{
+        var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();
+      }catch(e){fail();}
+    }
+  }
+  function flash(el,ok){
+    var old=el.getAttribute('data-raw')||el.textContent;
+    el.setAttribute('data-raw',old);
+    el.textContent=ok?'已复制':'请手动选择';
+    el.classList.add(ok?'ok':'');
+    setTimeout(function(){el.textContent=old;el.classList.remove('ok');},1200);
+  }
+  document.querySelectorAll('.rec-id').forEach(function(el){
+    el.addEventListener('click',function(){
+      copy(el.getAttribute('data-record-no')||el.textContent,function(){el.classList.add('ok');setTimeout(function(){el.classList.remove('ok');},900);},function(){});
+    });
+  });
+  document.querySelectorAll('.rec-copy').forEach(function(btn){
+    var wrap=btn.closest('.rec-wrap');
+    if(!wrap)return;
+    var n=wrap.getAttribute('data-rec-total')||'';
+    var all=(wrap.getAttribute('data-rec-nos')||'').split(',').filter(Boolean).join('\n');
+    btn.addEventListener('click',function(){
+      copy(all,function(){flash(btn,true);},function(){flash(btn,false);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

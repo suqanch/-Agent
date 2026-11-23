@@ -1,0 +1,37 @@
+# Few-shot：以下是虚构教学数据，不是本次运行证据
+只可逐字选择本次 evidence_groups 中的 ref；不要照抄示例编号或数值。
+
+## 完整合法示例
+输入：payload_version=2，evidence_groups.basic=[{"ref":"M/all_calls","value":20,"name":"通话总数","unit":"通","definition":"范围内去重 call_id 数","status":"supported"}]，mapping={"confirmed_rules": {}, "pending_features": ["intent"]}。
+输出：
+{"overview":[{"text":"本期通话总数为 {{M/all_calls}}。","evidence_refs":["M/all_calls"]}],"findings":[],"recommendations":[{"text":"建议核对通话标签口径，再制定跟进安排。","evidence_refs":["M/all_calls"]}],"limitations":["意向口径待确认。"]}
+
+## 数值与路径
+错误：text="通话总数为20。"，即使 evidence_refs 正确也不能手写数值。
+正确：text="通话总数为 {{M/all_calls}}。"，evidence_refs=["M/all_calls"]。
+错误：占位符 {{M/calls}} 未出现在可用引用中；修复时选择真正对应的引用，不能简单删除错误编号伪装成功。
+
+## Mapping
+输入 pending_features 包含 intent：只能描述已提供的原始标签分布，不能称为已确认意向率，也不能补零。
+即使 mapping.confirmed_rules 已确认，也只引用程序已提供的 M/sample_metrics/intent/.../percent 路径；不自行计算，不自行修改映射。
+
+## 原话与 SQL
+假设本次 evidence_groups.asr_quotes 包含 ref="A/demo" 且已校验原话为“想了解车型”：
+合法片段：{"text":"核对样本表达了了解车型的需求。","evidence_refs":["A/demo"]}。
+原话编号不能放进数字占位符 {{A/demo}}；不能自行创造新原话或推算总体准确率。
+假设成功 SQL 返回 Q001/rows/0/calls 且已登记：数值写成 {{Q001/rows/0/calls}}，evidence_refs 包含同一编号。失败或截断查询不得引用。
+
+## 校验反馈
+收到 overview 第某条含未引用数字的反馈后，重新返回包含 overview、findings、recommendations、limitations 的完整结构；修复该条的数字占位符及引用，不只返回差异。
+普通词语“统一、进一步”不是统计数字；“十通、两成、百分之五、第一”仍是数值表达，必须遵守数字引用规则。
+
+## 覆盖与业务口径错配
+错误：“日期完整，接通率为 {{M/by_day/coverage_percent}}。”
+正确：“通话日期字段非空覆盖率为 {{M/by_day/coverage_percent}}%。”
+错误：“有效通话占比为 {{M/raw/analyze_status/coverage_percent}}。”
+正确：“分析状态字段非空覆盖率为 {{M/raw/analyze_status/coverage_percent}}%。”
+业务口径确认且值为零时可以引用；暂无可用观测、映射未确认、零分母时不能写成零。SQL purpose 写“接通率”也不能把 COUNT 或覆盖率改称接通率。
+
+## HTML 前的章节分类
+合法发现示例：{"text":"原始标签需要结合原话核对。","evidence_refs":["M/all_calls"],"section":"lead_quality"}。实际引用必须来自本次目录。
+开放探索条目必须写“待验证假设”；不要为凑章节补写事实。模型返回 JSON，校验后程序生成 HTML。

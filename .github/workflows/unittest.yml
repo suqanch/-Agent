@@ -36,3 +36,14 @@ jobs:
     - name: Generate coverage report
       run: |
         coverage report -m
+
+  auto-weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: '3.11'
+      - run: uv venv .venv
+      - run: uv pip install -e '.[auto-weekly-dev]'
+      - run: bash scripts/auto_weekly/check.sh

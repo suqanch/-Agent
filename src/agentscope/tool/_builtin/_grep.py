@@ -160,12 +160,17 @@ class Grep(ToolBase):
         self,
         middlewares: List[ToolMiddlewareBase] | None = None,
         backend: BackendBase | None = None,
+        *,
+        cwd: str | None = None,
     ) -> None:
         """Initialize the grep tool.
 
         Args:
             middlewares (`List[ToolMiddlewareBase] | None`, optional):
                 Tool middlewares wrapping the tool execution.
+            cwd (`str | None`, optional):
+                Default search directory. Relative paths resolve against it;
+                absolute paths retain their original meaning.
             backend (`BackendBase | None`, optional):
                 The sandbox backend to use for shell execution. When
                 ``None``, a :class:`LocalBackend` is created.
@@ -177,6 +182,7 @@ class Grep(ToolBase):
 
         super().__init__(middlewares=middlewares)
         self._backend = backend or LocalBackend()
+        self._cwd = cwd
 
     async def check_permissions(
         self,
@@ -240,6 +246,8 @@ class Grep(ToolBase):
                 A single suggested rule covering the search directory
         """
         backend_cwd = await self._backend.getcwd()
+        if self._cwd is not None:
+            backend_cwd = self._backend.abspath(self._cwd, cwd=backend_cwd)
         path = tool_input.get("path") or backend_cwd
 
         abs_path = self._backend.abspath(path, cwd=backend_cwd)
@@ -355,7 +363,12 @@ class Grep(ToolBase):
             n: Show line numbers (content mode only, default True)
             **kwargs: Additional parameters (-A, -B, -C)
         """
-        search_path = path or await self._backend.getcwd()
+        backend_cwd = await self._backend.getcwd()
+        if self._cwd is not None:
+            base = self._backend.abspath(self._cwd, cwd=backend_cwd)
+            search_path = self._backend.abspath(path or ".", cwd=base)
+        else:
+            search_path = path or backend_cwd
 
         if head_limit is not None and head_limit < 0:
             return ToolChunk(
@@ -460,10 +473,18 @@ class Grep(ToolBase):
         if not results:
             return ToolChunk(
                 content=[
-                    TextBlock(text=f"No matches found for pattern: {pattern}"),
+                    TextBlock(
+                        text=f"No matches found for pattern: {pattern}\n"
+                        f"Search path: {search_path}\n"
+                        "Zero matches; the requested evidence has not been "
+                        "found. Check the path, pattern and filters or inspect "
+                        "the source file. Do not repeat the unchanged call "
+                        "unless the files have changed.",
+                    ),
                 ],
                 state=ToolResultState.SUCCESS,
                 is_last=True,
+                metadata={"reason": "no_matches", "match_count": 0},
             )
 
         limited, applied_limit = self._apply_head_limit(
@@ -471,6 +492,18 @@ class Grep(ToolBase):
             head_limit,
             offset,
         )
+        if not limited:
+            return ToolChunk(
+                content=[
+                    TextBlock(
+                        text=f"No results on this page: {len(results)} result "
+                        f"rows matched, but offset={offset} is past the last "
+                        "result. Use a smaller offset to read existing matches.",
+                    ),
+                ],
+                state=ToolResultState.SUCCESS,
+                metadata={"match_count": len(results), "returned_count": 0},
+            )
 
         suffix = ""
         if applied_limit is not None:

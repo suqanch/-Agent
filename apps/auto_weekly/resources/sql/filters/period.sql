@@ -1,0 +1,1 @@
+m.start_time>=%s AND m.start_time<%s

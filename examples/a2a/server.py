@@ -6,12 +6,13 @@ An ``AgentExecutor`` bridges the two event models: the agent's streamed
 client sees the reply arrive incrementally. Each A2A ``context_id`` gets its
 own agent, which is what keeps the conversations independent. Run with::
 
-    export DASHSCOPE_API_KEY=sk-...
-    python server.py [--model qwen3.7-max] [--port 9999]
+    python server.py [--model deepseek-V3.2] [--port 9999]
 """
 import argparse
 import asyncio
+import json
 import os
+from pathlib import Path
 
 import uvicorn
 from a2a.server.agent_execution import AgentExecutor, RequestContext
@@ -32,19 +33,31 @@ from a2a.types import (
 from starlette.applications import Starlette
 
 from agentscope.agent import Agent
-from agentscope.credential import DashScopeCredential
+from agentscope.credential import OpenAICredential
 from agentscope.event import TextBlockDeltaEvent
 from agentscope.message import UserMsg
-from agentscope.model import DashScopeChatModel
+from agentscope.model import OpenAIChatModel
 
 
 class AgentScopeExecutor(AgentExecutor):
     """Run one AgentScope agent per A2A context."""
 
-    def __init__(self, model: str, api_key: str) -> None:
+    def __init__(
+        self,
+        model: str,
+        api_key: str,
+        model_base_url: str,
+        timeout: float = 600.0,
+        max_retries: int = 2,
+        extra_body: dict | None = None,
+    ) -> None:
         """Remember how to build an agent for a new conversation."""
         self._model = model
         self._api_key = api_key
+        self._model_base_url = model_base_url
+        self._timeout = timeout
+        self._max_retries = max_retries
+        self._extra_body = extra_body
         self._agents: dict[str, Agent] = {}
 
     async def execute(
@@ -60,10 +73,16 @@ class AgentScopeExecutor(AgentExecutor):
             self._agents[context.context_id] = Agent(
                 name="Friday",
                 system_prompt="You are a helpful assistant named Friday.",
-                model=DashScopeChatModel(
-                    credential=DashScopeCredential(api_key=self._api_key),
+                model=OpenAIChatModel(
+                    credential=OpenAICredential(
+                        api_key=self._api_key,
+                        base_url=self._model_base_url,
+                    ),
                     model=self._model,
                     stream=True,
+                    max_retries=self._max_retries,
+                    client_kwargs={"timeout": self._timeout, "max_retries": 0},
+                    extra_body=self._extra_body,
                 ),
             )
         agent = self._agents[context.context_id]
@@ -126,7 +145,15 @@ class AgentScopeExecutor(AgentExecutor):
         ).cancel()
 
 
-def create_app(base_url: str, model: str, api_key: str) -> Starlette:
+def create_app(
+    base_url: str,
+    model: str,
+    api_key: str,
+    model_base_url: str,
+    timeout: float = 600.0,
+    max_retries: int = 2,
+    extra_body: dict | None = None,
+) -> Starlette:
     """Build the A2A 1.0 application serving the agent."""
     card = AgentCard(
         name="Friday",
@@ -152,7 +179,14 @@ def create_app(base_url: str, model: str, api_key: str) -> Starlette:
         ],
     )
     handler = DefaultRequestHandler(
-        agent_executor=AgentScopeExecutor(model=model, api_key=api_key),
+        agent_executor=AgentScopeExecutor(
+            model=model,
+            api_key=api_key,
+            model_base_url=model_base_url,
+            timeout=timeout,
+            max_retries=max_retries,
+            extra_body=extra_body,
+        ),
         task_store=InMemoryTaskStore(),
         agent_card=card,
     )
@@ -167,22 +201,48 @@ def create_app(base_url: str, model: str, api_key: str) -> Starlette:
 async def main() -> None:
     """The main entry point of the server."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", default="qwen3.7-max")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path(__file__).with_name("model_config.json.local"),
+    )
+    parser.add_argument("--model", help="Configured model name or API model ID")
+    parser.add_argument("--base-url", help="Override the model API endpoint")
+    parser.add_argument("--thinking", action="store_true")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=9999)
     args = parser.parse_args()
 
-    api_key = os.environ.get("DASHSCOPE_API_KEY")
+    config = json.loads(args.config.read_text()) if args.config.exists() else {}
+    selected = args.model or os.environ.get("OPENAI_MODEL") or config.get(
+        "default_model", "Qwen3-235B-A22B-Private",
+    )
+    settings = config.get("models", {}).get(selected, {})
+    api_key = os.environ.get("OPENAI_API_KEY") or settings.get("api_key")
     if not api_key:
         raise RuntimeError(
-            "Set the DASHSCOPE_API_KEY environment variable before "
-            "running this demo.",
+            "Set OPENAI_API_KEY or provide api_key in --config.",
         )
 
+    model_base_url = (
+        args.base_url
+        or os.environ.get("OPENAI_BASE_URL")
+        or settings.get("base_url")
+        or "https://openai.uniin.cn/openapi/v2"
+    )
+    if args.thinking and not settings.get("when_thinking_enabled"):
+        parser.error("The selected model has no configured thinking options.")
     app = create_app(
         base_url=f"http://{args.host}:{args.port}",
-        model=args.model,
+        model=settings.get("model", selected),
         api_key=api_key,
+        model_base_url=model_base_url,
+        timeout=settings.get("timeout", 600.0),
+        max_retries=settings.get("max_retries", 2),
+        extra_body=(
+            settings["when_thinking_enabled"].get("extra_body")
+            if args.thinking else None
+        ),
     )
     await uvicorn.Server(
         uvicorn.Config(app, host=args.host, port=args.port),

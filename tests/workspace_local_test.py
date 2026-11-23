@@ -101,6 +101,32 @@ class _LongResultTool(ToolBase):
 class TestLocalWorkspaceTools(IsolatedAsyncioTestCase):
     """Test cases for LocalWorkspace builtin tools."""
 
+    async def test_tools_share_workspace_default_without_chdir(self) -> None:
+        """Two workspaces resolve the same search independently."""
+        host_cwd = os.getcwd()
+        with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
+            for directory, filename in ((first, "first.txt"), (second, "second.txt")):
+                workspace = LocalWorkspace(workdir=directory)
+                tools = {tool.name: tool for tool in await workspace.list_tools()}
+                backend = workspace.get_backend()
+                await backend.write_file(os.path.join(directory, "nested", filename), b"workspace evidence")
+                for tool in tools.values():
+                    self.assertIs(tool._backend, backend)
+                self.assertEqual(tools["Bash"]._cwd, directory)
+                self.assertEqual(tools["Glob"]._cwd, directory)
+                self.assertEqual(tools["Grep"]._cwd, directory)
+                for path, pattern in ((None, "nested/*.txt"), (".", "nested/*.txt"), ("nested", "*.txt")):
+                    result = await tools["Glob"](pattern=pattern, path=path)
+                    self.assertEqual(result.content[0].text, os.path.join(directory, "nested", filename))
+                # Grep used to inherit the process cwd even though Bash had
+                # the correct workspace. Exercise its real subprocess too.
+                for path in (None, ".", "nested"):
+                    result = await tools["Grep"](pattern="workspace evidence", path=path)
+                    self.assertEqual(result.state, ToolResultState.SUCCESS)
+                    self.assertIn(filename, result.content[0].text)
+                await workspace.close()
+        self.assertEqual(os.getcwd(), host_cwd)
+
     async def test_list_tools_builtin_posix_uses_bash(self) -> None:
         """A POSIX local workspace returns Bash and filesystem tools."""
         with tempfile.TemporaryDirectory() as workdir:

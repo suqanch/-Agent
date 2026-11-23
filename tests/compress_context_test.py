@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """A template test case."""
+
 # pylint: disable=protected-access, too-many-public-methods
 import hashlib
 import json
@@ -297,6 +298,57 @@ class ContextCompressionTest(IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self) -> None:
         """The async setup method."""
+
+    async def test_separate_compression_model(self):
+        """Trigger uses work capacity; only summary generation uses compressor."""
+        from unittest.mock import AsyncMock
+
+        work = MockModel(context_size=100)
+        compressor = MockModel(context_size=1000)
+        content = dict.fromkeys(
+            (
+                "task_overview",
+                "current_state",
+                "important_discoveries",
+                "next_steps",
+                "context_to_preserve",
+            ),
+            "summary",
+        )
+        compressor.set_structured_response(StructuredResponse(content=content))
+        work.generate_structured_output = AsyncMock(
+            side_effect=AssertionError("work model used")
+        )
+        agent = Agent(
+            name="test",
+            system_prompt="test",
+            model=work,
+            compression_model=compressor,
+            state=AgentState(context=[UserMsg("user", "x" * 400)]),
+            context_config=ContextConfig(
+                trigger_ratio=0.7,
+                reserve_ratio=0.2,
+                compression_fallback_to_truncation=False,
+            ),
+        )
+        await agent.compress_context()
+        self.assertIn("summary", str(agent.state.summary))
+        work.generate_structured_output.assert_not_awaited()
+        self.assertIs(agent.model, work)
+        self.assertIs(
+            Agent(name="legacy", system_prompt="", model=work).compression_model, work
+        )
+
+        agent.state.context = [UserMsg("user", "x" * 400)]
+        before = agent.state.summary
+        compressor.generate_structured_output = AsyncMock(
+            side_effect=RuntimeError("failed")
+        )
+        with self.assertRaises(RuntimeError):
+            await agent.compress_context()
+        self.assertEqual(agent.state.summary, before)
+        self.assertEqual(len(agent.state.context), 1)
+        self.assertIs(agent.model, work)
 
     async def test_split_function(self) -> None:
         """The template test."""

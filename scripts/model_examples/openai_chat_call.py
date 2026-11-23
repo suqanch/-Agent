@@ -3,6 +3,9 @@
 import asyncio
 import json
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 from pydantic import BaseModel, Field
 
@@ -19,6 +22,9 @@ from agentscope.credential import OpenAICredential
 from agentscope.tool import Toolkit, ToolChoice, FunctionTool
 
 
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+
+
 # ---------------------------------------------------------------------------
 # Example 1: Simple user message (streaming)
 # ---------------------------------------------------------------------------
@@ -29,14 +35,11 @@ async def example_simple_call() -> None:
     model = OpenAIChatModel(
         credential=OpenAICredential(
             api_key=os.environ["OPENAI_API_KEY"],
+            base_url=os.environ["OPENAI_BASE_URL"],
         ),
-        model="o4-mini",
+        model=os.environ.get("OPENAI_MODEL", "Qwen3-235B-A22B-Private"),
         stream=True,
         context_size=200_000,
-        parameters=OpenAIChatModel.Parameters(
-            thinking_enable=True,
-            reasoning_effort="low",
-        ),
     )
 
     msgs = [
@@ -46,9 +49,10 @@ async def example_simple_call() -> None:
             role="user",
         ),
     ]
-
+    print(msgs)
     print("=== Simple Call ===")
-    await stream_and_collect(await model(msgs))
+    
+    # await stream_and_collect(await model(msgs))
 
 
 # ---------------------------------------------------------------------------
@@ -76,14 +80,11 @@ async def example_tool_call() -> None:
     model = OpenAIChatModel(
         credential=OpenAICredential(
             api_key=os.environ["OPENAI_API_KEY"],
+            base_url=os.environ["OPENAI_BASE_URL"],
         ),
-        model="o4-mini",
+        model=os.environ.get("OPENAI_MODEL", "Qwen3-235B-A22B-Private"),
         stream=True,
         context_size=200_000,
-        parameters=OpenAIChatModel.Parameters(
-            thinking_enable=True,
-            reasoning_effort="low",
-        ),
     )
 
     msgs = [
@@ -93,18 +94,20 @@ async def example_tool_call() -> None:
             role="user",
         ),
     ]
-
+    print(f'Msgs: {msgs}')
     # First call: model decides to call a tool
     print("=== Tool Call - Round 1 ===")
     response = await stream_and_collect(
         await model(msgs, tools=tools, tool_choice=ToolChoice(mode="auto")),
     )
-    print(response)
+    print(f'Model Response: {response}')
 
     tool_calls = [b for b in response.content if isinstance(b, ToolCallBlock)]
     if tool_calls:
         tool_result_blocks = []
         for tool_call in tool_calls:
+            print("Tool call:")
+            print(tool_call)
             args = json.loads(tool_call.input)
             result = get_weather(**args)
             tool_result_blocks.append(
@@ -121,14 +124,18 @@ async def example_tool_call() -> None:
             content=response.content,
             role="assistant",
         )
+
+        print(f'assistant_msg: {assistant_msg}')
+
         tool_result_msg = Msg(
             name="tool",
             content=tool_result_blocks,
             role="assistant",
         )
+        print(f'tool_result_msg: {tool_result_msg}')
         msgs = msgs + [assistant_msg, tool_result_msg]
 
-        print("=== Tool Call - Round 2 (Final) ===")
+        # print("=== Tool Call - Round 2 (Final) ===")
         await stream_and_collect(await model(msgs))
 
 
@@ -152,14 +159,11 @@ async def example_structured_output() -> None:
     model = OpenAIChatModel(
         credential=OpenAICredential(
             api_key=os.environ["OPENAI_API_KEY"],
+            base_url=os.environ["OPENAI_BASE_URL"],
         ),
-        model="o4-mini",
+        model=os.environ.get("OPENAI_MODEL", "Qwen3-235B-A22B-Private"),
         stream=True,
         context_size=200_000,
-        parameters=OpenAIChatModel.Parameters(
-            thinking_enable=True,
-            reasoning_effort="low",
-        ),
     )
 
     msgs = [
@@ -186,6 +190,6 @@ async def example_structured_output() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(example_simple_call())
+    # asyncio.run(example_simple_call())
     asyncio.run(example_tool_call())
-    asyncio.run(example_structured_output())
+    # asyncio.run(example_structured_output())

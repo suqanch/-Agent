@@ -1,0 +1,54 @@
+{
+  "default_model": "Qwen3-235B-A22B-Private",
+  "models": {
+    "Qwen3-235B-A22B-Private": {
+      "model": "Qwen3-235B-A22B-Private",
+      "base_url": "https://openai.uniin.cn/openapi/v2",
+      "api_key": "",
+      "timeout": 600.0,
+      "max_retries": 2,
+      "when_thinking_enabled": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      }
+    },
+    "deepseek-V3.2": {
+      "model": "ep-20251211085253-x6k2c",
+      "base_url": "https://openai.uniin.cn/openapi/v2",
+      "api_key": "",
+      "timeout": 600.0,
+      "max_retries": 2,
+      "when_thinking_enabled": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      }
+    },
+    "Doubao-Seed-2.0-pro": {
+      "model": "Doubao-Seed-2.0-pro",
+      "base_url": "https://openai.uniin.cn/openapi/v2",
+      "api_key": "",
+      "timeout": 600.0,
+      "max_retries": 2,
+      "when_thinking_enabled": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      }
+    },
+    "deepseek-v4-flash-czf0": {
+      "model": "deepseek-v4-flash-czf0",
+      "base_url": "https://openai.uniin.cn/openapi/v2",
+      "api_key": "",
+      "timeout": 600.0,
+      "max_retries": 2
+    }
+  }
+}

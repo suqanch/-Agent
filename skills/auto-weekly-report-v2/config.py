@@ -1,0 +1,9 @@
+AUTO_WEEKLY2_ACCOUNT_ID = "8aa9ae929ed5c056019ef8c602a60653"
+AUTO_WEEKLY2_START_DATE = "2026-11-02"
+AUTO_WEEKLY2_END_DATE = "2026-11-08"
+AUTO_WEEKLY2_TAG_ASR_SAMPLES = 5
+
+# 以下只影响离线材料整理；修改后重跑prepare，无需重新取数。
+# 03和05每个专题的10通上限在prepare中固定。
+# 每通ASR正文的字符上限；按时间顺序保留完整片段，不截断片段中的一句话。
+AUTO_WEEKLY2_ASR_MAX_CHARS = 1500
