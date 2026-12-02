@@ -18,6 +18,23 @@ from apps.auto_weekly5.model import build_model
 
 
 class MessageFormatTests(unittest.IsolatedAsyncioTestCase):
+    async def test_compression_model_inherits_stream_setting(self):
+        for configured_stream in (True, False):
+            with self.subTest(configured_stream=configured_stream):
+                values = environment()
+                values["AUTO_WEEKLY5_MODEL_STREAM"] = str(configured_stream).lower()
+                with patch.dict(os.environ, values, clear=True):
+                    settings = load_settings()
+                model = build_model(
+                    settings,
+                    settings.leader,
+                    purpose="compression",
+                )
+                try:
+                    self.assertIs(model.stream, configured_stream)
+                finally:
+                    await model.client.close()
+
     async def test_only_blank_arguments_change_and_history_is_unchanged(self):
         arguments = ["", " \n\t", "{}", '{"value":"ok"}', '{"broken":']
         for mode in ("openai", "merge_user_turns"):
@@ -120,7 +137,7 @@ class MessageFormatTests(unittest.IsolatedAsyncioTestCase):
             model=settings.model | {"stream": False, "max_retries": 0},
             client=settings.client | {"http_client": client, "max_retries": 0},
         )
-        model = build_model(configured, "leader")
+        model = build_model(configured, configured.leader, purpose="reasoning")
         agent = Agent(
             name="test",
             system_prompt="查看任务后回复ok。",

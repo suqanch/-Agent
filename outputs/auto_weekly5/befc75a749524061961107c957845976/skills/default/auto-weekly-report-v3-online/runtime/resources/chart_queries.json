@@ -1,0 +1,14 @@
+[
+  {"query_id": "2_1_1", "title": "总通话量"},
+  {"query_id": "2_2_1", "title": "应答、呼入呼出与时长总量"},
+  {"query_id": "business_pool", "title": "业务分析池"},
+  {"query_id": "3_1_1", "title": "客户意向档计数"},
+  {"query_id": "3_2_1", "title": "加微标签记录客户数"},
+  {"query_id": "3_3_1", "title": "加微标签记录与客户意向档"},
+  {"query_id": "3_4_1", "title": "时长档与意向率"},
+  {"query_id": "3_5_1", "title": "时段与意向率"},
+  {"query_id": "3_6_1", "title": "触达频次与客户意向率"},
+  {"query_id": "4_2_1", "title": "标签原值与意向率", "uses_tag_names": true},
+  {"query_id": "4_3_1", "title": "标签覆盖量", "uses_tag_names": true},
+  {"query_id": "4_4_1", "title": "高频热词 Top15 与意向率"}
+]

@@ -1,0 +1,303 @@
+{
+  "scope": {
+    "account_id": "8aa9ae929ed5c056019ef8c602a60653",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "tenant_id": null,
+    "industry": null
+  },
+  "sampling": {
+    "tag_asr_samples": 5
+  },
+  "status": "prepared",
+  "queries": [
+    {
+      "key": "tag-001",
+      "kind": "tag",
+      "group": "从事职业"
+    },
+    {
+      "key": "tag-002",
+      "kind": "tag",
+      "group": "员工优质话术"
+    },
+    {
+      "key": "tag-003",
+      "kind": "tag",
+      "group": "员工情绪"
+    },
+    {
+      "key": "tag-004",
+      "kind": "tag",
+      "group": "员工是否加微信"
+    },
+    {
+      "key": "tag-005",
+      "kind": "tag",
+      "group": "员工解决客户问题的态度"
+    },
+    {
+      "key": "tag-006",
+      "kind": "tag",
+      "group": "员工话术优化建议"
+    },
+    {
+      "key": "tag-007",
+      "kind": "tag",
+      "group": "员工负向话术"
+    },
+    {
+      "key": "tag-008",
+      "kind": "tag",
+      "group": "员工违规用语"
+    },
+    {
+      "key": "tag-009",
+      "kind": "tag",
+      "group": "员工通话时长有效性"
+    },
+    {
+      "key": "tag-010",
+      "kind": "tag",
+      "group": "员工通话评分及分析依据"
+    },
+    {
+      "key": "tag-011",
+      "kind": "tag",
+      "group": "婚姻"
+    },
+    {
+      "key": "tag-012",
+      "kind": "tag",
+      "group": "学历"
+    },
+    {
+      "key": "tag-013",
+      "kind": "tag",
+      "group": "客户到店预约时间"
+    },
+    {
+      "key": "tag-014",
+      "kind": "tag",
+      "group": "客户情绪"
+    },
+    {
+      "key": "tag-015",
+      "kind": "tag",
+      "group": "客户所属行业"
+    },
+    {
+      "key": "tag-016",
+      "kind": "tag",
+      "group": "客户是否同意邀约到店看车"
+    },
+    {
+      "key": "tag-017",
+      "kind": "tag",
+      "group": "客户消费力"
+    },
+    {
+      "key": "tag-018",
+      "kind": "tag",
+      "group": "客户问题清单"
+    },
+    {
+      "key": "tag-019",
+      "kind": "tag",
+      "group": "居住地"
+    },
+    {
+      "key": "tag-020",
+      "kind": "tag",
+      "group": "工作地"
+    },
+    {
+      "key": "tag-021",
+      "kind": "tag",
+      "group": "性别"
+    },
+    {
+      "key": "tag-022",
+      "kind": "tag",
+      "group": "是否同意添加微信"
+    },
+    {
+      "key": "tag-023",
+      "kind": "tag",
+      "group": "是否有子女"
+    },
+    {
+      "key": "tag-024",
+      "kind": "tag",
+      "group": "沟通占比"
+    },
+    {
+      "key": "tag-025",
+      "kind": "tag",
+      "group": "用户年龄"
+    },
+    {
+      "key": "tag-026",
+      "kind": "tag",
+      "group": "用户异议分析"
+    },
+    {
+      "key": "tag-027",
+      "kind": "tag",
+      "group": "用户房产状况"
+    },
+    {
+      "key": "tag-028",
+      "kind": "tag",
+      "group": "用户核心诉求"
+    },
+    {
+      "key": "tag-029",
+      "kind": "tag",
+      "group": "用户流失风险"
+    },
+    {
+      "key": "tag-030",
+      "kind": "tag",
+      "group": "用户购买意向"
+    },
+    {
+      "key": "tag-031",
+      "kind": "tag",
+      "group": "用户购买预算"
+    },
+    {
+      "key": "tag-032",
+      "kind": "tag",
+      "group": "用户车产状况"
+    },
+    {
+      "key": "tag-033",
+      "kind": "tag",
+      "group": "用车场景"
+    },
+    {
+      "key": "tag-034",
+      "kind": "tag",
+      "group": "用车对象"
+    },
+    {
+      "key": "tag-035",
+      "kind": "tag",
+      "group": "营销通话关键词"
+    },
+    {
+      "key": "tag-036",
+      "kind": "tag",
+      "group": "试驾意愿"
+    },
+    {
+      "key": "tag-037",
+      "kind": "tag",
+      "group": "购置类型"
+    },
+    {
+      "key": "speech-middle_high",
+      "kind": "speech",
+      "group": "middle_high"
+    },
+    {
+      "key": "speech-positive_emotion",
+      "kind": "speech",
+      "group": "positive_emotion"
+    },
+    {
+      "key": "chart-2_1_1",
+      "kind": "chart",
+      "query_id": "2_1_1",
+      "title": "总通话量"
+    },
+    {
+      "key": "chart-2_2_1",
+      "kind": "chart",
+      "query_id": "2_2_1",
+      "title": "应答、呼入呼出与时长总量"
+    },
+    {
+      "key": "chart-business_pool",
+      "kind": "chart",
+      "query_id": "business_pool",
+      "title": "业务分析池"
+    },
+    {
+      "key": "chart-3_1_1",
+      "kind": "chart",
+      "query_id": "3_1_1",
+      "title": "客户意向档计数"
+    },
+    {
+      "key": "chart-3_2_1",
+      "kind": "chart",
+      "query_id": "3_2_1",
+      "title": "加微标签记录客户数"
+    },
+    {
+      "key": "chart-3_3_1",
+      "kind": "chart",
+      "query_id": "3_3_1",
+      "title": "加微标签记录与客户意向档"
+    },
+    {
+      "key": "chart-3_4_1",
+      "kind": "chart",
+      "query_id": "3_4_1",
+      "title": "时长档与意向率"
+    },
+    {
+      "key": "chart-3_5_1",
+      "kind": "chart",
+      "query_id": "3_5_1",
+      "title": "时段与意向率"
+    },
+    {
+      "key": "chart-3_6_1",
+      "kind": "chart",
+      "query_id": "3_6_1",
+      "title": "触达频次与客户意向率"
+    },
+    {
+      "key": "chart-4_2_1",
+      "kind": "chart",
+      "query_id": "4_2_1",
+      "title": "标签原值与意向率"
+    },
+    {
+      "key": "chart-4_3_1",
+      "kind": "chart",
+      "query_id": "4_3_1",
+      "title": "标签覆盖量"
+    },
+    {
+      "key": "chart-4_4_1",
+      "kind": "chart",
+      "query_id": "4_4_1",
+      "title": "高频热词 Top15 与意向率"
+    }
+  ],
+  "chart_plan": {
+    "schema_version": 1,
+    "storage": "chart_data",
+    "model_input": false,
+    "query_count": 12
+  },
+  "chart_status": "partial",
+  "chart_output": "chart_data/charts.html",
+  "report_status": "complete",
+  "preprocessing": {
+    "calls_per_topic": 10,
+    "asr_max_chars": 1500
+  },
+  "missing_chapters": [],
+  "chart_embedded_output": "report.html",
+  "chart_embedded_chapters": [
+    "01",
+    "02",
+    "03",
+    "04"
+  ]
+}

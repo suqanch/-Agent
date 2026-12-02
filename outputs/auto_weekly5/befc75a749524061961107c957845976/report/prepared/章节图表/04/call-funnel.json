@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "chapter": "04",
+  "data_revision": "2ac641ed4a3f8e0314395bfecb56fafd6f5432988f2a2eaf4b82597feecbd895",
+  "status": "available",
+  "insert_after": "## 核心判断",
+  "chart_spec": {
+    "id": "chapter04_call_funnel",
+    "purpose": "展示总通话、应答通话与业务分析池的阶段数量",
+    "type": "auto",
+    "dataset_id": "call_funnel",
+    "category": "stage",
+    "category_label": "阶段",
+    "series": [
+      {
+        "field": "call_count",
+        "label": "通话量",
+        "unit": "通"
+      }
+    ]
+  },
+  "dataset": {
+    "source_queries": [
+      "2_1_1",
+      "2_2_1",
+      "business_pool"
+    ],
+    "category_field": "stage",
+    "entity": "call",
+    "monotonic": true,
+    "rows": [
+      {
+        "stage": "总通话",
+        "call_count": 4144,
+        "overall_rate": 1.0,
+        "source": {
+          "query_id": "2_1_1",
+          "row_index": 0
+        }
+      },
+      {
+        "stage": "应答通话",
+        "call_count": 2472,
+        "overall_rate": 0.5965250965250966,
+        "source": {
+          "query_id": "2_2_1",
+          "row_index": 0
+        }
+      },
+      {
+        "stage": "业务分析池（>10秒且排除internal/invalid）",
+        "call_count": 1500,
+        "overall_rate": 0.36196911196911197,
+        "source": {
+          "query_id": "business_pool",
+          "row_index": 0
+        }
+      }
+    ]
+  },
+  "interpretation_rules": [
+    "第三阶段是SQL业务分析池，不得与接口统计的30秒以上通话口径混同。",
+    "阶段数量不单调时不解释为转化漏斗。"
+  ]
+}

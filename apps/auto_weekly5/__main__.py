@@ -22,8 +22,8 @@ from .session import (
     open_or_create_session,
 )
 from .task_plan import initialize_fixed_tasks
-from .team import build_team
-from .tracing import setup_tracing
+from .team import build_team, close_agent_models
+from .tracing import setup_telemetry
 
 # python -m 时模块名为 __main__，仍接入 app5 的持久日志处理器。
 logger = logging.getLogger("apps.auto_weekly5")
@@ -116,19 +116,28 @@ async def main(argv=None):
                 async with LocalWorkspace(
                     workdir=str(directory),
                     workspace_id=identity,
-                    skill_paths=[] if resuming else [str(settings.skill_path)],
+                    skill_paths=(
+                        []
+                        if resuming
+                        else [
+                            str(settings.report_skill_path),
+                            str(settings.html_skill_path),
+                        ]
+                    ),
                     instructions=WEEKLY_WORKSPACE_INSTRUCTIONS,
                 ) as workspace:
+                    skills = await workspace.list_skills()
                     skill = next(
-                        (
-                            s
-                            for s in await workspace.list_skills()
-                            if s.name == settings.skill_name
-                        ),
+                        (s for s in skills if s.name == settings.report_skill_name),
                         None,
                     )
                     if skill is None:
-                        parser.error("工作区缺少配置的 Skill")
+                        parser.error("工作区缺少 V3 周报 Skill")
+                    if not any(
+                        candidate.name == settings.html_skill_name
+                        for candidate in skills
+                    ):
+                        parser.error("工作区缺少 baoyu Markdown-to-HTML Skill")
                     config = Path(skill.dir) / "config.py"
                     expected = "".join(
                         f"{k} = {v!r}\n" for k, v in settings.scope.items()
@@ -142,7 +151,7 @@ async def main(argv=None):
                     persistence = SessionPersistenceMiddleware(
                         storage, identity, settings.user_id, settings.agent_id
                     )
-                    tracer_provider = setup_tracing(settings, identity)
+                    telemetry = setup_telemetry(settings, identity, directory)
                     # Data collection and preprocessing are deterministic host
                     # work.  No model client or agent is constructed until the
                     # complete prepared handoff exists.
@@ -153,8 +162,8 @@ async def main(argv=None):
                             Path(skill.dir),
                         )
                     except BaseException:
-                        if tracer_provider is not None:
-                            tracer_provider.shutdown()
+                        if telemetry is not None:
+                            telemetry.shutdown()
                         raise
                     try:
                         tasks_created = initialize_fixed_tasks(
@@ -171,13 +180,12 @@ async def main(argv=None):
                                 state=state,
                             )
                             logger.info(
-                                "宿主一次性初始化16项官方Task："
-                                "session=%s",
+                                "宿主一次性初始化16项官方Task：session=%s",
                                 identity,
                             )
                     except BaseException:
-                        if tracer_provider is not None:
-                            tracer_provider.shutdown()
+                        if telemetry is not None:
+                            telemetry.shutdown()
                         raise
                     try:
                         team = await build_team(
@@ -188,27 +196,28 @@ async def main(argv=None):
                             skill,
                         )
                     except BaseException:
-                        if tracer_provider is not None:
-                            tracer_provider.shutdown()
+                        if telemetry is not None:
+                            telemetry.shutdown()
                         raise
-                    await persistence.save(team.leader)
-                    print(
-                        "数据已prepared且固定任务已就绪；输入生成指令开始；"
-                        "任务进度由官方Task工具保存；"
-                        "exit 退出。",
-                        flush=True,
-                    )
                     try:
+                        await persistence.save(team.leader)
+                        print(
+                            "数据已prepared且固定任务已就绪；"
+                            "输入生成指令开始；"
+                            "任务进度由官方Task工具保存；"
+                            "exit 退出。",
+                            flush=True,
+                        )
                         await launch_console(team, **settings.console)
                     finally:
                         try:
                             await persistence.save(team.leader)
                         finally:
                             try:
-                                await team.leader.model.client.close()
+                                await close_agent_models(team.leader)
                             finally:
-                                if tracer_provider is not None:
-                                    tracer_provider.shutdown()
+                                if telemetry is not None:
+                                    telemetry.shutdown()
 
 
 if __name__ == "__main__":

@@ -12,6 +12,14 @@ class CompressionLimitMiddleware(MiddlewareBase):
         self.max_compressions = max_compressions
         self.count = 0
 
+    @staticmethod
+    def _content_units(context):
+        """Count blocks, while keeping simple test doubles as one unit."""
+        return sum(
+            len(message.content) if hasattr(message, "content") else 1
+            for message in context
+        )
+
     async def on_compress_context(
         self,
         agent,
@@ -29,13 +37,12 @@ class CompressionLimitMiddleware(MiddlewareBase):
             threshold = config.trigger_ratio * agent.model.context_size
             if tokens >= threshold:
                 raise RuntimeError(
-                    "Worker已达到上下文压缩次数上限"
-                    f"（{self.max_compressions}次）",
+                    f"Worker已达到上下文压缩次数上限（{self.max_compressions}次）",
                 )
             # 未到阈值时，原始压缩实现也只会立即返回。
             return
 
-        before = len(agent.state.context)
+        before = self._content_units(agent.state.context)
         await next_handler(**input_kwargs)
-        if len(agent.state.context) < before:
+        if self._content_units(agent.state.context) < before:
             self.count += 1

@@ -1,0 +1,6072 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "account_id": "8aa9ae929ed5c056019ef8c602a60653",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "tenant_id": null,
+    "industry": null
+  },
+  "data_revision": "ce3f2f9ff0bdbecff8edd0d6347e3ce37bf9c4c0989826a722b2e1623a4449ea",
+  "retention": {
+    "raw": "raw/chart-*/part-*.jsonl",
+    "normalized": "chart_data/datasets.json",
+    "model_input": false
+  },
+  "datasets": {
+    "duration_intent": {
+      "source_queries": [
+        "3_4_1"
+      ],
+      "category_field": "range_name",
+      "entity": "call",
+      "rows": [
+        {
+          "range_name": "30秒以下",
+          "call_count": 662,
+          "high_intent_call_count": 25,
+          "high_intent_rate": 0.0377643504531722,
+          "medium_intent_call_count": 58,
+          "medium_intent_rate": 0.08761329305135952,
+          "positive_call_count": 83,
+          "positive_rate": 0.12537764350453173,
+          "source": {
+            "query_id": "3_4_1",
+            "row_index": 0
+          }
+        },
+        {
+          "range_name": "30-60秒",
+          "call_count": 359,
+          "high_intent_call_count": 14,
+          "high_intent_rate": 0.03899721448467967,
+          "medium_intent_call_count": 90,
+          "medium_intent_rate": 0.25069637883008355,
+          "positive_call_count": 104,
+          "positive_rate": 0.28969359331476324,
+          "source": {
+            "query_id": "3_4_1",
+            "row_index": 1
+          }
+        },
+        {
+          "range_name": "60-120秒",
+          "call_count": 257,
+          "high_intent_call_count": 20,
+          "high_intent_rate": 0.07782101167315175,
+          "medium_intent_call_count": 123,
+          "medium_intent_rate": 0.4785992217898833,
+          "positive_call_count": 143,
+          "positive_rate": 0.556420233463035,
+          "source": {
+            "query_id": "3_4_1",
+            "row_index": 2
+          }
+        },
+        {
+          "range_name": "120秒以上",
+          "call_count": 222,
+          "high_intent_call_count": 32,
+          "high_intent_rate": 0.14414414414414414,
+          "medium_intent_call_count": 139,
+          "medium_intent_rate": 0.6261261261261262,
+          "positive_call_count": 171,
+          "positive_rate": 0.7702702702702703,
+          "source": {
+            "query_id": "3_4_1",
+            "row_index": 3
+          }
+        }
+      ]
+    },
+    "time_intent": {
+      "source_queries": [
+        "3_5_1"
+      ],
+      "category_field": "range_name",
+      "entity": "call",
+      "rows": [
+        {
+          "range_name": "08:00-10:00",
+          "call_count": 63,
+          "high_intent_call_count": 3,
+          "high_intent_rate": 0.047619047619047616,
+          "medium_intent_call_count": 22,
+          "medium_intent_rate": 0.3492063492063492,
+          "positive_call_count": 25,
+          "positive_rate": 0.3968253968253968,
+          "source": {
+            "query_id": "3_5_1",
+            "row_index": 0
+          }
+        },
+        {
+          "range_name": "10:00-12:00",
+          "call_count": 336,
+          "high_intent_call_count": 19,
+          "high_intent_rate": 0.05654761904761905,
+          "medium_intent_call_count": 109,
+          "medium_intent_rate": 0.3244047619047619,
+          "positive_call_count": 128,
+          "positive_rate": 0.38095238095238093,
+          "source": {
+            "query_id": "3_5_1",
+            "row_index": 1
+          }
+        },
+        {
+          "range_name": "12:00-14:00",
+          "call_count": 79,
+          "high_intent_call_count": 12,
+          "high_intent_rate": 0.1518987341772152,
+          "medium_intent_call_count": 24,
+          "medium_intent_rate": 0.3037974683544304,
+          "positive_call_count": 36,
+          "positive_rate": 0.45569620253164556,
+          "source": {
+            "query_id": "3_5_1",
+            "row_index": 2
+          }
+        },
+        {
+          "range_name": "14:00-16:00",
+          "call_count": 565,
+          "high_intent_call_count": 35,
+          "high_intent_rate": 0.061946902654867256,
+          "medium_intent_call_count": 137,
+          "medium_intent_rate": 0.2424778761061947,
+          "positive_call_count": 172,
+          "positive_rate": 0.30442477876106194,
+          "source": {
+            "query_id": "3_5_1",
+            "row_index": 3
+          }
+        },
+        {
+          "range_name": "16:00-18:00",
+          "call_count": 346,
+          "high_intent_call_count": 18,
+          "high_intent_rate": 0.05202312138728324,
+          "medium_intent_call_count": 92,
+          "medium_intent_rate": 0.2658959537572254,
+          "positive_call_count": 110,
+          "positive_rate": 0.3179190751445087,
+          "source": {
+            "query_id": "3_5_1",
+            "row_index": 4
+          }
+        },
+        {
+          "range_name": "18:00-20:00",
+          "call_count": 74,
+          "high_intent_call_count": 4,
+          "high_intent_rate": 0.05405405405405406,
+          "medium_intent_call_count": 20,
+          "medium_intent_rate": 0.2702702702702703,
+          "positive_call_count": 24,
+          "positive_rate": 0.32432432432432434,
+          "source": {
+            "query_id": "3_5_1",
+            "row_index": 5
+          }
+        },
+        {
+          "range_name": "20:00-08:00",
+          "call_count": 37,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 6,
+          "medium_intent_rate": 0.16216216216216217,
+          "positive_call_count": 6,
+          "positive_rate": 0.16216216216216217,
+          "source": {
+            "query_id": "3_5_1",
+            "row_index": 6
+          }
+        }
+      ]
+    },
+    "keyword_intent": {
+      "source_queries": [
+        "4_4_1"
+      ],
+      "category_field": "word",
+      "entity": "call",
+      "rows": []
+    },
+    "touch_intent": {
+      "source_queries": [
+        "3_6_1"
+      ],
+      "category_field": "range_name",
+      "entity": "customer",
+      "rows": [
+        {
+          "range_name": "单次触达客户（周期内1通·首次建联/首拨为主）",
+          "call_count": null,
+          "customer_count": 1283,
+          "high_intent_cust_count": 51,
+          "high_intent_rate": 0.03975058456742011,
+          "medium_intent_cust_count": 321,
+          "medium_intent_rate": 0.25019485580670303,
+          "positive_cust_count": 372,
+          "positive_rate": 0.2899454403741232,
+          "source": {
+            "query_id": "3_6_1",
+            "row_index": 0
+          }
+        },
+        {
+          "range_name": "多次回访客户（周期内2-3通·持续跟进回访）",
+          "call_count": null,
+          "customer_count": 92,
+          "high_intent_cust_count": 14,
+          "high_intent_rate": 0.15217391304347827,
+          "medium_intent_cust_count": 40,
+          "medium_intent_rate": 0.43478260869565216,
+          "positive_cust_count": 54,
+          "positive_rate": 0.5869565217391305,
+          "source": {
+            "query_id": "3_6_1",
+            "row_index": 1
+          }
+        },
+        {
+          "range_name": "高频深度回访客户（周期内4通及以上·深度促单）",
+          "call_count": null,
+          "customer_count": 5,
+          "high_intent_cust_count": 5,
+          "high_intent_rate": 1.0,
+          "medium_intent_cust_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_cust_count": 5,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "3_6_1",
+            "row_index": 2
+          }
+        }
+      ]
+    },
+    "tag_intent": {
+      "source_queries": [
+        "4_2_1"
+      ],
+      "category_field": "tag_value",
+      "entity": "call",
+      "rows": [
+        {
+          "tag_value": "汽车销售",
+          "tag_name": "从事职业",
+          "call_count": 3,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 0.6666666666666666,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 2,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 0
+          }
+        },
+        {
+          "tag_value": "企业经营者",
+          "tag_name": "从事职业",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 1
+          }
+        },
+        {
+          "tag_value": "工地相关行业",
+          "tag_name": "从事职业",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 1,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 2
+          }
+        },
+        {
+          "tag_value": "退休人员",
+          "tag_name": "从事职业",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 3
+          }
+        },
+        {
+          "tag_value": "汽车销售服务行业管理人员",
+          "tag_name": "从事职业",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 4
+          }
+        },
+        {
+          "tag_value": "工程行业",
+          "tag_name": "从事职业",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 5
+          }
+        },
+        {
+          "tag_value": "汽车销售相关岗位",
+          "tag_name": "从事职业",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 6
+          }
+        },
+        {
+          "tag_value": "建筑行业",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 7
+          }
+        },
+        {
+          "tag_value": "货物运输相关",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 8
+          }
+        },
+        {
+          "tag_value": "在家打工",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 9
+          }
+        },
+        {
+          "tag_value": "法务",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 10
+          }
+        },
+        {
+          "tag_value": "银行相关工作人员",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 11
+          }
+        },
+        {
+          "tag_value": "二手车贸易",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 12
+          }
+        },
+        {
+          "tag_value": "工程配套相关行业",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 13
+          }
+        },
+        {
+          "tag_value": "跑市场相关行业",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 14
+          }
+        },
+        {
+          "tag_value": "工地相关工作人员",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 15
+          }
+        },
+        {
+          "tag_value": "汽车成交相关业务",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 16
+          }
+        },
+        {
+          "tag_value": "打工人员",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 17
+          }
+        },
+        {
+          "tag_value": "货运相关行业",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 18
+          }
+        },
+        {
+          "tag_value": "定损",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 19
+          }
+        },
+        {
+          "tag_value": "焊工",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 20
+          }
+        },
+        {
+          "tag_value": "项目相关工作",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 21
+          }
+        },
+        {
+          "tag_value": "工行免息业务负责人",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 22
+          }
+        },
+        {
+          "tag_value": "车检相关工作人员",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 23
+          }
+        },
+        {
+          "tag_value": "上班",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 24
+          }
+        },
+        {
+          "tag_value": "室内装修；酒店装修",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 25
+          }
+        },
+        {
+          "tag_value": "挖机驾驶员；工程行业",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 26
+          }
+        },
+        {
+          "tag_value": "货运行业",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 27
+          }
+        },
+        {
+          "tag_value": "生产相关岗位",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 28
+          }
+        },
+        {
+          "tag_value": "做生意",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 29
+          }
+        },
+        {
+          "tag_value": "库存车收购；试驾车收购",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 30
+          }
+        },
+        {
+          "tag_value": "汽车销售服务行业相关管理人员",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 31
+          }
+        },
+        {
+          "tag_value": "个体经营开店",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 32
+          }
+        },
+        {
+          "tag_value": "工程相关",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 33
+          }
+        },
+        {
+          "tag_value": "山东宁工挖机生意",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 34
+          }
+        },
+        {
+          "tag_value": "教务相关工作",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 35
+          }
+        },
+        {
+          "tag_value": "资源公司工作人员",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 36
+          }
+        },
+        {
+          "tag_value": "线索业务从业者",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 37
+          }
+        },
+        {
+          "tag_value": "充电桩安装",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 38
+          }
+        },
+        {
+          "tag_value": "建筑施工相关",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 39
+          }
+        },
+        {
+          "tag_value": "送货",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 40
+          }
+        },
+        {
+          "tag_value": "书记；管委会相关工作人员",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 41
+          }
+        },
+        {
+          "tag_value": "工厂员工",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 42
+          }
+        },
+        {
+          "tag_value": "昌辉公司员工",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 43
+          }
+        },
+        {
+          "tag_value": "赶货生产相关行业",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 44
+          }
+        },
+        {
+          "tag_value": "网约车营运",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 45
+          }
+        },
+        {
+          "tag_value": "出租车营运从业者",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 46
+          }
+        },
+        {
+          "tag_value": "建筑施工相关（工地从业者）",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 47
+          }
+        },
+        {
+          "tag_value": "银行工作人员",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 48
+          }
+        },
+        {
+          "tag_value": "二手车行业从业者",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 49
+          }
+        },
+        {
+          "tag_value": "工程行业从业者",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 50
+          }
+        },
+        {
+          "tag_value": "超市经营",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 51
+          }
+        },
+        {
+          "tag_value": "工地施工人员",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 52
+          }
+        },
+        {
+          "tag_value": "服装厂工人",
+          "tag_name": "从事职业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 53
+          }
+        },
+        {
+          "tag_value": "中性情绪",
+          "tag_name": "员工情绪",
+          "call_count": 653,
+          "high_intent_call_count": 35,
+          "high_intent_rate": 0.05359877488514548,
+          "medium_intent_call_count": 86,
+          "medium_intent_rate": 0.13169984686064318,
+          "positive_call_count": 121,
+          "positive_rate": 0.18529862174578868,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 54
+          }
+        },
+        {
+          "tag_value": "积极情绪",
+          "tag_name": "员工情绪",
+          "call_count": 604,
+          "high_intent_call_count": 43,
+          "high_intent_rate": 0.07119205298013245,
+          "medium_intent_call_count": 252,
+          "medium_intent_rate": 0.41721854304635764,
+          "positive_call_count": 295,
+          "positive_rate": 0.48841059602649006,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 55
+          }
+        },
+        {
+          "tag_value": "消极情绪",
+          "tag_name": "员工情绪",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 56
+          }
+        },
+        {
+          "tag_value": "否",
+          "tag_name": "员工是否加微信",
+          "call_count": 1082,
+          "high_intent_call_count": 68,
+          "high_intent_rate": 0.06284658040665435,
+          "medium_intent_call_count": 224,
+          "medium_intent_rate": 0.20702402957486138,
+          "positive_call_count": 292,
+          "positive_rate": 0.2698706099815157,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 57
+          }
+        },
+        {
+          "tag_value": "是",
+          "tag_name": "员工是否加微信",
+          "call_count": 176,
+          "high_intent_call_count": 10,
+          "high_intent_rate": 0.056818181818181816,
+          "medium_intent_call_count": 114,
+          "medium_intent_rate": 0.6477272727272727,
+          "positive_call_count": 124,
+          "positive_rate": 0.7045454545454546,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 58
+          }
+        },
+        {
+          "tag_value": "一般解决",
+          "tag_name": "员工解决客户问题的态度",
+          "call_count": 860,
+          "high_intent_call_count": 29,
+          "high_intent_rate": 0.03372093023255814,
+          "medium_intent_call_count": 120,
+          "medium_intent_rate": 0.13953488372093023,
+          "positive_call_count": 149,
+          "positive_rate": 0.17325581395348838,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 59
+          }
+        },
+        {
+          "tag_value": "积极解决",
+          "tag_name": "员工解决客户问题的态度",
+          "call_count": 390,
+          "high_intent_call_count": 49,
+          "high_intent_rate": 0.12564102564102564,
+          "medium_intent_call_count": 216,
+          "medium_intent_rate": 0.5538461538461539,
+          "positive_call_count": 265,
+          "positive_rate": 0.6794871794871795,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 60
+          }
+        },
+        {
+          "tag_value": "懈怠解决",
+          "tag_name": "员工解决客户问题的态度",
+          "call_count": 5,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.4,
+          "positive_call_count": 2,
+          "positive_rate": 0.4,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 61
+          }
+        },
+        {
+          "tag_value": "辱骂",
+          "tag_name": "员工违规用语",
+          "call_count": 5,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 0.4,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.2,
+          "positive_call_count": 3,
+          "positive_rate": 0.6,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 62
+          }
+        },
+        {
+          "tag_value": "一般",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 424,
+          "high_intent_call_count": 12,
+          "high_intent_rate": 0.02830188679245283,
+          "medium_intent_call_count": 39,
+          "medium_intent_rate": 0.09198113207547169,
+          "positive_call_count": 51,
+          "positive_rate": 0.12028301886792453,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 63
+          }
+        },
+        {
+          "tag_value": "一般",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 194,
+          "high_intent_call_count": 4,
+          "high_intent_rate": 0.020618556701030927,
+          "medium_intent_call_count": 34,
+          "medium_intent_rate": 0.17525773195876287,
+          "positive_call_count": 38,
+          "positive_rate": 0.1958762886597938,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 64
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 173,
+          "high_intent_call_count": 13,
+          "high_intent_rate": 0.07514450867052024,
+          "medium_intent_call_count": 55,
+          "medium_intent_rate": 0.3179190751445087,
+          "positive_call_count": 68,
+          "positive_rate": 0.3930635838150289,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 65
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 123,
+          "high_intent_call_count": 5,
+          "high_intent_rate": 0.04065040650406504,
+          "medium_intent_call_count": 57,
+          "medium_intent_rate": 0.4634146341463415,
+          "positive_call_count": 62,
+          "positive_rate": 0.5040650406504065,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 66
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 58,
+          "high_intent_call_count": 10,
+          "high_intent_rate": 0.1724137931034483,
+          "medium_intent_call_count": 36,
+          "medium_intent_rate": 0.6206896551724138,
+          "positive_call_count": 46,
+          "positive_rate": 0.7931034482758621,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 67
+          }
+        },
+        {
+          "tag_value": "优秀",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 57,
+          "high_intent_call_count": 14,
+          "high_intent_rate": 0.24561403508771928,
+          "medium_intent_call_count": 39,
+          "medium_intent_rate": 0.6842105263157895,
+          "positive_call_count": 53,
+          "positive_rate": 0.9298245614035088,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 68
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 33,
+          "high_intent_call_count": 6,
+          "high_intent_rate": 0.18181818181818182,
+          "medium_intent_call_count": 18,
+          "medium_intent_rate": 0.5454545454545454,
+          "positive_call_count": 24,
+          "positive_rate": 0.7272727272727273,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 69
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 32,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 0.0625,
+          "medium_intent_call_count": 6,
+          "medium_intent_rate": 0.1875,
+          "positive_call_count": 8,
+          "positive_rate": 0.25,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 70
+          }
+        },
+        {
+          "tag_value": "不合格",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 25,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.04,
+          "medium_intent_call_count": 6,
+          "medium_intent_rate": 0.24,
+          "positive_call_count": 7,
+          "positive_rate": 0.28,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 71
+          }
+        },
+        {
+          "tag_value": "优秀",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 23,
+          "high_intent_call_count": 4,
+          "high_intent_rate": 0.17391304347826086,
+          "medium_intent_call_count": 8,
+          "medium_intent_rate": 0.34782608695652173,
+          "positive_call_count": 12,
+          "positive_rate": 0.5217391304347826,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 72
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 22,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.045454545454545456,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.09090909090909091,
+          "positive_call_count": 3,
+          "positive_rate": 0.13636363636363635,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 73
+          }
+        },
+        {
+          "tag_value": "一般",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 21,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.047619047619047616,
+          "positive_call_count": 1,
+          "positive_rate": 0.047619047619047616,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 74
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 16,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.0625,
+          "medium_intent_call_count": 12,
+          "medium_intent_rate": 0.75,
+          "positive_call_count": 13,
+          "positive_rate": 0.8125,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 75
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 13,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.07692307692307693,
+          "medium_intent_call_count": 6,
+          "medium_intent_rate": 0.46153846153846156,
+          "positive_call_count": 7,
+          "positive_rate": 0.5384615384615384,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 76
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 10,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 10,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 10,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 77
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 9,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.1111111111111111,
+          "medium_intent_call_count": 7,
+          "medium_intent_rate": 0.7777777777777778,
+          "positive_call_count": 8,
+          "positive_rate": 0.8888888888888888,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 78
+          }
+        },
+        {
+          "tag_value": "不合格",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 8,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 79
+          }
+        },
+        {
+          "tag_value": "一般",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 7,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 0.2857142857142857,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.2857142857142857,
+          "positive_call_count": 4,
+          "positive_rate": 0.5714285714285714,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 80
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 4,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 81
+          }
+        },
+        {
+          "tag_value": "较好",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 82
+          }
+        },
+        {
+          "tag_value": "不合格",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 83
+          }
+        },
+        {
+          "tag_value": "不合格",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 84
+          }
+        },
+        {
+          "tag_value": "不合格",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 85
+          }
+        },
+        {
+          "tag_value": "优秀",
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 86
+          }
+        },
+        {
+          "tag_value": "已婚",
+          "tag_name": "婚姻",
+          "call_count": 53,
+          "high_intent_call_count": 10,
+          "high_intent_rate": 0.18867924528301888,
+          "medium_intent_call_count": 22,
+          "medium_intent_rate": 0.41509433962264153,
+          "positive_call_count": 32,
+          "positive_rate": 0.6037735849056604,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 87
+          }
+        },
+        {
+          "tag_value": "未婚",
+          "tag_name": "婚姻",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 1,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 88
+          }
+        },
+        {
+          "tag_value": "初级中学",
+          "tag_name": "学历",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 89
+          }
+        },
+        {
+          "tag_value": "通话当日1点之后的一个多小时后",
+          "tag_name": "客户到店预约时间",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 90
+          }
+        },
+        {
+          "tag_value": "平静",
+          "tag_name": "客户情绪",
+          "call_count": 1202,
+          "high_intent_call_count": 75,
+          "high_intent_rate": 0.06239600665557404,
+          "medium_intent_call_count": 331,
+          "medium_intent_rate": 0.2753743760399334,
+          "positive_call_count": 406,
+          "positive_rate": 0.33777038269550747,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 91
+          }
+        },
+        {
+          "tag_value": "不满意",
+          "tag_name": "客户情绪",
+          "call_count": 24,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.041666666666666664,
+          "medium_intent_call_count": 5,
+          "medium_intent_rate": 0.20833333333333334,
+          "positive_call_count": 6,
+          "positive_rate": 0.25,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 92
+          }
+        },
+        {
+          "tag_value": "沮丧",
+          "tag_name": "客户情绪",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 93
+          }
+        },
+        {
+          "tag_value": "焦虑",
+          "tag_name": "客户情绪",
+          "call_count": 3,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.3333333333333333,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 0.3333333333333333,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 94
+          }
+        },
+        {
+          "tag_value": "好奇",
+          "tag_name": "客户情绪",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 95
+          }
+        },
+        {
+          "tag_value": "感激",
+          "tag_name": "客户情绪",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 96
+          }
+        },
+        {
+          "tag_value": "汽车销售",
+          "tag_name": "客户所属行业",
+          "call_count": 23,
+          "high_intent_call_count": 5,
+          "high_intent_rate": 0.21739130434782608,
+          "medium_intent_call_count": 7,
+          "medium_intent_rate": 0.30434782608695654,
+          "positive_call_count": 12,
+          "positive_rate": 0.5217391304347826,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 97
+          }
+        },
+        {
+          "tag_value": "其他",
+          "tag_name": "客户所属行业",
+          "call_count": 4,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.25,
+          "positive_call_count": 1,
+          "positive_rate": 0.25,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 98
+          }
+        },
+        {
+          "tag_value": "建筑工程",
+          "tag_name": "客户所属行业",
+          "call_count": 4,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 0.75,
+          "positive_call_count": 3,
+          "positive_rate": 0.75,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 99
+          }
+        },
+        {
+          "tag_value": "制造业",
+          "tag_name": "客户所属行业",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.6666666666666666,
+          "positive_call_count": 2,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 100
+          }
+        },
+        {
+          "tag_value": "银行",
+          "tag_name": "客户所属行业",
+          "call_count": 3,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.3333333333333333,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.3333333333333333,
+          "positive_call_count": 2,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 101
+          }
+        },
+        {
+          "tag_value": "建筑行业",
+          "tag_name": "客户所属行业",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 102
+          }
+        },
+        {
+          "tag_value": "交通运输、仓储和邮政业",
+          "tag_name": "客户所属行业",
+          "call_count": 3,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.3333333333333333,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.3333333333333333,
+          "positive_call_count": 2,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 103
+          }
+        },
+        {
+          "tag_value": "建筑施工行业",
+          "tag_name": "客户所属行业",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 104
+          }
+        },
+        {
+          "tag_value": "建筑业",
+          "tag_name": "客户所属行业",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 1,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 105
+          }
+        },
+        {
+          "tag_value": "其他（资源行业）",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 106
+          }
+        },
+        {
+          "tag_value": "教育行业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 107
+          }
+        },
+        {
+          "tag_value": "企业管理服务",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 108
+          }
+        },
+        {
+          "tag_value": "建筑工程配套行业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 109
+          }
+        },
+        {
+          "tag_value": "工程机械销售",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 110
+          }
+        },
+        {
+          "tag_value": "纺织服装行业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 111
+          }
+        },
+        {
+          "tag_value": "保险行业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 112
+          }
+        },
+        {
+          "tag_value": "建筑施工/加工制造",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 113
+          }
+        },
+        {
+          "tag_value": "车检服务",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 114
+          }
+        },
+        {
+          "tag_value": "商贸行业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 115
+          }
+        },
+        {
+          "tag_value": "法律服务",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 116
+          }
+        },
+        {
+          "tag_value": "充电桩安装服务",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 117
+          }
+        },
+        {
+          "tag_value": "二手车贸易",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 118
+          }
+        },
+        {
+          "tag_value": "居民服务、修理和其他服务业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 119
+          }
+        },
+        {
+          "tag_value": "物流运输",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 120
+          }
+        },
+        {
+          "tag_value": "公共管理、社会保障和社会组织",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 121
+          }
+        },
+        {
+          "tag_value": "零售个体经营",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 122
+          }
+        },
+        {
+          "tag_value": "居民服务、其他服务业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 123
+          }
+        },
+        {
+          "tag_value": "物流配送",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 124
+          }
+        },
+        {
+          "tag_value": "建筑装饰和其他建筑业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 125
+          }
+        },
+        {
+          "tag_value": "交通运输、汽车销售",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 126
+          }
+        },
+        {
+          "tag_value": "零售行业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 127
+          }
+        },
+        {
+          "tag_value": "生产制造行业",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 128
+          }
+        },
+        {
+          "tag_value": "工程施工",
+          "tag_name": "客户所属行业",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 129
+          }
+        },
+        {
+          "tag_value": "是",
+          "tag_name": "客户是否同意邀约到店看车",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 130
+          }
+        },
+        {
+          "tag_value": "屯溪",
+          "tag_name": "居住地",
+          "call_count": 44,
+          "high_intent_call_count": 3,
+          "high_intent_rate": 0.06818181818181818,
+          "medium_intent_call_count": 17,
+          "medium_intent_rate": 0.38636363636363635,
+          "positive_call_count": 20,
+          "positive_rate": 0.45454545454545453,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 131
+          }
+        },
+        {
+          "tag_value": "黄山",
+          "tag_name": "居住地",
+          "call_count": 42,
+          "high_intent_call_count": 5,
+          "high_intent_rate": 0.11904761904761904,
+          "medium_intent_call_count": 23,
+          "medium_intent_rate": 0.5476190476190477,
+          "positive_call_count": 28,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 132
+          }
+        },
+        {
+          "tag_value": "黄山市",
+          "tag_name": "居住地",
+          "call_count": 6,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.16666666666666666,
+          "medium_intent_call_count": 4,
+          "medium_intent_rate": 0.6666666666666666,
+          "positive_call_count": 5,
+          "positive_rate": 0.8333333333333334,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 133
+          }
+        },
+        {
+          "tag_value": "太平",
+          "tag_name": "居住地",
+          "call_count": 4,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.25,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 0.75,
+          "positive_call_count": 4,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 134
+          }
+        },
+        {
+          "tag_value": "安庆",
+          "tag_name": "居住地",
+          "call_count": 4,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 2,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 135
+          }
+        },
+        {
+          "tag_value": "宣城",
+          "tag_name": "居住地",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.6666666666666666,
+          "positive_call_count": 2,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 136
+          }
+        },
+        {
+          "tag_value": "婺源",
+          "tag_name": "居住地",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 3,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 137
+          }
+        },
+        {
+          "tag_value": "祁门",
+          "tag_name": "居住地",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 3,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 138
+          }
+        },
+        {
+          "tag_value": "寿县",
+          "tag_name": "居住地",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.6666666666666666,
+          "positive_call_count": 2,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 139
+          }
+        },
+        {
+          "tag_value": "小林",
+          "tag_name": "居住地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 140
+          }
+        },
+        {
+          "tag_value": "黄山屯溪",
+          "tag_name": "居住地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 141
+          }
+        },
+        {
+          "tag_value": "景德镇",
+          "tag_name": "居住地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 142
+          }
+        },
+        {
+          "tag_value": "秀林",
+          "tag_name": "居住地",
+          "call_count": 2,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.5,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 143
+          }
+        },
+        {
+          "tag_value": "安徽黄山",
+          "tag_name": "居住地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 144
+          }
+        },
+        {
+          "tag_value": "城西",
+          "tag_name": "居住地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 145
+          }
+        },
+        {
+          "tag_value": "合肥",
+          "tag_name": "居住地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 146
+          }
+        },
+        {
+          "tag_value": "黄山太平",
+          "tag_name": "居住地",
+          "call_count": 2,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.5,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 147
+          }
+        },
+        {
+          "tag_value": "黄山本地",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 148
+          }
+        },
+        {
+          "tag_value": "浙江温州",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 149
+          }
+        },
+        {
+          "tag_value": "同结",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 150
+          }
+        },
+        {
+          "tag_value": "虹桥头",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 151
+          }
+        },
+        {
+          "tag_value": "安庆下属的县城，距离池州开车需要一两个小时",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 152
+          }
+        },
+        {
+          "tag_value": "屯西",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 153
+          }
+        },
+        {
+          "tag_value": "栾城",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 154
+          }
+        },
+        {
+          "tag_value": "秀宁",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 155
+          }
+        },
+        {
+          "tag_value": "深线（音）",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 156
+          }
+        },
+        {
+          "tag_value": "黄山邢台新南镇",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 157
+          }
+        },
+        {
+          "tag_value": "广德",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 158
+          }
+        },
+        {
+          "tag_value": "黄山杨浦（梁湖）区域",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 159
+          }
+        },
+        {
+          "tag_value": "淮北",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 160
+          }
+        },
+        {
+          "tag_value": "周房村西区周湾村析区",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 161
+          }
+        },
+        {
+          "tag_value": "金德，山区",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 162
+          }
+        },
+        {
+          "tag_value": "安徽",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 163
+          }
+        },
+        {
+          "tag_value": "歙县",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 164
+          }
+        },
+        {
+          "tag_value": "一线",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 165
+          }
+        },
+        {
+          "tag_value": "城西同溪",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 166
+          }
+        },
+        {
+          "tag_value": "黄山屯溪城区",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 167
+          }
+        },
+        {
+          "tag_value": "清远",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 168
+          }
+        },
+        {
+          "tag_value": "宣城下属县城",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 169
+          }
+        },
+        {
+          "tag_value": "村里面",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 170
+          }
+        },
+        {
+          "tag_value": "黄山（客户为陕西外地人员，日常在黄山工作生活）",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 171
+          }
+        },
+        {
+          "tag_value": "徽州区",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 172
+          }
+        },
+        {
+          "tag_value": "黄山梅林大道附近",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 173
+          }
+        },
+        {
+          "tag_value": "淮南",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 174
+          }
+        },
+        {
+          "tag_value": "四界",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 175
+          }
+        },
+        {
+          "tag_value": "阜阳",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 176
+          }
+        },
+        {
+          "tag_value": "安徽新城",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 177
+          }
+        },
+        {
+          "tag_value": "江西婺源",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 178
+          }
+        },
+        {
+          "tag_value": "上海",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 179
+          }
+        },
+        {
+          "tag_value": "经济开发区梅林一带",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 180
+          }
+        },
+        {
+          "tag_value": "屯溪城西周边",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 181
+          }
+        },
+        {
+          "tag_value": "黄山屯溪高新区附近",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 182
+          }
+        },
+        {
+          "tag_value": "湖边",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 183
+          }
+        },
+        {
+          "tag_value": "宣城宣州区",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 184
+          }
+        },
+        {
+          "tag_value": "黄山乡下，临近地下商场、迎街区域附近",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 185
+          }
+        },
+        {
+          "tag_value": "城溪开发区省康医院旁边附近",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 186
+          }
+        },
+        {
+          "tag_value": "阳湖",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 187
+          }
+        },
+        {
+          "tag_value": "房山",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 188
+          }
+        },
+        {
+          "tag_value": "黄山潭口",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 189
+          }
+        },
+        {
+          "tag_value": "淮南寿县",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 190
+          }
+        },
+        {
+          "tag_value": "沧州",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 191
+          }
+        },
+        {
+          "tag_value": "亲楚豪附近",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 192
+          }
+        },
+        {
+          "tag_value": "腾溪区",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 193
+          }
+        },
+        {
+          "tag_value": "屯溪或屯溪周边",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 194
+          }
+        },
+        {
+          "tag_value": "溧阳",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 195
+          }
+        },
+        {
+          "tag_value": "宣城泾县",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 196
+          }
+        },
+        {
+          "tag_value": "黄山城区",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 197
+          }
+        },
+        {
+          "tag_value": "淮山区太平",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 198
+          }
+        },
+        {
+          "tag_value": "马鞍山",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 199
+          }
+        },
+        {
+          "tag_value": "客户本地",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 200
+          }
+        },
+        {
+          "tag_value": "春喜",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 201
+          }
+        },
+        {
+          "tag_value": "黄山绩溪",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 202
+          }
+        },
+        {
+          "tag_value": "黄山市屯溪区",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 203
+          }
+        },
+        {
+          "tag_value": "河北",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 204
+          }
+        },
+        {
+          "tag_value": "蓬溪",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 205
+          }
+        },
+        {
+          "tag_value": "屯溪（黄山高新区）",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 206
+          }
+        },
+        {
+          "tag_value": "淮阳",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 207
+          }
+        },
+        {
+          "tag_value": "黄南北站附近",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 208
+          }
+        },
+        {
+          "tag_value": "客村",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 209
+          }
+        },
+        {
+          "tag_value": "晨曦",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 210
+          }
+        },
+        {
+          "tag_value": "黄山老家",
+          "tag_name": "居住地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 211
+          }
+        },
+        {
+          "tag_value": "黄山",
+          "tag_name": "工作地",
+          "call_count": 9,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 8,
+          "medium_intent_rate": 0.8888888888888888,
+          "positive_call_count": 8,
+          "positive_rate": 0.8888888888888888,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 212
+          }
+        },
+        {
+          "tag_value": "杭州",
+          "tag_name": "工作地",
+          "call_count": 8,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 0.375,
+          "positive_call_count": 3,
+          "positive_rate": 0.375,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 213
+          }
+        },
+        {
+          "tag_value": "宣城",
+          "tag_name": "工作地",
+          "call_count": 4,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.25,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 3,
+          "positive_rate": 0.75,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 214
+          }
+        },
+        {
+          "tag_value": "合肥",
+          "tag_name": "工作地",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.6666666666666666,
+          "positive_call_count": 2,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 215
+          }
+        },
+        {
+          "tag_value": "景德镇",
+          "tag_name": "工作地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 216
+          }
+        },
+        {
+          "tag_value": "马鞍山",
+          "tag_name": "工作地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 217
+          }
+        },
+        {
+          "tag_value": "外地",
+          "tag_name": "工作地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 1,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 218
+          }
+        },
+        {
+          "tag_value": "太平",
+          "tag_name": "工作地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 219
+          }
+        },
+        {
+          "tag_value": "祁门",
+          "tag_name": "工作地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 220
+          }
+        },
+        {
+          "tag_value": "安庆",
+          "tag_name": "工作地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 221
+          }
+        },
+        {
+          "tag_value": "池州",
+          "tag_name": "工作地",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 222
+          }
+        },
+        {
+          "tag_value": "安徽黄山社区",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 223
+          }
+        },
+        {
+          "tag_value": "城曦",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 224
+          }
+        },
+        {
+          "tag_value": "河北",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 225
+          }
+        },
+        {
+          "tag_value": "荆门",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 226
+          }
+        },
+        {
+          "tag_value": "上海（出差地）",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 227
+          }
+        },
+        {
+          "tag_value": "黄山本地",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 228
+          }
+        },
+        {
+          "tag_value": "山上/工地",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 229
+          }
+        },
+        {
+          "tag_value": "秀林",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 230
+          }
+        },
+        {
+          "tag_value": "城期",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 231
+          }
+        },
+        {
+          "tag_value": "浙江温州",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 232
+          }
+        },
+        {
+          "tag_value": "车检中心",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 233
+          }
+        },
+        {
+          "tag_value": "婺源",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 234
+          }
+        },
+        {
+          "tag_value": "分市",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 235
+          }
+        },
+        {
+          "tag_value": "黄山西门老山百里区域",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 236
+          }
+        },
+        {
+          "tag_value": "工地",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 237
+          }
+        },
+        {
+          "tag_value": "航运楼",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 238
+          }
+        },
+        {
+          "tag_value": "宣城下属县城",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 239
+          }
+        },
+        {
+          "tag_value": "淮北",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 240
+          }
+        },
+        {
+          "tag_value": "北京",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 241
+          }
+        },
+        {
+          "tag_value": "歙县",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 242
+          }
+        },
+        {
+          "tag_value": "宁国",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 243
+          }
+        },
+        {
+          "tag_value": "黄山陈凯",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 244
+          }
+        },
+        {
+          "tag_value": "一信",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 245
+          }
+        },
+        {
+          "tag_value": "广州",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 246
+          }
+        },
+        {
+          "tag_value": "宣城宣州区",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 247
+          }
+        },
+        {
+          "tag_value": "县城工地",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 248
+          }
+        },
+        {
+          "tag_value": "江西",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 249
+          }
+        },
+        {
+          "tag_value": "黄川；汤口",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 250
+          }
+        },
+        {
+          "tag_value": "一线",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 251
+          }
+        },
+        {
+          "tag_value": "徐龙",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 252
+          }
+        },
+        {
+          "tag_value": "黄山以外的地区",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 253
+          }
+        },
+        {
+          "tag_value": "宣城泾县",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 254
+          }
+        },
+        {
+          "tag_value": "福州",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 255
+          }
+        },
+        {
+          "tag_value": "安徽新城",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 256
+          }
+        },
+        {
+          "tag_value": "芜湖",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 257
+          }
+        },
+        {
+          "tag_value": "上海",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 258
+          }
+        },
+        {
+          "tag_value": "徽州区",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 259
+          }
+        },
+        {
+          "tag_value": "黄山太平特比五3:5区域",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 260
+          }
+        },
+        {
+          "tag_value": "屯溪附近",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 261
+          }
+        },
+        {
+          "tag_value": "福建华安",
+          "tag_name": "工作地",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 262
+          }
+        },
+        {
+          "tag_value": "男",
+          "tag_name": "性别",
+          "call_count": 503,
+          "high_intent_call_count": 26,
+          "high_intent_rate": 0.05168986083499006,
+          "medium_intent_call_count": 180,
+          "medium_intent_rate": 0.35785288270377735,
+          "positive_call_count": 206,
+          "positive_rate": 0.4095427435387674,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 263
+          }
+        },
+        {
+          "tag_value": "女",
+          "tag_name": "性别",
+          "call_count": 103,
+          "high_intent_call_count": 9,
+          "high_intent_rate": 0.08737864077669903,
+          "medium_intent_call_count": 27,
+          "medium_intent_rate": 0.2621359223300971,
+          "positive_call_count": 36,
+          "positive_rate": 0.34951456310679613,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 264
+          }
+        },
+        {
+          "tag_value": "是",
+          "tag_name": "是否同意添加微信",
+          "call_count": 107,
+          "high_intent_call_count": 3,
+          "high_intent_rate": 0.028037383177570093,
+          "medium_intent_call_count": 82,
+          "medium_intent_rate": 0.7663551401869159,
+          "positive_call_count": 85,
+          "positive_rate": 0.794392523364486,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 265
+          }
+        },
+        {
+          "tag_value": "已添加",
+          "tag_name": "是否同意添加微信",
+          "call_count": 40,
+          "high_intent_call_count": 5,
+          "high_intent_rate": 0.125,
+          "medium_intent_call_count": 24,
+          "medium_intent_rate": 0.6,
+          "positive_call_count": 29,
+          "positive_rate": 0.725,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 266
+          }
+        },
+        {
+          "tag_value": "否",
+          "tag_name": "是否同意添加微信",
+          "call_count": 24,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.041666666666666664,
+          "medium_intent_call_count": 4,
+          "medium_intent_rate": 0.16666666666666666,
+          "positive_call_count": 5,
+          "positive_rate": 0.20833333333333334,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 267
+          }
+        },
+        {
+          "tag_value": "有",
+          "tag_name": "是否有子女",
+          "call_count": 31,
+          "high_intent_call_count": 4,
+          "high_intent_rate": 0.12903225806451613,
+          "medium_intent_call_count": 17,
+          "medium_intent_rate": 0.5483870967741935,
+          "positive_call_count": 21,
+          "positive_rate": 0.6774193548387096,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 268
+          }
+        },
+        {
+          "tag_value": "无",
+          "tag_name": "是否有子女",
+          "call_count": 2,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.5,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 269
+          }
+        },
+        {
+          "tag_value": "是",
+          "tag_name": "是否本人",
+          "call_count": 663,
+          "high_intent_call_count": 55,
+          "high_intent_rate": 0.08295625942684766,
+          "medium_intent_call_count": 238,
+          "medium_intent_rate": 0.358974358974359,
+          "positive_call_count": 293,
+          "positive_rate": 0.4419306184012066,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 270
+          }
+        },
+        {
+          "tag_value": "否",
+          "tag_name": "是否本人",
+          "call_count": 4,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 271
+          }
+        },
+        {
+          "tag_value": "员工65%、客户35%",
+          "tag_name": "沟通占比",
+          "call_count": 403,
+          "high_intent_call_count": 25,
+          "high_intent_rate": 0.062034739454094295,
+          "medium_intent_call_count": 113,
+          "medium_intent_rate": 0.2803970223325062,
+          "positive_call_count": 138,
+          "positive_rate": 0.3424317617866005,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 272
+          }
+        },
+        {
+          "tag_value": "员工55%、客户45%",
+          "tag_name": "沟通占比",
+          "call_count": 298,
+          "high_intent_call_count": 16,
+          "high_intent_rate": 0.053691275167785234,
+          "medium_intent_call_count": 92,
+          "medium_intent_rate": 0.3087248322147651,
+          "positive_call_count": 108,
+          "positive_rate": 0.3624161073825503,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 273
+          }
+        },
+        {
+          "tag_value": "员工70%、客户30%",
+          "tag_name": "沟通占比",
+          "call_count": 161,
+          "high_intent_call_count": 5,
+          "high_intent_rate": 0.031055900621118012,
+          "medium_intent_call_count": 33,
+          "medium_intent_rate": 0.20496894409937888,
+          "positive_call_count": 38,
+          "positive_rate": 0.2360248447204969,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 274
+          }
+        },
+        {
+          "tag_value": "员工75%、客户25%",
+          "tag_name": "沟通占比",
+          "call_count": 155,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 0.012903225806451613,
+          "medium_intent_call_count": 26,
+          "medium_intent_rate": 0.16774193548387098,
+          "positive_call_count": 28,
+          "positive_rate": 0.18064516129032257,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 275
+          }
+        },
+        {
+          "tag_value": "员工58%、客户42%",
+          "tag_name": "沟通占比",
+          "call_count": 65,
+          "high_intent_call_count": 6,
+          "high_intent_rate": 0.09230769230769231,
+          "medium_intent_call_count": 33,
+          "medium_intent_rate": 0.5076923076923077,
+          "positive_call_count": 39,
+          "positive_rate": 0.6,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 276
+          }
+        },
+        {
+          "tag_value": "员工45%、客户55%",
+          "tag_name": "沟通占比",
+          "call_count": 29,
+          "high_intent_call_count": 5,
+          "high_intent_rate": 0.1724137931034483,
+          "medium_intent_call_count": 10,
+          "medium_intent_rate": 0.3448275862068966,
+          "positive_call_count": 15,
+          "positive_rate": 0.5172413793103449,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 277
+          }
+        },
+        {
+          "tag_value": "员工90%、客户10%",
+          "tag_name": "沟通占比",
+          "call_count": 17,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.11764705882352941,
+          "positive_call_count": 2,
+          "positive_rate": 0.11764705882352941,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 278
+          }
+        },
+        {
+          "tag_value": "员工85%、客户15%",
+          "tag_name": "沟通占比",
+          "call_count": 11,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.09090909090909091,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 0.09090909090909091,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 279
+          }
+        },
+        {
+          "tag_value": "员工35%、客户65%",
+          "tag_name": "沟通占比",
+          "call_count": 11,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 0.18181818181818182,
+          "medium_intent_call_count": 7,
+          "medium_intent_rate": 0.6363636363636364,
+          "positive_call_count": 9,
+          "positive_rate": 0.8181818181818182,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 280
+          }
+        },
+        {
+          "tag_value": "员工77%、客户23%",
+          "tag_name": "沟通占比",
+          "call_count": 10,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.1,
+          "positive_call_count": 1,
+          "positive_rate": 0.1,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 281
+          }
+        },
+        {
+          "tag_value": "员工40%、客户60%",
+          "tag_name": "沟通占比",
+          "call_count": 8,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 0.375,
+          "positive_call_count": 3,
+          "positive_rate": 0.375,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 282
+          }
+        },
+        {
+          "tag_value": "员工57%、客户43%",
+          "tag_name": "沟通占比",
+          "call_count": 8,
+          "high_intent_call_count": 3,
+          "high_intent_rate": 0.375,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.125,
+          "positive_call_count": 4,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 283
+          }
+        },
+        {
+          "tag_value": "员工100%、客户0%",
+          "tag_name": "沟通占比",
+          "call_count": 8,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 284
+          }
+        },
+        {
+          "tag_value": "员工52%、客户48%",
+          "tag_name": "沟通占比",
+          "call_count": 7,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 0.2857142857142857,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.2857142857142857,
+          "positive_call_count": 4,
+          "positive_rate": 0.5714285714285714,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 285
+          }
+        },
+        {
+          "tag_value": "客户55%、员工45%",
+          "tag_name": "沟通占比",
+          "call_count": 7,
+          "high_intent_call_count": 3,
+          "high_intent_rate": 0.42857142857142855,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.2857142857142857,
+          "positive_call_count": 5,
+          "positive_rate": 0.7142857142857143,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 286
+          }
+        },
+        {
+          "tag_value": "员工30%、客户70%",
+          "tag_name": "沟通占比",
+          "call_count": 6,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 0.3333333333333333,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.16666666666666666,
+          "positive_call_count": 3,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 287
+          }
+        },
+        {
+          "tag_value": "员工72%、客户28%",
+          "tag_name": "沟通占比",
+          "call_count": 6,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.16666666666666666,
+          "positive_call_count": 1,
+          "positive_rate": 0.16666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 288
+          }
+        },
+        {
+          "tag_value": "员工62%、客户38%",
+          "tag_name": "沟通占比",
+          "call_count": 6,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.3333333333333333,
+          "positive_call_count": 2,
+          "positive_rate": 0.3333333333333333,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 289
+          }
+        },
+        {
+          "tag_value": "员工50%、客户50%",
+          "tag_name": "沟通占比",
+          "call_count": 4,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 290
+          }
+        },
+        {
+          "tag_value": "员工60%、客户40%",
+          "tag_name": "沟通占比",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 291
+          }
+        },
+        {
+          "tag_value": "员工73%、客户27%",
+          "tag_name": "沟通占比",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 292
+          }
+        },
+        {
+          "tag_value": "客户62%、员工38%",
+          "tag_name": "沟通占比",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.3333333333333333,
+          "positive_call_count": 1,
+          "positive_rate": 0.3333333333333333,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 293
+          }
+        },
+        {
+          "tag_value": "员工约70%、客户约30%",
+          "tag_name": "沟通占比",
+          "call_count": 3,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 3,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 294
+          }
+        },
+        {
+          "tag_value": "客户30%、员工70%",
+          "tag_name": "沟通占比",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 295
+          }
+        },
+        {
+          "tag_value": "员工约65%、客户约35%",
+          "tag_name": "沟通占比",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 1,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 296
+          }
+        },
+        {
+          "tag_value": "员工48%、客户52%",
+          "tag_name": "沟通占比",
+          "call_count": 2,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.5,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 297
+          }
+        },
+        {
+          "tag_value": "客户65%、员工35%",
+          "tag_name": "沟通占比",
+          "call_count": 2,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.5,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 298
+          }
+        },
+        {
+          "tag_value": "员工71%、客户29%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 299
+          }
+        },
+        {
+          "tag_value": "客户70%、员工30%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 300
+          }
+        },
+        {
+          "tag_value": "客户约占70%，员工约占30%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 301
+          }
+        },
+        {
+          "tag_value": "客户75%、员工25%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 302
+          }
+        },
+        {
+          "tag_value": "客户50%、员工50%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 303
+          }
+        },
+        {
+          "tag_value": "员工33%、客户67%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 304
+          }
+        },
+        {
+          "tag_value": "员工53%、客户47%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 305
+          }
+        },
+        {
+          "tag_value": "员工44%、客户56%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 306
+          }
+        },
+        {
+          "tag_value": "客户占比65%、员工占比35%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 307
+          }
+        },
+        {
+          "tag_value": "员工64%、客户36%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 308
+          }
+        },
+        {
+          "tag_value": "员工10%、客户90%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 309
+          }
+        },
+        {
+          "tag_value": "员工74%、客户26%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 310
+          }
+        },
+        {
+          "tag_value": "客户占比约47%，员工占比约53%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 311
+          }
+        },
+        {
+          "tag_value": "客户约60%、员工约40%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 312
+          }
+        },
+        {
+          "tag_value": "客户100%，员工0%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 313
+          }
+        },
+        {
+          "tag_value": "员工42%、客户58%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 314
+          }
+        },
+        {
+          "tag_value": "客户约65%、员工约35%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 315
+          }
+        },
+        {
+          "tag_value": "员工25%、客户75%",
+          "tag_name": "沟通占比",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 316
+          }
+        },
+        {
+          "tag_value": "75",
+          "tag_name": "用户年龄",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 317
+          }
+        },
+        {
+          "tag_value": "20多",
+          "tag_name": "用户年龄",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 318
+          }
+        },
+        {
+          "tag_value": "23",
+          "tag_name": "用户年龄",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 319
+          }
+        },
+        {
+          "tag_value": "57",
+          "tag_name": "用户年龄",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 320
+          }
+        },
+        {
+          "tag_value": "63",
+          "tag_name": "用户年龄",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 321
+          }
+        },
+        {
+          "tag_value": "有房",
+          "tag_name": "用户房产状况",
+          "call_count": 6,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.16666666666666666,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 4,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 322
+          }
+        },
+        {
+          "tag_value": "高流失风险",
+          "tag_name": "用户流失风险",
+          "call_count": 649,
+          "high_intent_call_count": 16,
+          "high_intent_rate": 0.02465331278890601,
+          "medium_intent_call_count": 60,
+          "medium_intent_rate": 0.09244992295839753,
+          "positive_call_count": 76,
+          "positive_rate": 0.11710323574730354,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 323
+          }
+        },
+        {
+          "tag_value": "低流失风险",
+          "tag_name": "用户流失风险",
+          "call_count": 259,
+          "high_intent_call_count": 43,
+          "high_intent_rate": 0.16602316602316602,
+          "medium_intent_call_count": 139,
+          "medium_intent_rate": 0.5366795366795367,
+          "positive_call_count": 182,
+          "positive_rate": 0.7027027027027027,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 324
+          }
+        },
+        {
+          "tag_value": "中流失风险",
+          "tag_name": "用户流失风险",
+          "call_count": 244,
+          "high_intent_call_count": 16,
+          "high_intent_rate": 0.06557377049180328,
+          "medium_intent_call_count": 126,
+          "medium_intent_rate": 0.5163934426229508,
+          "positive_call_count": 142,
+          "positive_rate": 0.5819672131147541,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 325
+          }
+        },
+        {
+          "tag_value": "购买意向低(2.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 571,
+          "high_intent_call_count": 15,
+          "high_intent_rate": 0.02626970227670753,
+          "medium_intent_call_count": 80,
+          "medium_intent_rate": 0.14010507880910683,
+          "positive_call_count": 95,
+          "positive_rate": 0.16637478108581435,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 326
+          }
+        },
+        {
+          "tag_value": "购买意向低(0.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 186,
+          "high_intent_call_count": 14,
+          "high_intent_rate": 0.07526881720430108,
+          "medium_intent_call_count": 33,
+          "medium_intent_rate": 0.1774193548387097,
+          "positive_call_count": 47,
+          "positive_rate": 0.25268817204301075,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 327
+          }
+        },
+        {
+          "tag_value": "购买意向中(4.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 185,
+          "high_intent_call_count": 12,
+          "high_intent_rate": 0.06486486486486487,
+          "medium_intent_call_count": 115,
+          "medium_intent_rate": 0.6216216216216216,
+          "positive_call_count": 127,
+          "positive_rate": 0.6864864864864865,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 328
+          }
+        },
+        {
+          "tag_value": "购买意向低(1.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 142,
+          "high_intent_call_count": 3,
+          "high_intent_rate": 0.02112676056338028,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 0.02112676056338028,
+          "positive_call_count": 6,
+          "positive_rate": 0.04225352112676056,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 329
+          }
+        },
+        {
+          "tag_value": "购买意向中(5.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 75,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.013333333333333334,
+          "medium_intent_call_count": 59,
+          "medium_intent_rate": 0.7866666666666666,
+          "positive_call_count": 60,
+          "positive_rate": 0.8,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 330
+          }
+        },
+        {
+          "tag_value": "购买意向高(8.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 37,
+          "high_intent_call_count": 9,
+          "high_intent_rate": 0.24324324324324326,
+          "medium_intent_call_count": 22,
+          "medium_intent_rate": 0.5945945945945946,
+          "positive_call_count": 31,
+          "positive_rate": 0.8378378378378378,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 331
+          }
+        },
+        {
+          "tag_value": "购买意向高(7.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 32,
+          "high_intent_call_count": 11,
+          "high_intent_rate": 0.34375,
+          "medium_intent_call_count": 17,
+          "medium_intent_rate": 0.53125,
+          "positive_call_count": 28,
+          "positive_rate": 0.875,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 332
+          }
+        },
+        {
+          "tag_value": "购买意向低(3.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 10,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 4,
+          "medium_intent_rate": 0.4,
+          "positive_call_count": 4,
+          "positive_rate": 0.4,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 333
+          }
+        },
+        {
+          "tag_value": "购买意向高(10.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 7,
+          "high_intent_call_count": 6,
+          "high_intent_rate": 0.8571428571428571,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.14285714285714285,
+          "positive_call_count": 7,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 334
+          }
+        },
+        {
+          "tag_value": "购买意向高(6.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 7,
+          "high_intent_call_count": 3,
+          "high_intent_rate": 0.42857142857142855,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.2857142857142857,
+          "positive_call_count": 5,
+          "positive_rate": 0.7142857142857143,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 335
+          }
+        },
+        {
+          "tag_value": "购买意向高(9.0)",
+          "tag_name": "用户购买意向",
+          "call_count": 6,
+          "high_intent_call_count": 4,
+          "high_intent_rate": 0.6666666666666666,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 0.3333333333333333,
+          "positive_call_count": 6,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 336
+          }
+        },
+        {
+          "tag_value": "10000-15000",
+          "tag_name": "用户购买预算",
+          "call_count": 8,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.125,
+          "medium_intent_call_count": 6,
+          "medium_intent_rate": 0.75,
+          "positive_call_count": 7,
+          "positive_rate": 0.875,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 337
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 6,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 0.3333333333333333,
+          "medium_intent_call_count": 4,
+          "medium_intent_rate": 0.6666666666666666,
+          "positive_call_count": 6,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 338
+          }
+        },
+        {
+          "tag_value": "5000-10000",
+          "tag_name": "用户购买预算",
+          "call_count": 4,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 3,
+          "medium_intent_rate": 0.75,
+          "positive_call_count": 3,
+          "positive_rate": 0.75,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 339
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 4,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 4,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 4,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 340
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 3,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.3333333333333333,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.3333333333333333,
+          "positive_call_count": 2,
+          "positive_rate": 0.6666666666666666,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 341
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 342
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 2,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 0.5,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 343
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 2,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 344
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 2,
+          "high_intent_call_count": 2,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 2,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 345
+          }
+        },
+        {
+          "tag_value": "5000-10000",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 346
+          }
+        },
+        {
+          "tag_value": "5000以下",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 347
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 348
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 0,
+          "positive_rate": 0.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 349
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 1,
+          "high_intent_rate": 1.0,
+          "medium_intent_call_count": 0,
+          "medium_intent_rate": 0.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 350
+          }
+        },
+        {
+          "tag_value": "5000以下",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 351
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 352
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 353
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 354
+          }
+        },
+        {
+          "tag_value": "15000以上",
+          "tag_name": "用户购买预算",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 355
+          }
+        },
+        {
+          "tag_value": "有车",
+          "tag_name": "用户车产状况",
+          "call_count": 403,
+          "high_intent_call_count": 22,
+          "high_intent_rate": 0.05459057071960298,
+          "medium_intent_call_count": 122,
+          "medium_intent_rate": 0.3027295285359802,
+          "positive_call_count": 144,
+          "positive_rate": 0.3573200992555831,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 356
+          }
+        },
+        {
+          "tag_value": "无车",
+          "tag_name": "用户车产状况",
+          "call_count": 29,
+          "high_intent_call_count": 3,
+          "high_intent_rate": 0.10344827586206896,
+          "medium_intent_call_count": 14,
+          "medium_intent_rate": 0.4827586206896552,
+          "positive_call_count": 17,
+          "positive_rate": 0.5862068965517241,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 357
+          }
+        },
+        {
+          "tag_value": "山区",
+          "tag_name": "用车场景",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 358
+          }
+        },
+        {
+          "tag_value": "本人",
+          "tag_name": "用车对象",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 359
+          }
+        },
+        {
+          "tag_value": "高",
+          "tag_name": "试驾意愿",
+          "call_count": 2,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 0.5,
+          "positive_call_count": 1,
+          "positive_rate": 0.5,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 360
+          }
+        },
+        {
+          "tag_value": "增购",
+          "tag_name": "购置类型",
+          "call_count": 1,
+          "high_intent_call_count": 0,
+          "high_intent_rate": 0.0,
+          "medium_intent_call_count": 1,
+          "medium_intent_rate": 1.0,
+          "positive_call_count": 1,
+          "positive_rate": 1.0,
+          "source": {
+            "query_id": "4_2_1",
+            "row_index": 361
+          }
+        }
+      ]
+    },
+    "tag_coverage": {
+      "source_queries": [
+        "4_3_1"
+      ],
+      "category_field": "tag_name",
+      "entity": "call",
+      "rows": [
+        {
+          "tag_name": "从事职业",
+          "call_count": 62,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 0
+          }
+        },
+        {
+          "tag_name": "员工情绪",
+          "call_count": 1258,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 1
+          }
+        },
+        {
+          "tag_name": "员工是否加微信",
+          "call_count": 1258,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 2
+          }
+        },
+        {
+          "tag_name": "员工解决客户问题的态度",
+          "call_count": 1255,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 3
+          }
+        },
+        {
+          "tag_name": "员工违规用语",
+          "call_count": 5,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 4
+          }
+        },
+        {
+          "tag_name": "员工通话评分及分析依据",
+          "call_count": 1258,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 5
+          }
+        },
+        {
+          "tag_name": "婚姻",
+          "call_count": 55,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 6
+          }
+        },
+        {
+          "tag_name": "学历",
+          "call_count": 1,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 7
+          }
+        },
+        {
+          "tag_name": "客户到店预约时间",
+          "call_count": 1,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 8
+          }
+        },
+        {
+          "tag_name": "客户情绪",
+          "call_count": 1237,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 9
+          }
+        },
+        {
+          "tag_name": "客户所属行业",
+          "call_count": 71,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 10
+          }
+        },
+        {
+          "tag_name": "客户是否同意邀约到店看车",
+          "call_count": 1,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 11
+          }
+        },
+        {
+          "tag_name": "居住地",
+          "call_count": 192,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 12
+          }
+        },
+        {
+          "tag_name": "工作地",
+          "call_count": 78,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 13
+          }
+        },
+        {
+          "tag_name": "性别",
+          "call_count": 606,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 14
+          }
+        },
+        {
+          "tag_name": "是否同意添加微信",
+          "call_count": 171,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 15
+          }
+        },
+        {
+          "tag_name": "是否有子女",
+          "call_count": 33,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 16
+          }
+        },
+        {
+          "tag_name": "是否本人",
+          "call_count": 667,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 17
+          }
+        },
+        {
+          "tag_name": "沟通占比",
+          "call_count": 1258,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 18
+          }
+        },
+        {
+          "tag_name": "用户年龄",
+          "call_count": 5,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 19
+          }
+        },
+        {
+          "tag_name": "用户房产状况",
+          "call_count": 6,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 20
+          }
+        },
+        {
+          "tag_name": "用户流失风险",
+          "call_count": 1152,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 21
+          }
+        },
+        {
+          "tag_name": "用户购买意向",
+          "call_count": 1258,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 22
+          }
+        },
+        {
+          "tag_name": "用户购买预算",
+          "call_count": 43,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 23
+          }
+        },
+        {
+          "tag_name": "用户车产状况",
+          "call_count": 432,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 24
+          }
+        },
+        {
+          "tag_name": "用车场景",
+          "call_count": 1,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 25
+          }
+        },
+        {
+          "tag_name": "用车对象",
+          "call_count": 1,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 26
+          }
+        },
+        {
+          "tag_name": "试驾意愿",
+          "call_count": 2,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 27
+          }
+        },
+        {
+          "tag_name": "购置类型",
+          "call_count": 1,
+          "source": {
+            "query_id": "4_3_1",
+            "row_index": 28
+          }
+        }
+      ]
+    },
+    "customer_intent": {
+      "source_queries": [
+        "3_1_1"
+      ],
+      "category_field": "intent_label",
+      "entity": "customer",
+      "rows": [
+        {
+          "intentLevel": "LOW",
+          "intent_label": "低意向",
+          "cnt": 953,
+          "source": {
+            "query_id": "3_1_1",
+            "row_index": 1
+          }
+        },
+        {
+          "intentLevel": "MEDIUM",
+          "intent_label": "中意向",
+          "cnt": 360,
+          "source": {
+            "query_id": "3_1_1",
+            "row_index": 2
+          }
+        },
+        {
+          "intentLevel": "HIGH",
+          "intent_label": "高意向",
+          "cnt": 67,
+          "source": {
+            "query_id": "3_1_1",
+            "row_index": 0
+          }
+        }
+      ]
+    },
+    "wechat_intent": {
+      "source_queries": [
+        "3_2_1",
+        "3_3_1"
+      ],
+      "category_field": "intent_label",
+      "entity": "customer",
+      "rows": [
+        {
+          "intentLevel": "LOW",
+          "intent_label": "低意向",
+          "cnt": 34,
+          "source": {
+            "query_id": "3_3_1",
+            "row_index": 1
+          }
+        },
+        {
+          "intentLevel": "MEDIUM",
+          "intent_label": "中意向",
+          "cnt": 97,
+          "source": {
+            "query_id": "3_3_1",
+            "row_index": 2
+          }
+        },
+        {
+          "intentLevel": "HIGH",
+          "intent_label": "高意向",
+          "cnt": 10,
+          "source": {
+            "query_id": "3_3_1",
+            "row_index": 0
+          }
+        }
+      ],
+      "tagged_customer_total": 141
+    },
+    "call_direction": {
+      "source_queries": [
+        "2_2_1"
+      ],
+      "category_field": "direction",
+      "entity": "call",
+      "rows": [
+        {
+          "direction": "呼入",
+          "call_count": 308,
+          "source": {
+            "query_id": "2_2_1",
+            "row_index": 0,
+            "field": "call_in_count"
+          }
+        },
+        {
+          "direction": "呼出",
+          "call_count": 2164,
+          "source": {
+            "query_id": "2_2_1",
+            "row_index": 0,
+            "field": "call_out_count"
+          }
+        }
+      ]
+    },
+    "call_funnel": {
+      "source_queries": [
+        "2_1_1",
+        "2_2_1",
+        "business_pool"
+      ],
+      "category_field": "stage",
+      "entity": "call",
+      "monotonic": true,
+      "rows": [
+        {
+          "stage": "总通话",
+          "call_count": 4144,
+          "overall_rate": 1.0,
+          "source": {
+            "query_id": "2_1_1",
+            "row_index": 0
+          }
+        },
+        {
+          "stage": "应答通话",
+          "call_count": 2472,
+          "overall_rate": 0.5965250965250966,
+          "source": {
+            "query_id": "2_2_1",
+            "row_index": 0
+          }
+        },
+        {
+          "stage": "业务分析池（>10秒且排除internal/invalid）",
+          "call_count": 1500,
+          "overall_rate": 0.36196911196911197,
+          "source": {
+            "query_id": "business_pool",
+            "row_index": 0
+          }
+        }
+      ]
+    }
+  }
+}

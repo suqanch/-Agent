@@ -6,10 +6,12 @@ from pathlib import Path
 from uuid import uuid4
 
 from agentscope.app.storage import SessionConfig
+from agentscope.event import UserInterruptEvent
 from agentscope.middleware import MiddlewareBase
 from agentscope.state import AgentState
 
 logger = logging.getLogger(__name__)
+interrupt_logger = logging.getLogger("apps.auto_weekly5.events")
 
 
 class SessionNotFound(ValueError):
@@ -54,9 +56,9 @@ async def open_or_create_session(storage, settings, requested_id=None):
             workspace_id=session_id,
             cwd=str(workdir),
             name=settings.session_name_template.format(
-                start=settings.scope["AUTO_WEEKLY2_START_DATE"],
-                end=settings.scope["AUTO_WEEKLY2_END_DATE"],
-                account_id=settings.scope["AUTO_WEEKLY2_ACCOUNT_ID"],
+                start=settings.scope["AUTO_WEEKLY3_START_DATE"],
+                end=settings.scope["AUTO_WEEKLY3_END_DATE"],
+                account_id=settings.scope["AUTO_WEEKLY3_ACCOUNT_ID"],
             ),
         ),
         state,
@@ -87,6 +89,20 @@ class SessionPersistenceMiddleware(MiddlewareBase):
             raise
 
     async def on_reply(self, agent, input_kwargs, next_handler):
+        inputs = input_kwargs.get("inputs")
+        is_interrupt = isinstance(inputs, UserInterruptEvent)
+        if is_interrupt:
+            pending = agent.state.get_awaiting_tool_calls(agent.name)
+            interrupt_logger.info(
+                "interrupt_cleanup_started session=%s reply_id=%s "
+                "pending_count=%d pending_tools=%s pending_tool_call_ids=%s",
+                self.session_id,
+                inputs.reply_id,
+                len(pending),
+                ",".join(tool.name for tool in pending) or "none",
+                ",".join(tool.id for tool in pending) or "none",
+            )
+
         failure = None
         try:
             async for event in next_handler(**input_kwargs):
@@ -97,8 +113,42 @@ class SessionPersistenceMiddleware(MiddlewareBase):
         finally:
             try:
                 await self.save(agent)
-            except Exception:
+            except Exception as save_failure:
+                if is_interrupt:
+                    interrupt_logger.error(
+                        "interrupt_cleanup_failed session=%s reply_id=%s "
+                        "persisted=false error_type=%s",
+                        self.session_id,
+                        inputs.reply_id,
+                        type(save_failure).__name__,
+                    )
                 if failure is None:
                     raise
                 # save 已记录错误；保留原始运行异常，避免覆盖真正失败原因。
+            else:
+                if is_interrupt:
+                    remaining = agent.state.get_awaiting_tool_calls(agent.name)
+                    if failure is not None or remaining:
+                        error_type = (
+                            type(failure).__name__
+                            if failure is not None
+                            else "PendingToolCalls"
+                        )
+                        interrupt_logger.error(
+                            "interrupt_cleanup_failed session=%s reply_id=%s "
+                            "persisted=true pending_count=%d "
+                            "pending_tool_call_ids=%s error_type=%s",
+                            self.session_id,
+                            inputs.reply_id,
+                            len(remaining),
+                            ",".join(tool.id for tool in remaining) or "none",
+                            error_type,
+                        )
+                    else:
+                        interrupt_logger.info(
+                            "interrupt_cleanup_completed session=%s "
+                            "reply_id=%s persisted=true pending_count=0",
+                            self.session_id,
+                            inputs.reply_id,
+                        )
 

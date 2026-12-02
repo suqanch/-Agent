@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诺言口腔诊所(威海)有限公司 · 企业综合分析报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--p:#4F46E5;--pl:#818CF8;--pd:#3730A3;--s:#10B981;--d:#EF4444;--w:#F59E0B;--i:#3B82F6;--pu:#8B5CF6;--bg:#F8FAFC;--card:#FFF;--t:#1E293B;--ts:#64748B;--b:#E2E8F0;--r:12px;--sh:0 1px 3px rgba(0,0,0,.06)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--t);line-height:1.7;font-size:16px;zoom:1.1}
+.hdr{background:linear-gradient(135deg,#1E1B4B 0%,var(--pd) 30%,var(--p) 60%,var(--pl) 100%);color:#fff;padding:48px 0 36px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-40%;right:-8%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);border-radius:50%}
+.hdr-in{max-width:1320px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.hdr h1{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-bottom:6px}
+.hdr .sub{font-size:15px;opacity:.85}
+.hdr-meta{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap}
+.hdr-meta span{font-size:13px;opacity:.9;background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px;display:flex;align-items:center;gap:5px}
+.exec-bar{background:linear-gradient(90deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A;border-radius:var(--r);padding:12px 20px;margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:#92400E}
+.exec-bar strong{color:#78350F}
+.nav{background:var(--card);border-bottom:2px solid var(--b);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.nav-in{max-width:1320px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nv{padding:16px 20px;font-size:15px;color:var(--ts);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .25s;font-weight:500;letter-spacing:.2px}
+.nv:hover{color:var(--p);background:rgba(79,70,229,.04);border-radius:8px 8px 0 0}.nv.a{color:var(--p);border-bottom-color:var(--p);font-weight:600}
+.main{max-width:1320px;margin:0 auto;padding:24px}
+.sec{margin-bottom:28px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--p)}
+.sec-ico{width:36px;height:36px;background:linear-gradient(135deg,var(--p),var(--pl));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
+.sec-t{font-size:22px;font-weight:700}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--sh);border:1px solid var(--b);margin-bottom:16px}
+.card:hover{box-shadow:0 4px 6px rgba(0,0,0,.05)}
+.ct{font-size:17px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;background:var(--p);color:#fff;padding:2px 8px;border-radius:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.decision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:16px}
+.decision-card{border-radius:10px;padding:14px;border:1px solid var(--b);background:var(--card)}
+.sec > .decision-card{margin-bottom:16px}
+.decision-card .dc-title{font-size:13px;font-weight:700;margin-bottom:6px}
+.decision-card .dc-body{font-size:12px;line-height:1.7}
+.dc-risk{background:#FEF2F2;color:#7F1D1D;border-color:#FECACA}.dc-risk .dc-title{color:#DC2626}
+.dc-opportunity{background:#ECFDF5;color:#064E3B;border-color:#A7F3D0}.dc-opportunity .dc-title{color:#059669}
+.dc-action{background:#EFF6FF;color:#1E3A5F;border-color:#BFDBFE}.dc-action .dc-title{color:#2563EB}
+.dc-warning{background:#FFF7ED;color:#78350F;border-color:#FED7AA}.dc-warning .dc-title{color:#D97706}
+.dc-hypothesis{background:#F5F3FF;color:#4C1D95;border-color:#DDD6FE}.dc-hypothesis .dc-title{color:#7C3AED}
+.kpi-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh);border:1px solid var(--b);text-align:center;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi:nth-child(1)::before{background:var(--p)}.kpi:nth-child(2)::before{background:var(--s)}.kpi:nth-child(3)::before{background:var(--w)}.kpi:nth-child(4)::before{background:var(--i)}.kpi:nth-child(5)::before{background:var(--d)}.kpi:nth-child(6)::before{background:var(--pu)}.kpi:nth-child(7)::before{background:#EC4899}
+.kpi-l{font-size:12px;color:var(--ts);margin-bottom:6px;font-weight:500}
+.kpi-v{font-size:28px;font-weight:700;line-height:1.1}
+.kpi-u{font-size:13px;color:var(--ts);font-weight:400}
+.kpi-c{font-size:11px;margin-top:4px;font-weight:500}
+.chrt{position:relative;height:300px}
+.ins{background:linear-gradient(135deg,#EEF2FF,#F0F9FF);border-left:4px solid var(--p);border-radius:0 8px 8px 0;padding:16px 20px;margin:14px 0;font-size:15px;line-height:1.8}
+.ins strong{color:var(--pd)}
+.funnel{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+/* fn = 一个漏斗步骤；fn-meta = 文字信息行（全宽）；fn-b = 色块 bar（宽度渐窄） */
+.fn{display:flex;flex-direction:column;gap:5px}
+.fn-meta{display:flex;align-items:center;gap:10px}
+.fn .fl{flex:1;font-weight:600;font-size:13px;color:var(--t)}
+.fn .fv{font-size:18px;font-weight:700;color:var(--t);line-height:1}
+.fn .fp{font-size:12px;color:var(--ts);min-width:36px;text-align:right}
+.fn-b{height:12px;border-radius:6px;min-width:6px;transition:width .8s ease}
+/* 步骤间漏出率提示 */
+.fn-drop{font-size:11px;color:var(--ts);display:flex;align-items:center;gap:8px;padding:2px 0}
+.fn-drop::before,.fn-drop::after{content:'';flex:1;height:1px;background:var(--b)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:#F1F5F9;padding:10px 14px;text-align:left;font-weight:600;border-bottom:2px solid var(--b);white-space:nowrap}
+tbody td{padding:8px 14px;border-bottom:1px solid var(--b)}
+tbody tr:hover{background:#F8FAFC}
+.sb{display:inline-flex;align-items:center;justify-content:center;width:34px;height:22px;border-radius:11px;font-weight:700;font-size:12px;color:#fff}
+.sb-h{background:var(--s)}.sb-m{background:var(--w)}.sb-l{background:var(--d)}
+.tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:500;margin:1px 3px 1px 0}
+.tag-s{background:#ECFDF5;color:#059669}.tag-w{background:#FFFBEB;color:#D97706}.tag-d{background:#FEF2F2;color:#DC2626}.tag-i{background:#EFF6FF;color:#2563EB}.tag-p{background:#EEF2FF;color:var(--p)}
+.bar-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F1F5F9}
+.bar-r:last-child{border-bottom:none}
+.bar-n{width:90px;font-weight:600;font-size:13px;flex-shrink:0}
+.bar-w{flex:1}
+.bar-b{height:22px;border-radius:11px;display:flex;align-items:center;padding:0 10px;color:#fff;font-size:11px;font-weight:600;min-width:36px;transition:width 1s ease}
+.bar-v{width:55px;text-align:right;font-weight:700;font-size:13px;flex-shrink:0}
+.act-i{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #F1F5F9;align-items:flex-start}
+.act-i:last-child{border-bottom:none}
+.act-p{width:30px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px}
+.act-c{flex:1}.act-t{font-weight:600;font-size:13px;margin-bottom:3px}.act-d{font-size:12px;color:var(--ts)}
+.act-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}
+.act-field{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ts);line-height:1.6}
+.act-field strong{display:block;color:var(--t);font-size:11px;margin-bottom:2px}
+.prg{background:#E2E8F0;border-radius:4px;height:7px;overflow:hidden}.prg-f{height:100%;border-radius:4px;transition:width 1s ease}
+.quote{background:#FAFAFA;border-left:3px solid var(--w);padding:10px 14px;margin:8px 0;font-size:13px;color:#475569;border-radius:0 8px 8px 0;font-style:italic}
+.footer{text-align:center;padding:28px 24px;color:var(--ts);font-size:12px;border-top:1px solid var(--b);margin-top:36px}
+.cov-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:12px;padding:12px 18px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);border-radius:var(--r);backdrop-filter:blur(4px)}
+.cov-label{font-weight:700;color:#6EE7B7;white-space:nowrap;margin-right:4px;font-size:14px;letter-spacing:.5px}
+.ch{padding:5px 13px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.ch-on{background:rgba(16,185,129,.25);color:#6EE7B7;border:1px solid rgba(16,185,129,.4)}
+.ch-off{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);border:1px dashed rgba(255,255,255,.2)}
+.cov-tip{margin-left:auto;font-size:12px;color:#FCD34D;font-weight:600;white-space:nowrap;opacity:.9}
+@media(max-width:768px){body{zoom:1}.hdr{padding:32px 0 24px}.hdr h1{font-size:20px;letter-spacing:0}.hdr .sub{font-size:13px}.hdr-meta{gap:8px}.hdr-meta span{font-size:11px;padding:4px 10px}.exec-bar{font-size:12px;padding:10px 14px;gap:12px}.cov-bar{gap:6px;padding:8px 12px}.cov-tip{margin-left:0;width:100%;white-space:normal;font-size:11px}.nav-in{padding:0 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 24px),transparent)}.nv{padding:12px 14px;font-size:13px}.main{padding:14px 10px}.sec{margin-bottom:18px}.sec-h{margin-bottom:14px;padding-bottom:8px}.sec-t{font-size:18px}.sec-ico{width:30px;height:30px;font-size:15px}.kpi-g{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:12px}.kpi-v{font-size:22px}.kpi-l{font-size:11px}.kpi-u{font-size:11px}.kpi-c{font-size:10px}.grid2,.grid3{grid-template-columns:1fr}.card{padding:16px;margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}.ct{font-size:15px;margin-bottom:10px}.badge{font-size:10px}.chrt{height:220px!important}.funnel{max-width:100%}.fn-meta{gap:6px}.fn .fl{font-size:12px}.fn .fv{font-size:15px}.fn .fp{font-size:11px}.fn-b{height:8px}.bar-n{width:70px;font-size:12px}.bar-v{width:40px;font-size:12px}.bar-b{font-size:10px;padding:0 6px}table{font-size:12px}thead th{padding:8px 10px}tbody td{padding:6px 10px}.sb{width:28px;height:20px;font-size:11px}.ins{padding:12px 14px;font-size:13px;line-height:1.7;margin:10px 0}.quote{font-size:12px;padding:8px 12px}.act-i{padding:10px 0;gap:8px}.act-t{font-size:12px}.act-d{font-size:11px}.act-p{width:26px;height:20px;font-size:10px}footer{font-size:11px!important;padding:16px!important}}
+@media print{.nav{display:none}.card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}}
+html{scroll-behavior:smooth}
+</style>
+<script src="https://crm.yiliangkeji.cn/standalone/sls-tracker.min.js" defer data-conversight-plugin="report-tracking" data-task-uuid="9144eadb-dc08-4f51-876b-1b85fdb3452a" data-org-id="31902" data-task-type="call_recording" data-report-type="企业综合报告"></script>
+</head>
+<body>
+
+<div class="hdr">
+<div class="hdr-in">
+<h1>诺言口腔诊所(威海)有限公司 · 企业综合分析报告</h1>
+<div class="sub">单日全量经营复盘｜从礼品回访走向分层预约运营</div>
+<div class="hdr-meta">
+
+<span>📞 113 通电话录音</span>
+<span>👥 111 条去重线索</span>
+<span>⏱️ 沟通时长：1 小时 45 分 56 秒</span>
+<span>📋 报告性质：企业综合分析</span>
+</div>
+<div class="exec-bar">
+<div><strong>数据筛选条件：</strong>全量 113 条录音</div>
+<div><strong>经营边界：</strong>任务已明确当前到店率很低；本批录音无到店核销与成交字段，不能反推实际到店率或成交数。</div>
+</div>
+<div class="cov-bar">
+<span class="cov-label">数据来源</span>
+<span class="ch ch-on">📞 电话录音</span>
+<span class="ch ch-off">💼 企业微信</span>
+<span class="ch ch-off">💬 个人微信</span>
+<span class="ch ch-off">🎙️ 其他渠道</span>
+<span class="cov-tip">本报告仅基于电话录音，未纳入其他渠道沟通</span>
+</div>
+</div>
+</div>
+
+<div class="nav">
+<div class="nav-in">
+<div class="nv a" onclick="go('sum')">经营总览</div>
+<div class="nv" onclick="go('lead')">线索质量</div>
+<div class="nv" onclick="go('visit')">到店提升</div>
+<div class="nv" onclick="go('market')">需求与异议</div>
+<div class="nv" onclick="go('speech')">话术洞察</div>
+<div class="nv" onclick="go('growth')">增长卡点</div>
+<div class="nv" onclick="go('team')">团队提升</div>
+<div class="nv" onclick="go('explore')">开放探索</div>
+<div class="nv" onclick="go('action')">行动建议</div>
+<div class="nv" onclick="go('method')">口径说明</div>
+</div>
+</div>
+
+<div class="main">
+
+<div class="sec" id="sum">
+<div class="sec-h"><div class="sec-ico">🎯</div><h2 class="sec-t">经营总览</h2></div>
+<div class="ins"><strong>核心经营判断：</strong>当前最大矛盾不是“电话没人接”，而是“接通后没有形成可执行的到店约定”；最大机会也不是继续扩大泛回访量，而是把已知具体牙齿问题的线索优先分发，并把每次通话收口到明确日期、时段和到店前确认。</div>
+
+<div class="kpi-g">
+<div class="kpi"><div class="kpi-l">沟通总量</div><div class="kpi-v">113<span class="kpi-u">通</span></div><div class="kpi-c">全量电话录音</div></div>
+<div class="kpi"><div class="kpi-l">沟通总时长</div><div class="kpi-v">1:45:56</div><div class="kpi-c">平均 56 秒/通</div></div>
+<div class="kpi"><div class="kpi-l">去重线索</div><div class="kpi-v">111<span class="kpi-u">条</span></div><div class="kpi-c">仅按非空线索标识去重</div></div>
+<div class="kpi"><div class="kpi-l">线索正向推进率</div><div class="kpi-v">36.0<span class="kpi-u">%</span></div><div class="kpi-c">40 / 111 条</div></div>
+<div class="kpi"><div class="kpi-l">精确预约</div><div class="kpi-v">0<span class="kpi-u">通</span></div><div class="kpi-c">未锁定具体日期与时段</div></div>
+</div>
+
+<div class="decision-grid">
+<div class="decision-card dc-risk"><div class="dc-title">风险｜意向没有变成预约资产</div><div class="dc-body">40 条线索出现到店窗口、方案/价格评估或明确下一步，但没有一通锁定具体日期与时段。若继续用“有空联系我”收尾，低到店会长期固化。</div></div>
+<div class="decision-card dc-opportunity"><div class="dc-title">机会｜明确需求线索应优先吃资源</div><div class="dc-body">已知具体牙齿问题的 62 条线索正向推进率 59.7%，泛礼品回访/信息不清的 49 条只有 6.1%，前者约为后者 9.8 倍。</div></div>
+<div class="decision-card dc-action"><div class="dc-title">策略｜把首呼目标改为锁时段</div><div class="dc-body">35 通追问过到店时间、29 通做过微信承接，但动作分散。统一为“双时段选择—确认路线—发送凭证—到店前提醒”的闭环。</div></div>
+<div class="decision-card dc-warning"><div class="dc-title">治理｜先修复信任与合规边界</div><div class="dc-body">客户对号码来源、机构性质、价格与疗效均有疑问；同时出现拒绝再联系后继续追问、红包/请吃饭和未经限定的医疗表述，需统一审核。</div></div>
+</div>
+
+<div class="card">
+<div class="ct">管理层该如何使用这组判断</div>
+<p>回应通话为 99 通，占全部录音 87.6%；基础有效沟通为 96 通，占 85.0%。这说明触达本身并非首要短板。真正损失发生在有效沟通之后：客户常用“过两天”“等回来”“找时间”表达弱承诺，团队却未把承诺进一步变成可追踪时段。录音只能看到通话内推进，不能看到真实到店与收费，因此本报告把“精确预约率”作为近期领先指标，而不是虚构到店率。</p>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=507994620827978752&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="24">客户：“不够呛，因为我现在在外边听课呢……我啥时候去，咱俩随时联系吧。”此前的 10 点到店意向在通话内失效，却没有补锁新时段。｜记录 24</div></a>
+<p>资源配置上，应把“明确问题、明确治疗项目、明确决策障碍”的线索从泛礼品回访中拆出来。高价值客户不是没有需求：有人认可机构但卡在价格，也有人有多颗种植、修复或活动义齿需求，却因交通、照护和时间安排迟迟不到店。若仍按同一拨打顺序、同一低价话术触达，团队会把大量精力耗在无当前需求人群上，同时错过可预约客户的最佳窗口。</p>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=507996489515191296&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="27">客户：“你们那个口腔我也认可了，就是价格，价格还是不行。”需求与机构认可已经存在，真正需要解决的是报价透明度和方案可比性。｜记录 27</div></a>
+</div>
+</div>
+
+<div class="sec" id="lead">
+<div class="sec-h"><div class="sec-ico">🎯</div><h2 class="sec-t">线索质量分析</h2></div>
+<div class="decision-card dc-action"><div class="dc-title">管理判断｜投流并非全不精准，而是两类线索混池经营</div><div class="dc-body">60 条 A/B 类线索已有明确需求，占去重线索 54.1%；但 51 条 C/D 类线索没有当前需求、已完成治疗或来源不可用。关键不是简单停投，而是分池、分频次、分话术。</div></div>
+
+<div class="grid2">
+<div class="card">
+<div class="ct">去重线索经营分层</div>
+<div class="chrt"><canvas id="leadGradeChart"></canvas></div>
+</div>
+<div class="card">
+<div class="ct">分层定义与规模</div>
+<table>
+<thead><tr><th>层级</th><th>线索数</th><th>占比</th><th>经营含义</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-s">A 探索性高潜</span></td><td>18</td><td>16.2%</td><td>明确需求，且有近期待评估、到店窗口或深度方案/价格评估</td></tr>
+<tr><td><span class="tag tag-i">B 重点培育</span></td><td>42</td><td>37.8%</td><td>需求明确，但时间、距离、恐惧、信任或决策仍未解除</td></tr>
+<tr><td><span class="tag tag-w">C 低优先</span></td><td>37</td><td>33.3%</td><td>无当前需求、已在别处/此前完成，或仅礼貌回应</td></tr>
+<tr><td><span class="tag tag-d">D 不可用/存疑</span></td><td>14</td><td>12.6%</td><td>错号、自动应答、来源否认或信息不足，不能继续按正常线索追呼</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>线索池的质量呈现“可经营但不宜混打”的结构：A 类只有 18 条，样本不足 30，因此只能视为高潜机会；A+B 合计 60 条则说明门诊并不缺明确需求。问题是团队在同一工作台中既回访多颗缺牙、种植、修复等高价值需求，也重复触达“目前没有”“没登记过”甚至错号。混池会压低单位拨打产出，还会让高意向客户得不到足够快的报价、路线和预约支持。</p>
+<div class="grid2">
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508000982493481984&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="20">客户：“我那个有点问题……牙缝塞牙，堵一下，这个还是怎么处理？”这是可进一步诊断并预约检查的明确需求。｜记录 20</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508002580220171264&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="7">客户：“没有，我没咨询呢。”来源与需求直接不匹配，应转入信息核验而非继续促销。｜记录 7</div></a>
+</div>
+<p>更值得警惕的是“来源不可信”会反噬门诊信任。5 条线索明确出现错号、否认咨询或否认留资，占去重线索 4.5%；样本低于 30 且占比低于 5%，只能作为探索性异常，但必须治理，因为口腔医疗高度依赖信任。一旦客户把第一通电话理解为来历不明的推销，后续再讲低价活动，会进一步放大对资质、价格和效果的防御。</p>
+<div class="grid2">
+<a href="https://crm.yiliangkeji.cn/callDetail?id=507997991788006400&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="39">客户：“没有没有，我没去过呀，你咋知道我电话，真奇奇怪呀。”来源解释没有得到客户认可。｜记录 39</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508014472981351424&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="97">客户：“我没留过电话，谢谢。”这类线索应立即核验来源与继续联系依据。｜记录 97</div></a>
+</div>
+
+<div class="card">
+<div class="ct">资源配置：明确需求池应单独治理</div>
+<div class="grid2">
+<div>
+<table>
+<thead><tr><th>客户场景</th><th>去重线索</th><th>正向推进</th><th>推进率</th></tr></thead>
+<tbody>
+<tr><td>开场已知具体牙齿问题/治疗项目</td><td>62</td><td>37</td><td><strong>59.7%</strong></td></tr>
+<tr><td>泛礼品回访或需求信息不清</td><td>49</td><td>3</td><td><strong>6.1%</strong></td></tr>
+</tbody>
+</table>
+<p>两类场景正向推进率相差约 9.8 倍，且两组样本均超过 30。市场与门诊运营应把明确需求池设为 24 小时内优先首呼，由能处理方案、价格和临床边界的坐席承接；泛回访进入低频教育与需求确认，不再与高价值线索争抢同一时段。</p>
+</div>
+<div class="chrt"><canvas id="scenarioChart"></canvas></div>
+</div>
+</div>
+</div>
+
+<div class="sec" id="visit">
+<div class="sec-h"><div class="sec-ico">📍</div><h2 class="sec-t">低到店率：从口头意向到精确预约</h2></div>
+<div class="decision-card dc-risk"><div class="dc-title">管理判断｜低到店的直接原因是预约动作没有“锁定性”</div><div class="dc-body">任务已给定当前到店率很低。录音内 40 条线索形成正向推进，但没有一通同时锁定具体日期与时段；这不是严格漏斗，而是不同口径的并列诊断信号。</div></div>
+
+<div class="kpi-g">
+<div class="kpi"><div class="kpi-l">正向推进（去重线索）</div><div class="kpi-v">40<span class="kpi-u">条</span></div><div class="kpi-c">36.0% / 111 条</div></div>
+<div class="kpi"><div class="kpi-l">到店时间追问（通话口径）</div><div class="kpi-v">35<span class="kpi-u">通</span></div><div class="kpi-c">31.0% / 113 通</div></div>
+<div class="kpi"><div class="kpi-l">微信承接动作（通话口径）</div><div class="kpi-v">29<span class="kpi-u">通</span></div><div class="kpi-c">25.7%，不等于添加成功</div></div>
+<div class="kpi"><div class="kpi-l">精确预约（通话口径）</div><div class="kpi-v">0<span class="kpi-u">通</span></div><div class="kpi-c">日期 + 时段均未锁定</div></div>
+</div>
+
+<p>团队已经会问“哪天来”、会介绍周末营业、也会要求加微信，但通常把决定权完整交还客户，以“有空联系我”“过两天吧”结束。客户的生活障碍非常具体：上班、接送孩子、出差、婚礼、照看孙辈；如果销售不把障碍翻译成两个可选时段，客户就没有必须行动的触发点。到店提升的第一步不是增加催促次数，而是把模糊意向改写为可取消、可提醒、可补约的预约资产。</p>
+<div class="grid2">
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508014926388972544&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="100">客户：“周六周日等他爸妈休息……我找个时间我过去。”这是有真实窗口但未锁定日期与时段的典型机会。｜记录 100</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508014933695450112&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="102">客户：“就是周六周日有去……我加你了。”微信已经承接，但仍缺少具体到店档期。｜记录 102</div></a>
+</div>
+<p>到店确认应按“价值—时段—障碍—凭证—提醒”五步运行：先重述客户要解决的问题，再给两个可选时段；确认交通、家属陪同或孩子安排；随后通过已获同意的渠道发送医生、地址、检查准备和改约方式；在到店前 24 小时及 2 小时确认，未到店当天完成原因标记和一次补约。所有提醒必须基于客户同意，避免把提升到店变成高频打扰。</p>
+<div class="grid3">
+<div class="decision-card dc-action"><div class="dc-title">锁时段</div><div class="dc-body">把“哪天有空”改成“周六上午 10 点或周日下午 3 点，哪个更方便”；客户不确定时，约定下一次确认时间。</div></div>
+<div class="decision-card dc-opportunity"><div class="dc-title">降到店成本</div><div class="dc-body">对出行不便者先判断交通、陪同、楼层与等待顾虑，提供清晰路线和预计耗时；不承诺数据未支持的接送服务。</div></div>
+<div class="decision-card dc-warning"><div class="dc-title">建立到店数据闭环</div><div class="dc-body">记录预约日期、时段、确认状态、实际到店和未到原因；当前录音没有到店核销，先补数据再评价真实到店率。</div></div>
+</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508019093536951296&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="45">客户：“我一直想去……我肯定去，就是他这忙的我呀。”强意愿长期未转化，说明继续强调路线不够，必须帮助客户完成日程选择。｜记录 45</div></a>
+</div>
+
+<div class="sec" id="market">
+<div class="sec-h"><div class="sec-ico">📡</div><h2 class="sec-t">市场信号与客户需求</h2></div>
+<div class="decision-card dc-warning"><div class="dc-title">管理判断｜“没时间”是表层异议，背后是治疗收益尚未压过行动成本</div><div class="dc-body">50 条去重线索出现时间/在外地等障碍，占 45.0%。距离与行动不便、信任/效果、价格分别涉及 13、10、6 条，后几类样本均低于 30，只能视为探索性信号。</div></div>
+
+<div class="grid2">
+<div class="card">
+<div class="ct">主要阻碍（可重叠，去重线索口径）</div>
+<div class="chrt"><canvas id="obstacleChart"></canvas></div>
+</div>
+<div class="card">
+<div class="ct">阻碍规模与经营含义</div>
+<table>
+<thead><tr><th>阻碍</th><th>线索数</th><th>占比</th><th>判断强度</th></tr></thead>
+<tbody>
+<tr><td>时间/人在外地</td><td>50</td><td>45.0%</td><td><span class="tag tag-d">稳定主卡点</span></td></tr>
+<tr><td>距离/行动不便</td><td>13</td><td>11.7%</td><td><span class="tag tag-w">探索性信号</span></td></tr>
+<tr><td>信任/效果顾虑</td><td>10</td><td>9.0%</td><td><span class="tag tag-w">探索性信号</span></td></tr>
+<tr><td>价格顾虑</td><td>6</td><td>5.4%</td><td><span class="tag tag-w">探索性信号</span></td></tr>
+</tbody>
+</table>
+<p>各类阻碍允许重叠，不能相加为总异议率。时间问题需要预约设计；行动不便需要路线与陪同判断；价格和信任则需要标准化方案说明，四者不能统一用“现在有活动”回应。</p>
+</div>
+</div>
+
+<p>高价值需求集中在种植、缺牙修复、活动义齿、补牙/牙冠与儿童矫正等场景。客户的购买兴趣来自三个动机：恢复咀嚼与舒适、避免问题恶化带来更高治疗成本、在可承受预算内获得明确质量保障。尤其在种植场景，客户会指定品牌、比较异地价格、询问植体与质保；在修复场景，客户会追问材料、根管与牙冠价格。产品表达应从“低价入口”升级为“适应条件—包含项目—医生/检查依据—保障边界—总价区间”的可比较方案。</p>
+<div class="grid2">
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508017424515386368&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="62">客户：“你家那个根管治疗多少钱……大概连牙套得三个牙都是什么价位？”客户要的不是泛优惠，而是完整治疗路径与费用结构。｜记录 62</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508013082955664384&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="94">客户：“你那是私企呀，是公企呀？”在行动前，机构属性、规模和可信度仍是决策问题。｜记录 94</div></a>
+</div>
+<div class="decision-card dc-hypothesis"><div class="dc-title">探索性竞争信号｜客户正在用品牌、跨城价格和保障条件做横向比较</div><div class="dc-body">价格顾虑只涉及 6 条线索，且本报告只有单日电话数据，不能推断行业整体降价趋势或竞品份额。管理层可先把它作为报价透明度课题：同品牌需明确植体型号、修复部件、检查/手术包含项和保障边界，避免只比较一个起价。</div></div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=507996489515191296&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="27">客户：“南京的诺贝尔……已经破了 3000 了，咱这还有四千五千，甚至还有 6000。”这是跨区域比价的单个高价值案例，应验证而非外推为市场普遍价格。｜记录 27</div></a>
+<p>时间异议也常与照护责任、身体条件叠加。老年客户可能因腰腿、交通和家属陪同而无法独立到店；家长会因孩子上学、胆怯和假期安排推迟矫正；在外地客户则需要明确“何时回城后再确认”，而不是无限期留在公海。若门诊只把这些解释为“客户不积极”，就会错误淘汰真实需求；应在客户档案中增加障碍类型和下一确认日期。</p>
+<div class="grid2">
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508018476565105664&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="61">客户：“我这腿坐车也不行……还得让儿子领吧。”到店障碍是行动能力和陪同条件，而非没有治疗需求。｜记录 61</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508017265760766976&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="48">客户：“我这个孩子周六日都挺忙的，我挑个时间吧……一直想去也没去上。”时间安排与家长决策共同延迟到店。｜记录 48</div></a>
+</div>
+</div>
+
+<div class="sec" id="speech">
+<div class="sec-h"><div class="sec-ico">💬</div><h2 class="sec-t">话术洞察：从活动播报到诊疗决策</h2></div>
+<div class="decision-card dc-opportunity"><div class="dc-title">管理判断｜最有效的片段不是“更便宜”，而是让客户理解为何要现在检查</div><div class="dc-body">免费检查/拍片在 33 通出现，低价活动在 19 通出现；但动作与正向推进只是同通话共现，不能解释为因果。可复制的核心是具体问题解释、透明路径和便利性设计。</div></div>
+
+<div class="grid2">
+<div class="card">
+<div class="ct">团队话术动作（通话口径）</div>
+<div class="chrt"><canvas id="behaviorChart"></canvas></div>
+</div>
+<div class="card">
+<div class="ct">动作覆盖与同通话推进</div>
+<table>
+<thead><tr><th>话术动作</th><th>出现</th><th>同通话正向推进</th></tr></thead>
+<tbody>
+<tr><td>到店时间追问</td><td>35 通</td><td>20 通</td></tr>
+<tr><td>免费检查/拍片</td><td>33 通</td><td>16 通</td></tr>
+<tr><td>微信承接</td><td>29 通</td><td>19 通</td></tr>
+<tr><td>低价活动播报</td><td>19 通</td><td>5 通</td></tr>
+<tr><td>周末营业说明</td><td>8 通</td><td>6 通</td></tr>
+</tbody>
+</table>
+<p>“同通话推进”只说明动作与结果同时出现，不证明该话术造成推进；周末营业仅 8 通，属于探索性信号。</p>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<div class="ct">可复制：风险解释后给低门槛检查</div>
+<p>先把客户当前症状与拖延成本讲清，再把第一次行动压低为检查，而不是直接逼迫治疗。这能让客户理解“现在来”的临床意义，同时保留医生面诊后的决策边界。</p>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508018893688638464&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="56">客服：“要是有牙洞赶紧堵上……别等它大劲了，花钱多还得去好几趟。”随后再邀请免费检查，形成“原因—行动”的完整逻辑。｜记录 56</div></a>
+</div>
+<div class="card">
+<div class="ct">可复制：给出材料与治疗路径信息</div>
+<p>客户主动问价时，优秀做法是回应具体治疗阶段、材料选项和到院后如何确认，而不是只重复“有优惠”。进一步应补齐价格包含项、医生判断条件与最终报价边界。</p>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508017424515386368&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="62">客服：“如果还没漏，正常能用就用；如果实在不行，再换个新的。”这段先说明判断条件，再讨论根管与牙冠价格。｜记录 62</div></a>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<div class="ct">需要纠正：价格锚点缺少限定</div>
+<p>以极低起价吸引客户，却没有同步说明适用材料、检查条件、是否含手术/修复费用和保障范围，会把兴趣变成后续价格落差。价格表达必须由临床与运营共同审核。</p>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508008820049628160&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="85">客服：“有便宜的几百的……我建议你种 2000 的就行……质保还是终身的。”价格、质量和保障被快速绑定，缺少适用条件与正式承诺边界。｜记录 85</div></a>
+</div>
+<div class="card">
+<div class="ct">需要纠正：用贬损竞品替代专业解释</div>
+<p>客户询问替代方案时，应解释适应证、优缺点与检查依据；直接评价外部广告“骗人”会损害机构专业度，也可能触发不当宣传风险。</p>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508014543191903232&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="103">客服：“别人家或者广告上那个打广告说那都是骗人的。”应改为“该方案通常适用于何种口内条件，需拍片和医生检查确认”。｜记录 103</div></a>
+</div>
+</div>
+</div>
+
+<div class="sec" id="growth">
+<div class="sec-h"><div class="sec-ico">📈</div><h2 class="sec-t">关键问题、优秀模式与增长卡点</h2></div>
+<div class="decision-card dc-risk"><div class="dc-title">管理判断｜增长不是再加拨打量，而是提升“明确需求池 → 精确预约”的产能</div><div class="dc-body">明确需求场景正向推进率约为泛回访的 9.8 倍；但 40 条推进线索没有形成精确预约。若不改变分发和收口方式，新增投流会继续沉淀为模糊意向。</div></div>
+
+<div class="grid2">
+<div class="card">
+<div class="ct">正在推动成交增长的因素</div>
+<div class="decision-card dc-opportunity"><div class="dc-title">明确牙齿问题</div><div class="dc-body">客户一旦能说清缺牙、补牙、牙冠、智齿或矫正问题，销售更容易进入方案、价格与到店讨论。</div></div>
+<div class="decision-card dc-opportunity"><div class="dc-title">便利性与低门槛检查</div><div class="dc-body">周末营业、免费检查、路线说明能降低第一次行动成本；但必须与具体档期绑定。</div></div>
+<div class="decision-card dc-opportunity"><div class="dc-title">专业解释</div><div class="dc-body">解释不治疗的后果、检查条件与替代方案，比单纯反复播报价格更能建立决策理由。</div></div>
+</div>
+<div class="card">
+<div class="ct">正在系统性阻碍增长的因素</div>
+<div class="decision-card dc-risk"><div class="dc-title">泛线索挤占时间</div><div class="dc-body">49 条泛礼品回访/需求不清线索只推进 3 条；继续混池会拖累单位拨打的预约产出。</div></div>
+<div class="decision-card dc-risk"><div class="dc-title">开放式收尾</div><div class="dc-body">35 通问了到店时间，却没有精确预约；客户的弱承诺无法进入提醒与补约流程。</div></div>
+<div class="decision-card dc-risk"><div class="dc-title">异议回应同质化</div><div class="dc-body">时间、交通、价格、信任四类障碍仍多以“有活动、有空来”回应，不能降低真实决策成本。</div></div>
+</div>
+</div>
+
+<p>这些卡点具有组织性：它们横跨多个场景，不是某个员工的偶发失误。典型路径是“客户承认有问题—销售介绍活动和地址—客户说忙/在外地—销售让客户以后联系”。短期损失是预约不足，长期损失是高价值缺牙与修复客户进入竞品比价或被拖延习惯消耗。管理层应把考核从拨打数迁移到“明确需求识别、精确预约、到店确认、未到原因回收”。</p>
+<div class="grid3">
+<a href="https://crm.yiliangkeji.cn/callDetail?id=507997024772344832&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="25">客户：“我现在离得远呢，我那搬家啦……我不想出门了。”距离异议没有被转成交通条件或替代跟进节点。｜记录 25</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508013086036380672&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="92">客户：“我昨天去了之后，我不想镶了……我还能坚持。”即使到过门诊，价值感仍不足，说明到店不等于认可方案。｜记录 92</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508014194771282944&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="96">客户：“过两天吧……不是全口，半口。”有明确品类与短期窗口，但仍未形成档期。｜记录 96</div></a>
+</div>
+
+<div class="card">
+<div class="ct">通话深度：需要区分高价值诊疗与无效闲聊</div>
+<div class="grid2">
+<div>
+<table>
+<thead><tr><th>录音时长</th><th>通话数</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td>不足 20 秒</td><td>15</td><td>13.3%</td></tr>
+<tr><td>20–39 秒</td><td>56</td><td>49.6%</td></tr>
+<tr><td>40–59 秒</td><td>21</td><td>18.6%</td></tr>
+<tr><td>60–119 秒</td><td>12</td><td>10.6%</td></tr>
+<tr><td>120 秒及以上</td><td>9</td><td>8.0%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="chrt"><canvas id="durationChart"></canvas></div>
+</div>
+<p>19 通同时满足“基础有效沟通且不少于 60 秒”，占 16.8%。另有 9 通超 120 秒的录音仅占 8.0%，却消耗 40.9% 总时长；由于样本不足 30，这是探索性信号。长通话既可能承载高价值种植比价，也可能大量偏离业务，因此“通话越长越好”并不成立，应考核有效信息与下一步，而不是时长本身。</p>
+<div class="grid2">
+<a href="https://crm.yiliangkeji.cn/callDetail?id=507999316178291712&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="31">长通话大部分讨论退休、同学和家庭近况，临近结束才说“有整牙的就找我”。关系维护存在，但没有形成需求或转介绍动作。｜记录 31</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508007702627273728&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="86">通话围绕孩子上学、补课和家庭话题长时间展开；客户虽表示寒假再考虑矫正，仍未锁定检查节点。｜记录 86</div></a>
+</div>
+</div>
+</div>
+
+<div class="sec" id="team">
+<div class="sec-h"><div class="sec-ico">👥</div><h2 class="sec-t">团队整体能力与边界治理</h2></div>
+<div class="decision-card dc-action"><div class="dc-title">管理判断｜团队能触达、能建立熟悉感，但“预约运营、异议诊断、合规表达”三项能力需要统一升级</div><div class="dc-body">本节仅分析团队整体，不展示姓名、不做个人分析或员工排名。成交数、到店数和微信添加成功数缺少后台结果字段，均不做推断。</div></div>
+
+<div class="card">
+<div class="ct">团队整体经营画像</div>
+<table>
+<thead><tr><th>团队指标</th><th>结果</th><th>管理解读</th></tr></thead>
+<tbody>
+<tr><td>拨打/录音量</td><td>113 通</td><td>单日全量工作基数</td></tr>
+<tr><td>客户回应通话</td><td>99 通（87.6%）</td><td>触达不是第一矛盾</td></tr>
+<tr><td>基础有效沟通</td><td>96 通（85.0%）</td><td>多数通话至少识别了需求、无需求或障碍</td></tr>
+<tr><td>A/B 类线索识别</td><td>60 条（54.1%）</td><td>明确需求池具备单独经营价值</td></tr>
+<tr><td>线索正向推进</td><td>40 条（36.0%）</td><td>意向存在，但没有沉淀为精确预约</td></tr>
+<tr><td>微信承接动作</td><td>29 通（25.7%）</td><td>仅为话术动作，非微信添加成功率</td></tr>
+<tr><td>精确预约</td><td>0 通</td><td>预约收口是团队共同短板</td></tr>
+<tr><td>成交客户</td><td>无法计算</td><td>电话文本没有收费、签约或本次成交核销</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>团队优势是熟悉本地交通、营业时间和基础项目，且能在少数深度通话中解释治疗条件、材料与价格。需要提升的不是“背更多活动”，而是四项可观察行为：开场先验证留资来源；用两到三个问题判断症状、治疗历史和决策人；针对客户障碍给出可执行安排；最后锁定时段或下次确认时间。主管应按这四项复盘录音，而不是只看拨打量。</p>
+<p>风险场景的判断边界也要明确：本批数据没有企业内部合规制度与医疗宣传审批标准，因此不能据此给员工下“违规”定论；以下内容均列为待临床、法务或门诊负责人复核的高风险行为。管理重点应落在制度与脚本，而非公开归责个人。</p>
+
+<div class="grid2">
+<div class="card">
+<div class="ct"><span class="tag tag-d">高优先复核</span> 拒绝联系后的继续追问</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508012333856115712&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="82">客户：“先不用给我打了，现在。”客服仍追问家人牙齿是否处理。应立即标记拒联并停止营销触达。｜记录 82</div></a>
+</div>
+<div class="card">
+<div class="ct"><span class="tag tag-d">高优先复核</span> 用内部任务推动客户登记</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508018014756719616&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="59">客服：“到时候你就登记这个电话尾号的，完我能完成到诊任务。”内部绩效不应成为客户到店理由。｜记录 59</div></a>
+</div>
+<div class="card">
+<div class="ct"><span class="tag tag-d">高优先复核</span> 未经面诊的医疗原因表述</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508010880424922112&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="75">客服把“上午拔牙”解释为躺下后“不吸收”等原因。该医学表述需要临床负责人审核，避免客户据此延误或误解治疗。｜记录 75</div></a>
+</div>
+<div class="card">
+<div class="ct"><span class="tag tag-w">待审查</span> 客户信息最小化与归属导向</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=507997990698535937&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="36">客户多次拒绝透露其他电话和家属电话，客服仍继续索取以查询归属。应只收集诊疗与预约所必需的信息。｜记录 36</div></a>
+</div>
+<div class="card">
+<div class="ct"><span class="tag tag-w">待审查</span> 红包或餐饮承诺</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508004398069369856&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="18">客服：“有看牙的啥的，你帮我宣传完，我给你转红包啊。”转介绍激励必须经批准、明示规则并审查医疗营销边界。｜记录 18</div></a>
+</div>
+<div class="card">
+<div class="ct"><span class="tag tag-w">待审查</span> 泛化治疗结论</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508014194771282944&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="96">客服听到既往全口义齿“用了五六年”后直接说“该换了”。是否更换应以检查结果为准，不应仅按年限判断。｜记录 96</div></a>
+</div>
+</div>
+</div>
+
+<div class="sec" id="explore">
+<div class="sec-h"><div class="sec-ico">🔎</div><h2 class="sec-t">开放式探索：家庭决策网络与信任损耗</h2></div>
+<div class="decision-card dc-hypothesis"><div class="dc-title">待验证假设｜家庭成员与老客转介可能是高价值入口，但必须从“人情推动”升级为合规转诊流程</div><div class="dc-body">4 条去重线索出现家属多人治疗或朋友转介，占 111 条线索的 3.6%，样本不足 30 且占比低于 5%，只能作为探索性信号，不能当成稳定增长渠道。</div></div>
+
+<p>口腔需求天然具有家庭扩散属性：同一家庭可能同时存在多颗种植、老人义齿与孩子检查需求，已做过种植的客户也可能替朋友咨询。其战略价值在于信任成本更低、需求信息更具体；风险则是团队当前更多依赖红包、请吃饭或“算我的业绩”推动，容易把医疗推荐变成人情交易。正确做法是由门诊建立标准转诊登记、客户同意、权益说明与临床分诊，而不是让员工个人承诺。</p>
+<div class="grid2">
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508017872264465408&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="57">客户说明“不是我，是我朋友的牙”；客服回应“来的话，请你吃饭”。真实转介需求存在，但承接方式需要制度化。｜记录 57</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508018014756719616&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="59">客户：“他这两天出门了，过两天回来，我领他去。”这类陪同到店机会应锁定返程后的确认节点。｜记录 59</div></a>
+</div>
+<p>另一项探索性风险是留资来源与重复触达。5 条线索明确否认咨询、否认留资或表示错号，仅占 4.5%，不能推断整个渠道失真；但口腔医疗的成交高度依赖信任，这些少量异常足以要求市场端回查礼品登记流程、知情说明和号码校验。若不清理，团队会在无效通话上继续耗时，并把客户对“号码从哪来”的质疑带入对机构资质和价格的整体不信任。</p>
+<div class="grid2">
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508000943609138176&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="107">客户：“你打错电话了吧？我没领。”客服随即道歉结束，后续应自动进入无效号码核验。｜记录 107</div></a>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=507997991788006400&source=standard" target="_blank" rel="noopener noreferrer"><div class="quote" data-record-no="39">客户追问“你咋知道我电话”，说明开场应主动说明留资场景、时间和使用目的，并允许客户拒绝继续联系。｜记录 39</div></a>
+</div>
+</div>
+
+<div class="sec" id="action">
+<div class="sec-h"><div class="sec-ico">🚀</div><h2 class="sec-t">行动建议与阶段目标</h2></div>
+<div class="decision-card dc-action"><div class="dc-title">执行主线｜一周内先把“线索分池、预约锁时、拒联治理”跑起来，再用两周到店数据验证</div><div class="dc-body">所有 P0/P1 动作均回扣前文指标与原话；目标是管理用的阶段验收值，不代表历史数据或收益承诺。</div></div>
+
+<div class="card">
+<div class="ct"><span class="tag tag-d">P0</span> 建立双时段精确预约 SOP</div>
+<div class="act-fields">
+<div class="act-field"><strong>动作</strong>需求复述后给两个具体时段；不能确认时，锁定下一次确认日期。同步发送路线、准备事项和改约方式。</div>
+<div class="act-field"><strong>为什么现在做</strong>40 条线索正向推进，但精确预约为 0；35 通只停留在开放式时间追问。</div>
+<div class="act-field"><strong>负责人</strong>门诊运营负责人 + 销售主管；前台负责档期与到店确认。</div>
+<div class="act-field"><strong>7 日复盘指标</strong>精确预约率＝锁定日期及时段的通话数 / 形成正向推进的通话数；阶段目标不低于 50%。</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508014926388972544&source=standard" target="_blank" rel="noopener noreferrer"><div class="act-field" data-record-no="100"><strong>证据</strong>记录 100 已出现周末窗口但未锁时段；同类客户应现场给出两个可选档期。</div></a>
+</div>
+</div>
+
+<div class="card">
+<div class="ct"><span class="tag tag-d">P0</span> 明确需求池与泛回访池分开分发</div>
+<div class="act-fields">
+<div class="act-field"><strong>动作</strong>按“具体问题/项目、障碍、下一确认日”标记；明确需求池 24 小时内优先首呼，泛回访降频并先做需求确认。</div>
+<div class="act-field"><strong>为什么现在做</strong>两池正向推进率为 59.7% 与 6.1%，相差约 9.8 倍；混池会拖累预约产能。</div>
+<div class="act-field"><strong>负责人</strong>市场负责人调整获客登记；销售主管调整分发顺序和首呼脚本。</div>
+<div class="act-field"><strong>7 日复盘指标</strong>100% 新线索带有问题/项目标记；分别复盘两池的基础有效沟通率、精确预约率和单位工时预约数。</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508000982493481984&source=standard" target="_blank" rel="noopener noreferrer"><div class="act-field" data-record-no="20"><strong>证据</strong>记录 20 能清楚说出塞牙与补牙问题，属于应优先承接的明确需求线索。</div></a>
+</div>
+</div>
+
+<div class="card">
+<div class="ct"><span class="tag tag-d">P0</span> 启用拒联、来源与医疗表述红线</div>
+<div class="act-fields">
+<div class="act-field"><strong>动作</strong>客户明确拒绝后立即停止营销；核验礼品留资说明；暂停红包/请吃饭、未限定低价/质保与未经审核医学结论。</div>
+<div class="act-field"><strong>为什么现在做</strong>已出现拒联后继续追问、来源否认、个人激励和医学解释风险，可能直接损害医疗信任。</div>
+<div class="act-field"><strong>负责人</strong>门诊负责人 + 临床负责人 + 合规/法务角色。</div>
+<div class="act-field"><strong>7 日复盘指标</strong>拒联后重复营销触达为 0；价格卡、医学话术、转介绍规则完成审批并覆盖全员。</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508012333856115712&source=standard" target="_blank" rel="noopener noreferrer"><div class="act-field" data-record-no="82"><strong>证据</strong>记录 82 已明确表达“先不用给我打了”，应成为拒联标记训练样本。</div></a>
+</div>
+</div>
+
+<div class="card">
+<div class="ct"><span class="tag tag-w">P1</span> 建立预约—提醒—到店—未到闭环</div>
+<div class="act-fields">
+<div class="act-field"><strong>动作</strong>在客户同意基础上，于到店前 24 小时和 2 小时确认；记录实际到店、取消、改约与未到原因，当天仅做一次补约。</div>
+<div class="act-field"><strong>为什么现在做</strong>任务已明确当前到店率很低，但电话数据缺少到店核销，管理层目前无法知道损失发生在预约前还是预约后。</div>
+<div class="act-field"><strong>负责人</strong>前台主管 + 门诊运营负责人。</div>
+<div class="act-field"><strong>14 日复盘指标</strong>预约与到店字段记录完整率 100%；先形成首周确认预约到店率基线，第二周目标较基线提升至少 10 个百分点。</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=507994620827978752&source=standard" target="_blank" rel="noopener noreferrer"><div class="act-field" data-record-no="24"><strong>证据</strong>记录 24 的原预约因临时听课失效；必须记录取消原因并立即补约。</div></a>
+</div>
+</div>
+
+<div class="card">
+<div class="ct"><span class="tag tag-w">P1</span> 按障碍类型配置到店话术与服务说明</div>
+<div class="act-fields">
+<div class="act-field"><strong>动作</strong>时间类给双时段；距离类给路线、预计耗时与陪同提醒；价格类给方案包含项；信任类给资质、检查依据与医生决策边界。</div>
+<div class="act-field"><strong>为什么现在做</strong>时间障碍覆盖 50 条线索；距离、信任、价格信号分别为 13、10、6 条，不能继续用一套活动话术。</div>
+<div class="act-field"><strong>负责人</strong>销售主管编排话术，临床负责人审核医疗内容，前台核准交通与营业信息。</div>
+<div class="act-field"><strong>30 日复盘指标</strong>按障碍类型分别观察精确预约率和未到原因；样本不足 30 的类型只做趋势观察，不做个人考核。</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508018476565105664&source=standard" target="_blank" rel="noopener noreferrer"><div class="act-field" data-record-no="61"><strong>证据</strong>记录 61 的核心障碍是腿脚、乘车和家属陪同，不能只用低价推动。</div></a>
+</div>
+</div>
+
+<div class="card">
+<div class="ct"><span class="tag tag-i">P2</span> 将家庭转介纳入门诊级流程</div>
+<div class="act-fields">
+<div class="act-field"><strong>动作</strong>建立客户同意、被转介人首次联系授权、权益说明与临床分诊，不允许员工个人承诺红包或请吃饭。</div>
+<div class="act-field"><strong>为什么现在做</strong>4 条家庭/朋友转介线索只是探索性信号，但其中包含多颗种植和老人义齿等高价值需求。</div>
+<div class="act-field"><strong>负责人</strong>门诊负责人 + 市场负责人。</div>
+<div class="act-field"><strong>最近复盘节点</strong>累计满 30 条合规转介线索后，再评估其基础有效沟通率、精确预约率和真实到店率。</div>
+<a href="https://crm.yiliangkeji.cn/callDetail?id=508017872264465408&source=standard" target="_blank" rel="noopener noreferrer"><div class="act-field" data-record-no="57"><strong>证据</strong>记录 57 存在朋友转介意向，但现有“请吃饭”承诺需由正式流程替代。</div></a>
+</div>
+</div>
+</div>
+
+<div class="sec" id="method">
+<div class="sec-h"><div class="sec-ico">📐</div><h2 class="sec-t">指标口径与阅读边界</h2></div>
+<div class="card">
+<div class="ct">本报告核心指标定义</div>
+<table>
+<thead><tr><th>指标</th><th>定义、计算口径与判定规则</th></tr></thead>
+<tbody>
+<tr><td>沟通总量</td><td>通话记录口径；统计筛选期内全部电话录音，共 113 通。</td></tr>
+<tr><td>沟通时长</td><td>通话记录口径；汇总每条录音时长，共 6,356 秒，即 1 小时 45 分 56 秒；平均 56 秒，中位数 32 秒。</td></tr>
+<tr><td>去重线索数</td><td>去重线索口径；仅按非空线索标识去重，同一线索多次通话只计一条，共 111 条。本批无空线索标识。</td></tr>
+<tr><td>客户回应通话</td><td>通话记录口径；录音转写中存在明确真人客户发言，并排除语音留言、智能小秘书等自动应答，共 99 通。只有系统语音或无人声证据不计。</td></tr>
+<tr><td>基础有效沟通</td><td>通话记录口径；全量逐条语义判断，客户与客服至少确认了需求/无需求、治疗状态、时间、位置、价格或下一步中的一项；错号、自动应答、来源无效和仅寒暄不计，共 96 通。该指标不是时长阈值。</td></tr>
+<tr><td>线索正向推进率</td><td>去重线索口径；任一通话中客户接受具体下一步、给出到店窗口，或完成有实质内容的方案/价格评估，即判为推进；40 / 111＝36.0%。“有需要再说”的礼貌回应不计。</td></tr>
+<tr><td>高意向线索率</td><td>去重线索口径；A 类为明确当前需求，且出现近期到店/评估窗口或深度方案、价格评估；18 / 111＝16.2%。因样本低于 30，只作为探索性高潜信号。</td></tr>
+<tr><td>A/B 类线索</td><td>去重线索口径；A 类如上；B 类有明确当前/既往牙齿问题，但时间、距离、恐惧、信任或决策尚未解除。A 18 条、B 42 条，合计 60 条。C 为无当前需求、已完成或仅礼貌回应；D 为错号、自动应答、来源否认或信息不足。</td></tr>
+<tr><td>精确预约</td><td>通话记录口径；必须同时锁定具体日期和可执行时段。仅说“过两天”“周末”“有空联系”不计；本批为 0 通。</td></tr>
+<tr><td>微信承接动作</td><td>通话记录口径；客服提出或确认加微信、通过申请、发送位置/定位，共 29 通。录音无好友后台结果，因此不能称为“微信添加成功率”。</td></tr>
+<tr><td>深度有效业务对话</td><td>诊断指标、通话记录口径；基础有效沟通且录音不少于 60 秒，共 19 通，占 16.8%。该指标不替代基础有效沟通。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ins"><strong>阅读边界：</strong>全部分类均基于 113 通全量电话转写的逐条语义标注，需求、异议、线索分层和推进属于规则辅助的语义判断，不是后台字段。记录转写可能存在同音词和说话人错分，因此对小样本结论采用保守表述。到店率、成交数、收费额、微信添加成功率及收入贡献缺少结果数据，不能计算。</div>
+</div>
+
+<div class="sec" id="more">
+<div class="sec-h"><div class="sec-ico">📊</div><h2 class="sec-t">📊 AICRM 还可生成以下分析报告</h2></div>
+<div class="card">
+<div class="ct">如有需要，请联系您的客户经理开通</div>
+<div class="grid3">
+<div class="decision-card dc-opportunity"><div class="dc-title">企业综合分析报告</div><div class="dc-body"><span class="tag tag-s">当前报告 ✓</span></div></div>
+<div class="decision-card"><div class="dc-title">销售过程分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+<div class="decision-card"><div class="dc-title">线索转化率低分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+<div class="decision-card"><div class="dc-title">获客成本高分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+<div class="decision-card"><div class="dc-title">丢单原因分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+<div class="decision-card"><div class="dc-title">老销售谈单技巧分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+<div class="decision-card"><div class="dc-title">新销售能力分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+<div class="decision-card"><div class="dc-title">销售话术分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+<div class="decision-card"><div class="dc-title">客户流失/复购分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+<div class="decision-card"><div class="dc-title">客户盘点分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+<div class="decision-card"><div class="dc-title">私单飞单质检分析报告</div><div class="dc-body"><span class="tag tag-i">可开通</span></div></div>
+</div>
+<p>💡 以上报告均基于您的真实销售沟通数据自动生成。开通新报告请联系您客户经理。</p>
+</div>
+</div>
+
+</div>
+
+<script>
+Chart.defaults.font.family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif";
+Chart.defaults.font.size=12;Chart.defaults.color='#64748B';
+const C={p:'#4F46E5',pl:'#818CF8',s:'#10B981',d:'#EF4444',w:'#F59E0B',i:'#3B82F6',pu:'#8B5CF6',pk:'#EC4899',cy:'#06B6D4',g:'#94A3B8'};
+
+function makeChart(id,type,data,opts={}){const ctx=document.getElementById(id);if(!ctx)return;return new Chart(ctx,{type,data,...opts});}
+
+makeChart('leadGradeChart','doughnut',{labels:['A 探索性高潜 18','B 重点培育 42','C 低优先 37','D 不可用/存疑 14'],datasets:[{data:[18,42,37,14],backgroundColor:[C.s,C.i,C.w,C.d],borderWidth:2,borderColor:'#fff'}]},{options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'right',labels:{boxWidth:12,padding:8,font:{size:11}}},tooltip:{callbacks:{label:c=>`${c.label}（${(c.parsed/111*100).toFixed(1)}%）`}}}}});
+
+makeChart('scenarioChart','bar',{labels:['已知具体牙齿问题/项目','泛礼品回访或信息不清'],datasets:[{label:'线索正向推进率（%）',data:[59.7,6.1],backgroundColor:[C.s,C.g],borderRadius:6,barPercentage:.55}]},{options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y}%`}}},scales:{y:{beginAtZero:true,max:70,ticks:{callback:v=>v+'%'},grid:{color:'#F1F5F9'}},x:{grid:{display:false}}}}});
+
+makeChart('obstacleChart','bar',{labels:['时间/人在外地','距离/行动不便','信任/效果','价格'],datasets:[{label:'去重线索数',data:[50,13,10,6],backgroundColor:[C.d,C.w,C.pu,C.i],borderRadius:6,barPercentage:.6}]},{options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'去重线索数（可重叠）'}},y:{grid:{display:false}}}}});
+
+makeChart('behaviorChart','bar',{labels:['到店时间追问','免费检查/拍片','微信承接','低价活动','周末营业说明'],datasets:[{label:'出现通话',data:[35,33,29,19,8],backgroundColor:C.p,borderRadius:5},{label:'同通话正向推进',data:[20,16,19,5,6],backgroundColor:C.s,borderRadius:5}]},{options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:12,padding:10}}},scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'通话数'}},x:{grid:{display:false}}}}});
+
+makeChart('durationChart','doughnut',{labels:['不足20秒 15','20–39秒 56','40–59秒 21','60–119秒 12','120秒及以上 9'],datasets:[{data:[15,56,21,12,9],backgroundColor:[C.g,C.i,C.s,C.w,C.pu],borderWidth:2,borderColor:'#fff'}]},{options:{responsive:true,maintainAspectRatio:false,cutout:'50%',plugins:{legend:{position:'right',labels:{boxWidth:10,padding:6,font:{size:10}}}}}});
+
+// Nav
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+const nvs=document.querySelectorAll('.nv'),secs=document.querySelectorAll('.sec');
+const navIn=document.querySelector('.nav-in');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){nvs.forEach(n=>n.classList.remove('a'));const an=document.querySelector(`.nv[onclick="go('${e.target.id}')"]`);if(an){an.classList.add('a');navIn.scrollTo({left:an.offsetLeft-navIn.offsetWidth/2+an.offsetWidth/2,behavior:'smooth'})}}})},{rootMargin:'-80px 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+
+// Funnel auto-scale: true proportions when text fits, compressed scale otherwise
+document.querySelectorAll('.funnel').forEach(funnel=>{
+const fns=[...funnel.querySelectorAll('.fn[data-pct]')];
+if(fns.length<2)return;
+const pcts=fns.map(f=>parseFloat(f.dataset.pct));
+const maxP=Math.max(...pcts),minP=Math.min(...pcts);
+if(maxP===0)return;
+const MIN_D=window.innerWidth<=768?55:36;// mobile needs wider minimum
+const smallestTrue=(minP/maxP)*100;
+if(smallestTrue>=MIN_D){
+fns.forEach(f=>{const b=f.querySelector('.fn-b');if(b)b.style.width=(parseFloat(f.dataset.pct)/maxP*100)+'%'});
+}else{
+const range=maxP-minP||1;
+fns.forEach(f=>{const p=parseFloat(f.dataset.pct);const b=f.querySelector('.fn-b');if(b)b.style.width=(MIN_D+((p-minP)/range)*(100-MIN_D))+'%'});
+}
+});
+
+// Bar min-width rescaling: ensure text always fits inside every bar
+(function(){var MIN_W=28;document.querySelectorAll('.card').forEach(function(card){var bars=[].slice.call(card.querySelectorAll('.bar-b'));if(bars.length<2)return;var pcts=bars.map(function(b){return parseFloat(b.style.width)||0});var maxP=Math.max.apply(null,pcts),minP=Math.min.apply(null,pcts);if(maxP===0||minP>=MIN_W)return;var range=maxP-minP||1;bars.forEach(function(b,i){b.style.width=(MIN_W+((pcts[i]-minP)/range)*(100-MIN_W))+'%'})})})();
+</script>
+<footer style="text-align:center;padding:24px;color:#999;font-size:13px;border-top:1px solid #eee;margin-top:40px;">本报告由「AICRM · <span style="background:linear-gradient(90deg,#4F46E5,#7C3AED);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;"> 销售大模型</span>」生成<p style="margin-top:6px;font-size:12px;color:#bbb;">AICRM&nbsp;让每一次沟通，都成为业绩增长的引擎</p></footer>
+</body>
+</html>

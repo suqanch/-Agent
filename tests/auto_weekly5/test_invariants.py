@@ -3,6 +3,7 @@
 import os
 import re
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from test_flow import environment
@@ -28,8 +29,46 @@ class InvariantTests(unittest.TestCase):
             any(key.startswith("AUTO_WEEKLY4_") for key in settings.values)
         )
 
+    def test_otel_file_directory_is_relative_to_each_session(self):
+        env = environment()
+        with patch.dict(os.environ, env, clear=True):
+            settings = load_settings("/nonexistent")
+
+        self.assertEqual(
+            settings.otel_file_dir,
+            Path("logs/otel"),
+        )
+
+    def test_otel_file_directory_rejects_paths_outside_session(self):
+        for value in ("/tmp/otel", "../otel"):
+            with self.subTest(value=value):
+                env = environment()
+                env["AUTO_WEEKLY5_OTEL_FILE_DIR"] = value
+                with (
+                    patch.dict(os.environ, env, clear=True),
+                    self.assertRaisesRegex(ValueError, "OTEL_FILE_DIR"),
+                ):
+                    load_settings("/nonexistent")
+
+    def test_compression_log_directory_is_session_relative(self):
+        env = environment()
+        with patch.dict(os.environ, env, clear=True):
+            settings = load_settings("/nonexistent")
+
+        self.assertEqual(settings.compression_log_dir, Path("logs/compression"))
+
+        for value in ("/tmp/compression", "../compression"):
+            with self.subTest(value=value):
+                env = environment()
+                env["AUTO_WEEKLY5_COMPRESSION_LOG_DIR"] = value
+                with (
+                    patch.dict(os.environ, env, clear=True),
+                    self.assertRaisesRegex(ValueError, "COMPRESSION_LOG_DIR"),
+                ):
+                    load_settings("/nonexistent")
+
     def test_skill_plan_defines_exactly_sixteen_tasks(self):
-        path = ROOT / "skills/auto-weekly-report-v2/references/任务计划.md"
+        path = ROOT / "skills/auto-weekly-report-v3-online/references/任务计划.md"
         text = path.read_text(encoding="utf-8")
         rows = re.findall(
             r"^\| (\d+) \| ([^|]+) \| ([^|]+) \|",
@@ -40,15 +79,14 @@ class InvariantTests(unittest.TestCase):
         self.assertEqual([int(row[0]) for row in rows], list(range(1, 17)))
         self.assertEqual(rows[0][1].strip(), "DataWorker")
         self.assertEqual(rows[-1][1].strip(), "Writer")
-        self.assertIn("生成第06章并渲染完整报告", rows[-1][2])
+        self.assertIn("生成第06章并构建完整报告", rows[-1][2])
         self.assertIn("宿主", text)
         self.assertIn("Agent不调用`TaskCreate`", text)
 
     def test_app5_python_no_longer_imports_app4_or_removed_tools(self):
         root = ROOT / "apps/auto_weekly5"
         sources = "\n".join(
-            path.read_text(encoding="utf-8")
-            for path in sorted(root.glob("*.py"))
+            path.read_text(encoding="utf-8") for path in sorted(root.glob("*.py"))
         )
         self.assertNotIn("apps.auto_weekly4", sources)
         for name in (

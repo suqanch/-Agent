@@ -10,4 +10,4 @@
 
 第01章综合02至05的已完成结果；第06章把已有发现转成有依据、可执行、可复盘的行动建议。需要具体数字或原话但现有概要不足时，只定点读取任务允许的文件；无法核实时省略细节并说明限制。
 
-按照分派任务给出的正式路径直接输出中文Markdown，完成后只回复实际写入路径和主要限制，不重复整篇正文。只有任务16需要在写完06后使用Bash执行`python "{{skill_dir}}/scripts/workflow.py" render --run-dir report`，并检查最终Markdown和HTML；其他章节不执行render，也不在正文中编写页面代码。
+按照分派任务给出的正式路径直接输出中文Markdown。如任务列出`build-chapter`、`build-report`或`validate-report`命令，必须使用Bash原样执行并检查所有约定输出。不在正文中编写HTML、CSS或JavaScript。完成后只回复实际写入路径和主要限制，不重复整篇正文。

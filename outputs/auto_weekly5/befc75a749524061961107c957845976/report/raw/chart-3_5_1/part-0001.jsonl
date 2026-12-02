@@ -1,0 +1,7 @@
+{"range_name": "08:00-10:00", "call_count": 63, "positive_call_count": 25, "high_intent_call_count": 3, "medium_intent_call_count": 22}
+{"range_name": "10:00-12:00", "call_count": 336, "positive_call_count": 128, "high_intent_call_count": 19, "medium_intent_call_count": 109}
+{"range_name": "12:00-14:00", "call_count": 79, "positive_call_count": 36, "high_intent_call_count": 12, "medium_intent_call_count": 24}
+{"range_name": "14:00-16:00", "call_count": 565, "positive_call_count": 172, "high_intent_call_count": 35, "medium_intent_call_count": 137}
+{"range_name": "16:00-18:00", "call_count": 346, "positive_call_count": 110, "high_intent_call_count": 18, "medium_intent_call_count": 92}
+{"range_name": "18:00-20:00", "call_count": 74, "positive_call_count": 24, "high_intent_call_count": 4, "medium_intent_call_count": 20}
+{"range_name": "20:00-08:00", "call_count": 37, "positive_call_count": 6, "high_intent_call_count": 0, "medium_intent_call_count": 6}

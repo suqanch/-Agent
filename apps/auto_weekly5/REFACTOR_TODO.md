@@ -5,7 +5,8 @@
 - app5 与 app4 完全独立，不再从 `apps.auto_weekly4` 导入实现。
 - 只保留 `TeamPipeline` 编排，不引入 SOP/GoalPipeline。
 - 一次只修改一个点；未进入当前步骤的模块先不动。
-- 业务取数、预处理和报告规则属于 v2 Skill，应用只负责运行环境与 Agent 装配。
+- 业务取数、预处理和报告规则属于 V3 周报 Skill，HTML 转换由同级
+  `baoyu-markdown-to-html` Skill 提供；应用只负责运行环境与 Agent 装配。
 
 ## 待处理项目
 
@@ -28,7 +29,8 @@
 
 1. **P0：确定SQL聚合表的分析时点。** 先决定聚合结果是在章节任务中按章提供，
    还是六章完成后统一分析；同时明确SQL仅绘图与SQL参与经营判断的边界。具体展示
-   收敛规则见v2 Skill的`references/图表重构TODO.md`。
+   当前收敛规则见V3 Skill的`references/chart-design-guide.md`与
+   `references/markdown-contract.md`。
 2. **Explorer自主探索。** 为app5增加受控Explorer，允许围绕章节已发现的经营含义、
    行动方向和待验证问题执行只读SQL探索；需先限制数据源、查询次数、扫描范围、
    超时、结果行数、引用与审计，不能把任意SQL执行权限直接交给Writer。
@@ -141,9 +143,11 @@ async def main(argv=None):
             args.session,
         )
 
-        # 新 session 把 v2 Skill 放入 workspace seed；恢复 session 时沿用
-        # 已有 workspace，不做 Skill 版本或内容比对。
-        skill_paths = [] if session.resumed else [str(settings.skill_path)]
+        # 新 session 同时装入V3周报Skill和HTML Skill；恢复时检查两者都存在。
+        skill_paths = [] if session.resumed else [
+            str(settings.report_skill_path),
+            str(settings.html_skill_path),
+        ]
 
         async with LocalWorkspace(
             workdir=str(session.workdir),
@@ -190,7 +194,7 @@ async def build_team(settings, state, workspace, storage):
 - 不开始拆 `config.py`、`model.py` 或 `team.py`；
 - 不处理 Leader/Worker 具体文件权限；
 - 不判断是否删除 `TaskStore`；
-- 不修改 v2 Skill。
+- 不修改周报 Skill 的业务取数口径。
 
 app4 prepared 导入兼容层已经删除：app5 不再提供 `--import-prepared`，也不再
 依赖 `import_prepared.py` 或旧会话来源锁。
@@ -202,8 +206,8 @@ app4 prepared 导入兼容层已经删除：app5 不再提供 `--import-prepared
 
 - `.env` 和 `.env.example` 已删除 app3、app4、Embedding、旧报告预算参数及
   app5 不再使用的 `OPENAI_MODEL`。
-- 保留 app5 当前确实使用的 OpenAI 连接、SSH/MySQL 连接，以及 v2 Skill
-  仍约定的四个 `AUTO_WEEKLY2_*` 报告范围字段。
+- 保留 app5 当前确实使用的 OpenAI 连接、SSH/MySQL 连接，以及V3 Skill
+  约定的四个 `AUTO_WEEKLY3_*` 报告范围字段。
 - `load_settings()` 只读取一次 env 并直接构造 `Settings`；不再接受
   `require_model`、`require_scope` 或外部 `scope`。
 - 暂时不做缺失值、日期范围、正数、枚举值等主动校验；类型构造失败直接上抛。

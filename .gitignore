@@ -169,14 +169,17 @@ lerna-debug.log*
 # Local company credential file
 /OPENAI_API_KEY
 
-# Local automotive baseline results
-/outputs/auto_weekly/
-
-# Local runtime and browser artifacts
-/outputs/
+# Local runtime and browser artifacts. App5 outputs may be committed.
 /tmp/
 /.playwright-cli/
 /.playwright-mcp/
+
+# Local notes, downloaded docs, and progress archives
+/.claude/
+/.tours/
+/docs/agentscope/
+/一些运行结果/
+/汽车周报进度/
 
 # Local notes containing service credentials
 /模型api.md

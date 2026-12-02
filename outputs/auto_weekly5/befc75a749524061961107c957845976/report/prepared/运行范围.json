@@ -1,0 +1,18 @@
+{
+  "scope": {
+    "account_id": "8aa9ae929ed5c056019ef8c602a60653",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "tenant_id": null,
+    "industry": null
+  },
+  "sources": {
+    "overview": null,
+    "labelValueStats": null
+  },
+  "rules": {
+    "statistics": "公司接口",
+    "tag_sampling": "duration>=30; BINARY call_id; 每标签限量",
+    "funnel": "总量→应答→接口后三档时长合计"
+  }
+}

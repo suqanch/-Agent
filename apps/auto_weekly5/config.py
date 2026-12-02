@@ -12,10 +12,10 @@ from agentscope.permission import PermissionMode
 
 ROOT = Path(__file__).resolve().parents[2]
 SCOPE_KEYS = (
-    "AUTO_WEEKLY2_ACCOUNT_ID",
-    "AUTO_WEEKLY2_START_DATE",
-    "AUTO_WEEKLY2_END_DATE",
-    "AUTO_WEEKLY2_TAG_ASR_SAMPLES",
+    "AUTO_WEEKLY3_ACCOUNT_ID",
+    "AUTO_WEEKLY3_START_DATE",
+    "AUTO_WEEKLY3_END_DATE",
+    "AUTO_WEEKLY3_TAG_ASR_SAMPLES",
 )
 SHARED_PREFIXES = ("MYSQL_", "SSH_")
 SHARED_KEYS = {"OPENAI_API_KEY", "OPENAI_BASE_URL", *SCOPE_KEYS}
@@ -63,24 +63,40 @@ def local_path(value):
     return (ROOT / path).resolve() if not path.is_absolute() else path.resolve()
 
 
+def session_relative_path(value, name):
+    """Return a path that cannot escape the active session workspace."""
+    path = Path(value).expanduser()
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError(f"AUTO_WEEKLY5_{name} 必须是Session内的相对路径")
+    return path
+
+
+@dataclass(frozen=True)
+class ModelProfile:
+    """一个可复用的模型档位；只保存配置，不持有模型客户端。"""
+
+    name: str
+    context_tokens: int
+
+
 @dataclass(repr=False)
 class Settings:
     values: dict
     scope: dict
     output: Path
     sqlite: Path
-    skill_path: Path
-    skill_name: str
+    report_skill_path: Path
+    report_skill_name: str
+    html_skill_path: Path
+    html_skill_name: str
     user_id: str
     agent_id: str
     session_id: str
     session_name_template: str
     no_ssh: bool
     permission: PermissionMode
-    leader_model: str
-    worker_model: str
-    leader_context_tokens: int
-    worker_context_tokens: int
+    leader: ModelProfile
+    worker: ModelProfile
     worker_max_iters: int
     model: dict
     model_parameters: dict
@@ -95,9 +111,28 @@ class Settings:
     log_file: str
     compression_log_enabled: bool
     compression_save_summary: bool
-    compression_log_dir: str
+    compression_log_dir: Path
     tracing_enabled: bool
-    otel_endpoint: str
+    otel_file_dir: Path
+    mlflow_tracking_uri: str
+    mlflow_experiment_id: str
+
+    # 保留只读兼容属性，避免配置展示和外围调用在一次重构中同时迁移。
+    @property
+    def leader_model(self):
+        return self.leader.name
+
+    @property
+    def worker_model(self):
+        return self.worker.name
+
+    @property
+    def leader_context_tokens(self):
+        return self.leader.context_tokens
+
+    @property
+    def worker_context_tokens(self):
+        return self.worker.context_tokens
 
     def public(self):
         """返回可公开展示的配置，不包含连接凭据。"""
@@ -107,6 +142,18 @@ class Settings:
             "worker_model": self.worker_model,
             "leader_context_tokens": self.leader_context_tokens,
             "worker_context_tokens": self.worker_context_tokens,
+            "member_models": {
+                "Leader": {"model": "leader", "compression_model": "leader"},
+                "DataWorker": {
+                    "model": "worker",
+                    "compression_model": "leader",
+                },
+                "ConversationWorker": {
+                    "model": "worker",
+                    "compression_model": "leader",
+                },
+                "Writer": {"model": "leader", "compression_model": "leader"},
+            },
             "worker_max_iters": self.worker_max_iters,
             "model": self.model,
             "model_parameters": self.model_parameters,
@@ -114,8 +161,10 @@ class Settings:
             "client": self.client,
             "output": str(self.output),
             "sqlite": str(self.sqlite),
-            "skill_path": str(self.skill_path),
-            "skill_name": self.skill_name,
+            "report_skill_path": str(self.report_skill_path),
+            "report_skill_name": self.report_skill_name,
+            "html_skill_path": str(self.html_skill_path),
+            "html_skill_name": self.html_skill_name,
             "user_id": self.user_id,
             "agent_id": self.agent_id,
             "session_id": self.session_id,
@@ -131,11 +180,13 @@ class Settings:
                 "file": self.log_file,
                 "compression_enabled": self.compression_log_enabled,
                 "save_summary": self.compression_save_summary,
-                "summary_dir": self.compression_log_dir,
+                "summary_dir": str(self.compression_log_dir),
             },
             "tracing": {
                 "enabled": self.tracing_enabled,
-                "endpoint": self.otel_endpoint,
+                "file_dir": str(self.otel_file_dir),
+                "mlflow_tracking_uri": self.mlflow_tracking_uri,
+                "mlflow_experiment_id": self.mlflow_experiment_id,
             },
         }
 
@@ -157,18 +208,24 @@ def load_settings(env_file=ROOT / ".env", no_ssh=None):
         scope=scope,
         output=local_path(get("OUTPUT_DIR")),
         sqlite=local_path(get("SQLITE_PATH")),
-        skill_path=local_path(get("SKILL_PATH")),
-        skill_name=get("SKILL_NAME"),
+        report_skill_path=local_path(get("REPORT_SKILL_PATH")),
+        report_skill_name=get("REPORT_SKILL_NAME"),
+        html_skill_path=local_path(get("HTML_SKILL_PATH")),
+        html_skill_name=get("HTML_SKILL_NAME"),
         user_id=get("USER_ID"),
         agent_id=get("AGENT_ID"),
         session_id=get("SESSION_ID").strip(),
         session_name_template=get("SESSION_NAME_TEMPLATE"),
         no_ssh=get("NO_SSH", boolean) if no_ssh is None else no_ssh,
         permission=PermissionMode(get("PERMISSION_MODE")),
-        leader_model=get("LEADER_MODEL"),
-        worker_model=get("WORKER_MODEL"),
-        leader_context_tokens=get("LEADER_CONTEXT_TOKENS", int),
-        worker_context_tokens=get("WORKER_CONTEXT_TOKENS", int),
+        leader=ModelProfile(
+            name=get("LEADER_MODEL"),
+            context_tokens=get("LEADER_CONTEXT_TOKENS", int),
+        ),
+        worker=ModelProfile(
+            name=get("WORKER_MODEL"),
+            context_tokens=get("WORKER_CONTEXT_TOKENS", int),
+        ),
         worker_max_iters=get("WORKER_MAX_ITERS", int),
         model={
             "stream": get("MODEL_STREAM", boolean),
@@ -223,7 +280,12 @@ def load_settings(env_file=ROOT / ".env", no_ssh=None):
         log_file=get("LOG_FILE"),
         compression_log_enabled=get("COMPRESSION_LOG_ENABLED", boolean),
         compression_save_summary=get("COMPRESSION_SAVE_SUMMARY", boolean),
-        compression_log_dir=get("COMPRESSION_LOG_DIR"),
+        compression_log_dir=session_relative_path(
+            get("COMPRESSION_LOG_DIR"),
+            "COMPRESSION_LOG_DIR",
+        ),
         tracing_enabled=get("TRACING_ENABLED", boolean),
-        otel_endpoint=get("OTEL_ENDPOINT").strip(),
+        otel_file_dir=session_relative_path(get("OTEL_FILE_DIR"), "OTEL_FILE_DIR"),
+        mlflow_tracking_uri=get("MLFLOW_TRACKING_URI").strip().rstrip("/"),
+        mlflow_experiment_id=get("MLFLOW_EXPERIMENT_ID").strip(),
     )

@@ -1,0 +1,3 @@
+{"sort_no": 1, "range_name": "单次触达客户（周期内1通·首次建联/首拨为主）", "customer_count": 1283, "call_count": "1283", "positive_cust_count": 372, "high_intent_cust_count": 51, "medium_intent_cust_count": 321}
+{"sort_no": 2, "range_name": "多次回访客户（周期内2-3通·持续跟进回访）", "customer_count": 92, "call_count": "194", "positive_cust_count": 54, "high_intent_cust_count": 14, "medium_intent_cust_count": 40}
+{"sort_no": 3, "range_name": "高频深度回访客户（周期内4通及以上·深度促单）", "customer_count": 5, "call_count": "23", "positive_cust_count": 5, "high_intent_cust_count": 5, "medium_intent_cust_count": 0}

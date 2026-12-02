@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "data_revision": "2ac641ed4a3f8e0314395bfecb56fafd6f5432988f2a2eaf4b82597feecbd895",
+  "contains_values": false,
+  "datasets": {
+    "duration_intent": {
+      "category_field": "range_name",
+      "numeric_fields": [
+        "call_count",
+        "high_intent_call_count",
+        "high_intent_rate",
+        "medium_intent_call_count",
+        "medium_intent_rate",
+        "positive_call_count",
+        "positive_rate"
+      ],
+      "row_count": 4,
+      "source_queries": [
+        "3_4_1"
+      ]
+    },
+    "time_intent": {
+      "category_field": "range_name",
+      "numeric_fields": [
+        "call_count",
+        "high_intent_call_count",
+        "high_intent_rate",
+        "medium_intent_call_count",
+        "medium_intent_rate",
+        "positive_call_count",
+        "positive_rate"
+      ],
+      "row_count": 7,
+      "source_queries": [
+        "3_5_1"
+      ]
+    },
+    "keyword_intent": {
+      "category_field": "word",
+      "numeric_fields": [],
+      "row_count": 0,
+      "source_queries": [
+        "4_4_1"
+      ]
+    },
+    "touch_intent": {
+      "category_field": "range_name",
+      "numeric_fields": [
+        "customer_count",
+        "high_intent_cust_count",
+        "high_intent_rate",
+        "medium_intent_cust_count",
+        "medium_intent_rate",
+        "positive_cust_count",
+        "positive_rate"
+      ],
+      "row_count": 3,
+      "source_queries": [
+        "3_6_1"
+      ]
+    },
+    "tag_intent": {
+      "category_field": "tag_value",
+      "numeric_fields": [
+        "call_count",
+        "high_intent_call_count",
+        "high_intent_rate",
+        "medium_intent_call_count",
+        "medium_intent_rate",
+        "positive_call_count",
+        "positive_rate"
+      ],
+      "row_count": 362,
+      "source_queries": [
+        "4_2_1"
+      ]
+    },
+    "tag_coverage": {
+      "category_field": "tag_name",
+      "numeric_fields": [
+        "call_count"
+      ],
+      "row_count": 29,
+      "source_queries": [
+        "4_3_1"
+      ]
+    },
+    "customer_intent": {
+      "category_field": "intent_label",
+      "numeric_fields": [
+        "cnt"
+      ],
+      "row_count": 3,
+      "source_queries": [
+        "3_1_1"
+      ]
+    },
+    "wechat_intent": {
+      "category_field": "intent_label",
+      "numeric_fields": [
+        "cnt"
+      ],
+      "row_count": 3,
+      "source_queries": [
+        "3_2_1",
+        "3_3_1"
+      ]
+    },
+    "call_direction": {
+      "category_field": "direction",
+      "numeric_fields": [
+        "call_count"
+      ],
+      "row_count": 2,
+      "source_queries": [
+        "2_2_1"
+      ]
+    },
+    "call_funnel": {
+      "category_field": "stage",
+      "numeric_fields": [
+        "call_count",
+        "overall_rate"
+      ],
+      "row_count": 3,
+      "source_queries": [
+        "2_1_1",
+        "2_2_1",
+        "business_pool"
+      ]
+    }
+  }
+}

@@ -16,7 +16,7 @@
 
 成员返回后，用LocalWorkspace的`Read`或`Glob`检查约定输出确实存在且非空；只有检查通过才能`TaskUpdate(status="completed")`。失败或中断时保留真实状态和错误，不自动连续重试，不因成员口头声称完成而更新状态。
 
-不要把统计文件、通话文本、Skill全文或章节正文拼进分派消息，只传路径和任务要求。第16项由Writer先写06，再使用LocalWorkspace的Bash按Skill任务计划执行render；检查`report/report.md`和`report/report.html`后才可完成。
+不要把统计文件、通话文本、Skill全文或章节正文拼进分派消息，只传路径和任务要求。每个章节作者都按Task内的受控命令构建章节HTML；第16项再构建并验证完整报告。只有Task列出的全部输出都存在且非空时才可完成。
 
 最终调用`TaskList`确认16项均为completed，再报告报告文件位置和仍存在的限制。部分结果必须明确未完成任务，不能宣称完整交付。
 
@@ -24,5 +24,5 @@
 
 - `TaskGet`、`TaskList`、`TaskUpdate`：读取和维护宿主已初始化的官方任务状态；任务随Leader AgentState保存到SQLite。
 - `TeamAssign`：由TeamPipeline注册，把完整任务交给对应Worker。
-- LocalWorkspace工具：定点检查文件；第16项按Skill固定命令执行render。
+- LocalWorkspace工具：定点检查文件；章节作者按Task内固定命令构建HTML。
 - Skill Viewer：仅在Task信息不足或需核对业务规则时由Leader按需使用；Worker不注册。

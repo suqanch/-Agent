@@ -6,6 +6,70 @@ from pathlib import Path
 ROUTES = Path(__file__).resolve().parents[1] / "resources/topic_routes.json"
 
 
+def clip_asr(case, max_chars):
+    """按完整片段截取ASR前缀，保留原片段编号和时间以便回查。"""
+    kept, size = [], 0
+    original = case["asr"]
+    for segment in original:
+        length = len(segment["text"])
+        if size + length > max_chars:
+            break
+        kept.append(segment)
+        size += length
+    return dict(
+        case,
+        asr=kept,
+        asr_status="truncated" if len(kept) < len(original) else case["asr_status"],
+        asr_excerpt=dict(
+            max_chars=max_chars,
+            original_chars=sum(len(s["text"]) for s in original),
+            kept_chars=size,
+            original_segments=len(original),
+            kept_segments=len(kept),
+            truncated=len(kept) < len(original),
+        ),
+    )
+
+
+def assign_topics(pools, limit):
+    """同章一通只分配一个专题；逐轮填槽，优先相关标签，再用候选补位。
+
+    增广分配可把占用的候选移到其他空位，避免一个专题先取满导致另一专题无样本。
+    每轮先处理候选较少的专题，分配和输出顺序均稳定。
+    """
+    owners, assigned = {}, {}
+    order = sorted(range(len(pools)), key=lambda i: (len(pools[i]), i))
+
+    def claim(slot, seen):
+        candidates = pools[slot[0]]
+        # 先用空闲通话；只有没有空闲时才调整已有分配。
+        for cid in candidates:
+            if cid not in owners:
+                owners[cid] = slot
+                assigned[slot] = cid
+                return True
+        for cid in candidates:
+            if cid in seen:
+                continue
+            seen.add(cid)
+            if claim(owners[cid], seen):
+                owners[cid] = slot
+                assigned[slot] = cid
+                return True
+        return False
+
+    for round_no in range(limit):
+        changed = False
+        for topic in order:
+            changed |= claim((topic, round_no), set())
+        if not changed:
+            break
+    return [
+        {cid for (topic, _), cid in assigned.items() if topic == i}
+        for i in range(len(pools))
+    ]
+
+
 def topic_cases(cases, names, samples, speech, is_speech):
     """合并既有tag样本，员工专题再加入优秀候选；内部ID去重，不补选通话。"""
     ids = {cid for name in names for cid in samples.get(name, [])}
@@ -56,7 +120,14 @@ def format_call(number, case, candidate_groups):
             f"[片段{segment['segment_no']}，说话人{segment['spk']}，"
             f"{segment['begin']}—{segment['end']}] {segment['text']}"
         )
-    if not case["asr"]:
+    excerpt = case.get("asr_excerpt", {})
+    if excerpt.get("truncated"):
+        lines.append(
+            f"[ASR已截断：仅保留开头{excerpt['kept_chars']}字符、"
+            f"{excerpt['kept_segments']}/{excerpt['original_segments']}个完整片段；"
+            "后续原文未输入，不能据此断言后续未发生回应或约定。]"
+        )
+    elif not case["asr"]:
         lines.append("ASR缺失，不能将标签或AI分析当作原话")
     return "\n".join(lines)
 
@@ -80,18 +151,50 @@ def archive_obsolete(out, folder, active):
 
 
 def prepare_topics(
-    out, groups, cases, coverage, speech, write_json, samples_per_tag=10
+    out,
+    groups,
+    cases,
+    coverage,
+    speech,
+    write_json,
+    samples_per_tag=10,
+    calls_per_topic=10,
+    asr_max_chars=1500,
 ):
-    """五个用户专题和五个员工专题各一份文本；不按数量/长度再次拆批。"""
+    """同章专题去重且每专题限量；只落盘写作材料。"""
     routes = json.loads(ROUTES.read_text(encoding="utf-8"))
     samples = {g["tag_name"]: g["call_ids"] for g in groups}
     coverage_map = {r["tag_name"]: r["nonempty_calls"] for r in coverage}
-    all_known, references = set(routes["背景用途"]), {}
+    references = {}
     for section, folder in (("用户洞察", "03-用户洞察"), ("话术分析", "05-话术分析")):
         index = []
-        for number, (topic, names) in enumerate(routes[section].items(), 1):
-            all_known.update(names)
-            selected = topic_cases(cases, names, samples, speech, section == "话术分析")
+        topics = list(routes[section].items())
+        material = [
+            topic_cases(cases, names, samples, speech, section == "话术分析")
+            for _, names in topics
+        ]
+        pools = []
+        for (_, names), candidates in zip(topics, material):
+            own = {cid for name in names for cid in samples.get(name, [])}
+            pools.append(
+                [
+                    c["call_id"]
+                    for c in sorted(
+                        candidates,
+                        key=lambda c: (
+                            c["call_id"] not in own,
+                            -sum(t["tag_name"] in names for t in c["tags"]),
+                            c["call_id"],
+                        ),
+                    )
+                ]
+            )
+        allocations = assign_topics(pools, calls_per_topic)
+        for number, ((topic, names), candidates, allocation) in enumerate(
+            zip(topics, material, allocations), 1
+        ):
+            original = [c for c in candidates if c["call_id"] in allocation]
+            selected = [clip_asr(c, asr_max_chars) for c in original]
             texts, refs = [], []
             for call_number, case in enumerate(selected, 1):
                 reasons = sorted(
@@ -114,14 +217,19 @@ def prepare_topics(
                 专题=topic,
                 标签范围=names,
                 每标签抽样上限=samples_per_tag,
+                每专题通话上限=calls_per_topic,
+                去重前候选通话数=len(candidates),
                 去重通话数=len(selected),
+                去重范围="本章五个专题；每通只分配一次，03与05按不同分析用途独立分配",
                 有ASR通话数=sum(bool(c["asr"]) for c in selected),
+                ASR字符上限=asr_max_chars,
+                ASR截断通话数=sum(c["asr_excerpt"]["truncated"] for c in selected),
                 文本字符数=sum(len(t) for t in text),
-                SQL业务池非空覆盖={n: coverage_map.get(n) for n in names},
+                接口全量非空覆盖={n: coverage_map.get(n) for n in names},
                 统计边界="全量标签覆盖不是样本特征，抽样观察不能外推总体",
                 样本说明="已有抽样案例"
                 if selected
-                else "本专题没有符合条件的已采集案例",
+                else "本专题在去重及限量后没有可用案例，不额外取数",
             )
             write_json(out / folder / filename, {"元数据": metadata, "文本": text})
             index.append(
@@ -130,23 +238,10 @@ def prepare_topics(
                     文件=filename,
                     通话数=len(selected),
                     文本字符数=sum(len(t) for t in text),
+                    ASR截断通话数=metadata["ASR截断通话数"],
                 )
             )
             references[f"{folder}/{filename}"] = refs
         archive_obsolete(out, folder, {t["文件"] for t in index})
         write_json(out / folder / "索引.json", index)
-    write_json(out / "专题引用映射.json", references)
-    write_json(
-        out / "标签用途.json",
-        dict(
-            routes=routes,
-            unclassified=[
-                dict(tag_name=n, coverage=coverage_map[n])
-                for n in sorted(set(coverage_map) - all_known)
-            ],
-            rules=dict(
-                samples_per_tag=samples_per_tag,
-                sampling="每tag抽样，专题去重后一次分析，不拆批",
-            ),
-        ),
-    )
+    return references

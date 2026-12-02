@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "chapter": "03",
+  "timing": "对应章节任务开始时读取",
+  "status": "complete",
+  "data_revision": "2ac641ed4a3f8e0314395bfecb56fafd6f5432988f2a2eaf4b82597feecbd895",
+  "source": "chart_data/datasets.json的确定性精简副本",
+  "missing_datasets": [],
+  "limitations": [
+    "SQL聚合使用业务池口径：duration>10且排除internal/invalid；不覆盖公司接口统计。",
+    "统计关联不证明因果；通话数、客户数和标签记录数不得混用。",
+    "完整chart_data、原始SQL结果和未选标签不进入模型上下文。",
+    "客户意向档与加微标签记录是客户口径；同意或标签记录不等于实际添加成功。"
+  ],
+  "datasets": {
+    "customer_intent": {
+      "source_queries": [
+        "3_1_1"
+      ],
+      "category_field": "intent_label",
+      "entity": "customer",
+      "rows": [
+        {
+          "intentLevel": "LOW",
+          "intent_label": "低意向",
+          "cnt": 953,
+          "source": {
+            "query_id": "3_1_1",
+            "row_index": 1
+          }
+        },
+        {
+          "intentLevel": "MEDIUM",
+          "intent_label": "中意向",
+          "cnt": 360,
+          "source": {
+            "query_id": "3_1_1",
+            "row_index": 2
+          }
+        },
+        {
+          "intentLevel": "HIGH",
+          "intent_label": "高意向",
+          "cnt": 67,
+          "source": {
+            "query_id": "3_1_1",
+            "row_index": 0
+          }
+        }
+      ]
+    },
+    "wechat_intent": {
+      "source_queries": [
+        "3_2_1",
+        "3_3_1"
+      ],
+      "category_field": "intent_label",
+      "entity": "customer",
+      "rows": [
+        {
+          "intentLevel": "LOW",
+          "intent_label": "低意向",
+          "cnt": 34,
+          "source": {
+            "query_id": "3_3_1",
+            "row_index": 1
+          }
+        },
+        {
+          "intentLevel": "MEDIUM",
+          "intent_label": "中意向",
+          "cnt": 97,
+          "source": {
+            "query_id": "3_3_1",
+            "row_index": 2
+          }
+        },
+        {
+          "intentLevel": "HIGH",
+          "intent_label": "高意向",
+          "cnt": 10,
+          "source": {
+            "query_id": "3_3_1",
+            "row_index": 0
+          }
+        }
+      ],
+      "tagged_customer_total": 141
+    }
+  }
+}

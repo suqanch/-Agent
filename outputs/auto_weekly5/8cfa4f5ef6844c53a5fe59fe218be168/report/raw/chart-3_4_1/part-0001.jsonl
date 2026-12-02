@@ -1,0 +1,4 @@
+{"range_name": "30秒以下", "call_count": 662, "positive_call_count": 83, "high_intent_call_count": 25, "medium_intent_call_count": 58}
+{"range_name": "30-60秒", "call_count": 359, "positive_call_count": 104, "high_intent_call_count": 14, "medium_intent_call_count": 90}
+{"range_name": "60-120秒", "call_count": 257, "positive_call_count": 143, "high_intent_call_count": 20, "medium_intent_call_count": 123}
+{"range_name": "120秒以上", "call_count": 222, "positive_call_count": 171, "high_intent_call_count": 32, "medium_intent_call_count": 139}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "chapter": "06",
+  "data_revision": "2ac641ed4a3f8e0314395bfecb56fafd6f5432988f2a2eaf4b82597feecbd895",
+  "status": "available",
+  "insert_after": "## 执行主线",
+  "chart_spec": {
+    "id": "chapter06_touch_intent",
+    "purpose": "观察不同触达频次的客户意向率，为跟进复盘提供依据",
+    "type": "grouped-bar",
+    "dataset_id": "touch_intent",
+    "category": "range_name",
+    "category_label": "触达频次",
+    "series": [
+      {
+        "field": "high_intent_rate",
+        "label": "高意向率"
+      },
+      {
+        "field": "medium_intent_rate",
+        "label": "中意向率"
+      },
+      {
+        "field": "positive_rate",
+        "label": "综合正推率"
+      }
+    ]
+  },
+  "dataset": {
+    "source_queries": [
+      "3_6_1"
+    ],
+    "category_field": "range_name",
+    "entity": "customer",
+    "rows": [
+      {
+        "range_name": "单次触达客户（周期内1通·首次建联/首拨为主）",
+        "call_count": null,
+        "customer_count": 1283,
+        "high_intent_cust_count": 51,
+        "high_intent_rate": 0.03975058456742011,
+        "medium_intent_cust_count": 321,
+        "medium_intent_rate": 0.25019485580670303,
+        "positive_cust_count": 372,
+        "positive_rate": 0.2899454403741232,
+        "source": {
+          "query_id": "3_6_1",
+          "row_index": 0
+        }
+      },
+      {
+        "range_name": "多次回访客户（周期内2-3通·持续跟进回访）",
+        "call_count": null,
+        "customer_count": 92,
+        "high_intent_cust_count": 14,
+        "high_intent_rate": 0.15217391304347827,
+        "medium_intent_cust_count": 40,
+        "medium_intent_rate": 0.43478260869565216,
+        "positive_cust_count": 54,
+        "positive_rate": 0.5869565217391305,
+        "source": {
+          "query_id": "3_6_1",
+          "row_index": 1
+        }
+      },
+      {
+        "range_name": "高频深度回访客户（周期内4通及以上·深度促单）",
+        "call_count": null,
+        "customer_count": 5,
+        "high_intent_cust_count": 5,
+        "high_intent_rate": 1.0,
+        "medium_intent_cust_count": 0,
+        "medium_intent_rate": 0.0,
+        "positive_cust_count": 5,
+        "positive_rate": 1.0,
+        "source": {
+          "query_id": "3_6_1",
+          "row_index": 2
+        }
+      }
+    ]
+  },
+  "interpretation_rules": [
+    "触达频次与意向率只能解释为关联，不得据此制定未验证的拨打次数目标。"
+  ]
+}

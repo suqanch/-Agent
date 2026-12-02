@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "chapters": {
+    "02": {
+      "tag_coverage_max_rows": 50,
+      "tag_intent_rows_per_tag": 10,
+      "tag_intent": [
+        {"tag_name": "从事职业", "view": "count_top10"},
+        {"tag_name": "用户流失风险", "view": "intent_relation"},
+        {"tag_name": "是否同意添加微信", "view": "intent_relation"},
+        {"tag_name": "用户车产状况", "view": "intent_relation"}
+      ]
+    },
+    "03": {
+      "datasets": ["customer_intent", "wechat_intent"]
+    }
+  }
+}

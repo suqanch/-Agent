@@ -1,0 +1,1197 @@
+{
+  "scope": {
+    "account_id": "8aa9ae929ed5c056019ef8c602a60653",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "tenant_id": null,
+    "industry": null
+  },
+  "sampling": {
+    "tag_asr_samples": 5
+  },
+  "status": "prepared",
+  "queries": [
+    {
+      "key": "tag-001-sample",
+      "bundle": "tag-001",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "从事职业"
+    },
+    {
+      "key": "tag-001-tag",
+      "bundle": "tag-001",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "从事职业"
+    },
+    {
+      "key": "tag-001-detail",
+      "bundle": "tag-001",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "从事职业"
+    },
+    {
+      "key": "tag-001-asr",
+      "bundle": "tag-001",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "从事职业"
+    },
+    {
+      "key": "tag-002-sample",
+      "bundle": "tag-002",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "员工优质话术"
+    },
+    {
+      "key": "tag-002-tag",
+      "bundle": "tag-002",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "员工优质话术"
+    },
+    {
+      "key": "tag-002-detail",
+      "bundle": "tag-002",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "员工优质话术"
+    },
+    {
+      "key": "tag-002-asr",
+      "bundle": "tag-002",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "员工优质话术"
+    },
+    {
+      "key": "tag-003-sample",
+      "bundle": "tag-003",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "员工情绪"
+    },
+    {
+      "key": "tag-003-tag",
+      "bundle": "tag-003",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "员工情绪"
+    },
+    {
+      "key": "tag-003-detail",
+      "bundle": "tag-003",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "员工情绪"
+    },
+    {
+      "key": "tag-003-asr",
+      "bundle": "tag-003",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "员工情绪"
+    },
+    {
+      "key": "tag-004-sample",
+      "bundle": "tag-004",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "员工是否加微信"
+    },
+    {
+      "key": "tag-004-tag",
+      "bundle": "tag-004",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "员工是否加微信"
+    },
+    {
+      "key": "tag-004-detail",
+      "bundle": "tag-004",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "员工是否加微信"
+    },
+    {
+      "key": "tag-004-asr",
+      "bundle": "tag-004",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "员工是否加微信"
+    },
+    {
+      "key": "tag-005-sample",
+      "bundle": "tag-005",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "员工解决客户问题的态度"
+    },
+    {
+      "key": "tag-005-tag",
+      "bundle": "tag-005",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "员工解决客户问题的态度"
+    },
+    {
+      "key": "tag-005-detail",
+      "bundle": "tag-005",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "员工解决客户问题的态度"
+    },
+    {
+      "key": "tag-005-asr",
+      "bundle": "tag-005",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "员工解决客户问题的态度"
+    },
+    {
+      "key": "tag-006-sample",
+      "bundle": "tag-006",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "员工话术优化建议"
+    },
+    {
+      "key": "tag-006-tag",
+      "bundle": "tag-006",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "员工话术优化建议"
+    },
+    {
+      "key": "tag-006-detail",
+      "bundle": "tag-006",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "员工话术优化建议"
+    },
+    {
+      "key": "tag-006-asr",
+      "bundle": "tag-006",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "员工话术优化建议"
+    },
+    {
+      "key": "tag-007-sample",
+      "bundle": "tag-007",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "员工负向话术"
+    },
+    {
+      "key": "tag-007-tag",
+      "bundle": "tag-007",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "员工负向话术"
+    },
+    {
+      "key": "tag-007-detail",
+      "bundle": "tag-007",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "员工负向话术"
+    },
+    {
+      "key": "tag-007-asr",
+      "bundle": "tag-007",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "员工负向话术"
+    },
+    {
+      "key": "tag-008-sample",
+      "bundle": "tag-008",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "员工违规用语"
+    },
+    {
+      "key": "tag-008-tag",
+      "bundle": "tag-008",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "员工违规用语"
+    },
+    {
+      "key": "tag-008-detail",
+      "bundle": "tag-008",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "员工违规用语"
+    },
+    {
+      "key": "tag-008-asr",
+      "bundle": "tag-008",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "员工违规用语"
+    },
+    {
+      "key": "tag-009-sample",
+      "bundle": "tag-009",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "员工通话时长有效性"
+    },
+    {
+      "key": "tag-009-tag",
+      "bundle": "tag-009",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "员工通话时长有效性"
+    },
+    {
+      "key": "tag-009-detail",
+      "bundle": "tag-009",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "员工通话时长有效性"
+    },
+    {
+      "key": "tag-009-asr",
+      "bundle": "tag-009",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "员工通话时长有效性"
+    },
+    {
+      "key": "tag-010-sample",
+      "bundle": "tag-010",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "员工通话评分及分析依据"
+    },
+    {
+      "key": "tag-010-tag",
+      "bundle": "tag-010",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "员工通话评分及分析依据"
+    },
+    {
+      "key": "tag-010-detail",
+      "bundle": "tag-010",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "员工通话评分及分析依据"
+    },
+    {
+      "key": "tag-010-asr",
+      "bundle": "tag-010",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "员工通话评分及分析依据"
+    },
+    {
+      "key": "tag-011-sample",
+      "bundle": "tag-011",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "婚姻"
+    },
+    {
+      "key": "tag-011-tag",
+      "bundle": "tag-011",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "婚姻"
+    },
+    {
+      "key": "tag-011-detail",
+      "bundle": "tag-011",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "婚姻"
+    },
+    {
+      "key": "tag-011-asr",
+      "bundle": "tag-011",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "婚姻"
+    },
+    {
+      "key": "tag-012-sample",
+      "bundle": "tag-012",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "学历"
+    },
+    {
+      "key": "tag-012-tag",
+      "bundle": "tag-012",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "学历"
+    },
+    {
+      "key": "tag-012-detail",
+      "bundle": "tag-012",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "学历"
+    },
+    {
+      "key": "tag-012-asr",
+      "bundle": "tag-012",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "学历"
+    },
+    {
+      "key": "tag-013-sample",
+      "bundle": "tag-013",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "客户到店预约时间"
+    },
+    {
+      "key": "tag-013-tag",
+      "bundle": "tag-013",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "客户到店预约时间"
+    },
+    {
+      "key": "tag-013-detail",
+      "bundle": "tag-013",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "客户到店预约时间"
+    },
+    {
+      "key": "tag-013-asr",
+      "bundle": "tag-013",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "客户到店预约时间"
+    },
+    {
+      "key": "tag-014-sample",
+      "bundle": "tag-014",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "客户情绪"
+    },
+    {
+      "key": "tag-014-tag",
+      "bundle": "tag-014",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "客户情绪"
+    },
+    {
+      "key": "tag-014-detail",
+      "bundle": "tag-014",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "客户情绪"
+    },
+    {
+      "key": "tag-014-asr",
+      "bundle": "tag-014",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "客户情绪"
+    },
+    {
+      "key": "tag-015-sample",
+      "bundle": "tag-015",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "客户所属行业"
+    },
+    {
+      "key": "tag-015-tag",
+      "bundle": "tag-015",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "客户所属行业"
+    },
+    {
+      "key": "tag-015-detail",
+      "bundle": "tag-015",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "客户所属行业"
+    },
+    {
+      "key": "tag-015-asr",
+      "bundle": "tag-015",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "客户所属行业"
+    },
+    {
+      "key": "tag-016-sample",
+      "bundle": "tag-016",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "客户是否同意邀约到店看车"
+    },
+    {
+      "key": "tag-016-tag",
+      "bundle": "tag-016",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "客户是否同意邀约到店看车"
+    },
+    {
+      "key": "tag-016-detail",
+      "bundle": "tag-016",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "客户是否同意邀约到店看车"
+    },
+    {
+      "key": "tag-016-asr",
+      "bundle": "tag-016",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "客户是否同意邀约到店看车"
+    },
+    {
+      "key": "tag-017-sample",
+      "bundle": "tag-017",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "客户消费力"
+    },
+    {
+      "key": "tag-017-tag",
+      "bundle": "tag-017",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "客户消费力"
+    },
+    {
+      "key": "tag-017-detail",
+      "bundle": "tag-017",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "客户消费力"
+    },
+    {
+      "key": "tag-017-asr",
+      "bundle": "tag-017",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "客户消费力"
+    },
+    {
+      "key": "tag-018-sample",
+      "bundle": "tag-018",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "客户问题清单"
+    },
+    {
+      "key": "tag-018-tag",
+      "bundle": "tag-018",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "客户问题清单"
+    },
+    {
+      "key": "tag-018-detail",
+      "bundle": "tag-018",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "客户问题清单"
+    },
+    {
+      "key": "tag-018-asr",
+      "bundle": "tag-018",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "客户问题清单"
+    },
+    {
+      "key": "tag-019-sample",
+      "bundle": "tag-019",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "居住地"
+    },
+    {
+      "key": "tag-019-tag",
+      "bundle": "tag-019",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "居住地"
+    },
+    {
+      "key": "tag-019-detail",
+      "bundle": "tag-019",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "居住地"
+    },
+    {
+      "key": "tag-019-asr",
+      "bundle": "tag-019",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "居住地"
+    },
+    {
+      "key": "tag-020-sample",
+      "bundle": "tag-020",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "工作地"
+    },
+    {
+      "key": "tag-020-tag",
+      "bundle": "tag-020",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "工作地"
+    },
+    {
+      "key": "tag-020-detail",
+      "bundle": "tag-020",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "工作地"
+    },
+    {
+      "key": "tag-020-asr",
+      "bundle": "tag-020",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "工作地"
+    },
+    {
+      "key": "tag-021-sample",
+      "bundle": "tag-021",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "性别"
+    },
+    {
+      "key": "tag-021-tag",
+      "bundle": "tag-021",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "性别"
+    },
+    {
+      "key": "tag-021-detail",
+      "bundle": "tag-021",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "性别"
+    },
+    {
+      "key": "tag-021-asr",
+      "bundle": "tag-021",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "性别"
+    },
+    {
+      "key": "tag-022-sample",
+      "bundle": "tag-022",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "是否同意添加微信"
+    },
+    {
+      "key": "tag-022-tag",
+      "bundle": "tag-022",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "是否同意添加微信"
+    },
+    {
+      "key": "tag-022-detail",
+      "bundle": "tag-022",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "是否同意添加微信"
+    },
+    {
+      "key": "tag-022-asr",
+      "bundle": "tag-022",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "是否同意添加微信"
+    },
+    {
+      "key": "tag-023-sample",
+      "bundle": "tag-023",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "是否有子女"
+    },
+    {
+      "key": "tag-023-tag",
+      "bundle": "tag-023",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "是否有子女"
+    },
+    {
+      "key": "tag-023-detail",
+      "bundle": "tag-023",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "是否有子女"
+    },
+    {
+      "key": "tag-023-asr",
+      "bundle": "tag-023",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "是否有子女"
+    },
+    {
+      "key": "tag-024-sample",
+      "bundle": "tag-024",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "沟通占比"
+    },
+    {
+      "key": "tag-024-tag",
+      "bundle": "tag-024",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "沟通占比"
+    },
+    {
+      "key": "tag-024-detail",
+      "bundle": "tag-024",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "沟通占比"
+    },
+    {
+      "key": "tag-024-asr",
+      "bundle": "tag-024",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "沟通占比"
+    },
+    {
+      "key": "tag-025-sample",
+      "bundle": "tag-025",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用户年龄"
+    },
+    {
+      "key": "tag-025-tag",
+      "bundle": "tag-025",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用户年龄"
+    },
+    {
+      "key": "tag-025-detail",
+      "bundle": "tag-025",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用户年龄"
+    },
+    {
+      "key": "tag-025-asr",
+      "bundle": "tag-025",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用户年龄"
+    },
+    {
+      "key": "tag-026-sample",
+      "bundle": "tag-026",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用户异议分析"
+    },
+    {
+      "key": "tag-026-tag",
+      "bundle": "tag-026",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用户异议分析"
+    },
+    {
+      "key": "tag-026-detail",
+      "bundle": "tag-026",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用户异议分析"
+    },
+    {
+      "key": "tag-026-asr",
+      "bundle": "tag-026",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用户异议分析"
+    },
+    {
+      "key": "tag-027-sample",
+      "bundle": "tag-027",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用户房产状况"
+    },
+    {
+      "key": "tag-027-tag",
+      "bundle": "tag-027",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用户房产状况"
+    },
+    {
+      "key": "tag-027-detail",
+      "bundle": "tag-027",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用户房产状况"
+    },
+    {
+      "key": "tag-027-asr",
+      "bundle": "tag-027",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用户房产状况"
+    },
+    {
+      "key": "tag-028-sample",
+      "bundle": "tag-028",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用户核心诉求"
+    },
+    {
+      "key": "tag-028-tag",
+      "bundle": "tag-028",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用户核心诉求"
+    },
+    {
+      "key": "tag-028-detail",
+      "bundle": "tag-028",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用户核心诉求"
+    },
+    {
+      "key": "tag-028-asr",
+      "bundle": "tag-028",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用户核心诉求"
+    },
+    {
+      "key": "tag-029-sample",
+      "bundle": "tag-029",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用户流失风险"
+    },
+    {
+      "key": "tag-029-tag",
+      "bundle": "tag-029",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用户流失风险"
+    },
+    {
+      "key": "tag-029-detail",
+      "bundle": "tag-029",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用户流失风险"
+    },
+    {
+      "key": "tag-029-asr",
+      "bundle": "tag-029",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用户流失风险"
+    },
+    {
+      "key": "tag-030-sample",
+      "bundle": "tag-030",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用户购买意向"
+    },
+    {
+      "key": "tag-030-tag",
+      "bundle": "tag-030",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用户购买意向"
+    },
+    {
+      "key": "tag-030-detail",
+      "bundle": "tag-030",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用户购买意向"
+    },
+    {
+      "key": "tag-030-asr",
+      "bundle": "tag-030",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用户购买意向"
+    },
+    {
+      "key": "tag-031-sample",
+      "bundle": "tag-031",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用户购买预算"
+    },
+    {
+      "key": "tag-031-tag",
+      "bundle": "tag-031",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用户购买预算"
+    },
+    {
+      "key": "tag-031-detail",
+      "bundle": "tag-031",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用户购买预算"
+    },
+    {
+      "key": "tag-031-asr",
+      "bundle": "tag-031",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用户购买预算"
+    },
+    {
+      "key": "tag-032-sample",
+      "bundle": "tag-032",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用户车产状况"
+    },
+    {
+      "key": "tag-032-tag",
+      "bundle": "tag-032",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用户车产状况"
+    },
+    {
+      "key": "tag-032-detail",
+      "bundle": "tag-032",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用户车产状况"
+    },
+    {
+      "key": "tag-032-asr",
+      "bundle": "tag-032",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用户车产状况"
+    },
+    {
+      "key": "tag-033-sample",
+      "bundle": "tag-033",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用车场景"
+    },
+    {
+      "key": "tag-033-tag",
+      "bundle": "tag-033",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用车场景"
+    },
+    {
+      "key": "tag-033-detail",
+      "bundle": "tag-033",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用车场景"
+    },
+    {
+      "key": "tag-033-asr",
+      "bundle": "tag-033",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用车场景"
+    },
+    {
+      "key": "tag-034-sample",
+      "bundle": "tag-034",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "用车对象"
+    },
+    {
+      "key": "tag-034-tag",
+      "bundle": "tag-034",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "用车对象"
+    },
+    {
+      "key": "tag-034-detail",
+      "bundle": "tag-034",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "用车对象"
+    },
+    {
+      "key": "tag-034-asr",
+      "bundle": "tag-034",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "用车对象"
+    },
+    {
+      "key": "tag-035-sample",
+      "bundle": "tag-035",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "营销通话关键词"
+    },
+    {
+      "key": "tag-035-tag",
+      "bundle": "tag-035",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "营销通话关键词"
+    },
+    {
+      "key": "tag-035-detail",
+      "bundle": "tag-035",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "营销通话关键词"
+    },
+    {
+      "key": "tag-035-asr",
+      "bundle": "tag-035",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "营销通话关键词"
+    },
+    {
+      "key": "tag-036-sample",
+      "bundle": "tag-036",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "试驾意愿"
+    },
+    {
+      "key": "tag-036-tag",
+      "bundle": "tag-036",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "试驾意愿"
+    },
+    {
+      "key": "tag-036-detail",
+      "bundle": "tag-036",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "试驾意愿"
+    },
+    {
+      "key": "tag-036-asr",
+      "bundle": "tag-036",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "试驾意愿"
+    },
+    {
+      "key": "tag-037-sample",
+      "bundle": "tag-037",
+      "record_type": "sample",
+      "kind": "tag",
+      "group": "购置类型"
+    },
+    {
+      "key": "tag-037-tag",
+      "bundle": "tag-037",
+      "record_type": "tag",
+      "kind": "tag",
+      "group": "购置类型"
+    },
+    {
+      "key": "tag-037-detail",
+      "bundle": "tag-037",
+      "record_type": "detail",
+      "kind": "tag",
+      "group": "购置类型"
+    },
+    {
+      "key": "tag-037-asr",
+      "bundle": "tag-037",
+      "record_type": "asr",
+      "kind": "tag",
+      "group": "购置类型"
+    },
+    {
+      "key": "speech-middle_high-sample",
+      "bundle": "speech-middle_high",
+      "record_type": "sample",
+      "kind": "speech",
+      "group": "middle_high"
+    },
+    {
+      "key": "speech-middle_high-tag",
+      "bundle": "speech-middle_high",
+      "record_type": "tag",
+      "kind": "speech",
+      "group": "middle_high"
+    },
+    {
+      "key": "speech-middle_high-detail",
+      "bundle": "speech-middle_high",
+      "record_type": "detail",
+      "kind": "speech",
+      "group": "middle_high"
+    },
+    {
+      "key": "speech-middle_high-asr",
+      "bundle": "speech-middle_high",
+      "record_type": "asr",
+      "kind": "speech",
+      "group": "middle_high"
+    },
+    {
+      "key": "speech-positive_emotion-sample",
+      "bundle": "speech-positive_emotion",
+      "record_type": "sample",
+      "kind": "speech",
+      "group": "positive_emotion"
+    },
+    {
+      "key": "speech-positive_emotion-tag",
+      "bundle": "speech-positive_emotion",
+      "record_type": "tag",
+      "kind": "speech",
+      "group": "positive_emotion"
+    },
+    {
+      "key": "speech-positive_emotion-detail",
+      "bundle": "speech-positive_emotion",
+      "record_type": "detail",
+      "kind": "speech",
+      "group": "positive_emotion"
+    },
+    {
+      "key": "speech-positive_emotion-asr",
+      "bundle": "speech-positive_emotion",
+      "record_type": "asr",
+      "kind": "speech",
+      "group": "positive_emotion"
+    },
+    {
+      "key": "chart-2_1_1",
+      "kind": "chart",
+      "query_id": "2_1_1",
+      "title": "总通话量"
+    },
+    {
+      "key": "chart-2_2_1",
+      "kind": "chart",
+      "query_id": "2_2_1",
+      "title": "应答、呼入呼出与时长总量"
+    },
+    {
+      "key": "chart-business_pool",
+      "kind": "chart",
+      "query_id": "business_pool",
+      "title": "业务分析池"
+    },
+    {
+      "key": "chart-3_1_1",
+      "kind": "chart",
+      "query_id": "3_1_1",
+      "title": "客户意向档计数"
+    },
+    {
+      "key": "chart-3_2_1",
+      "kind": "chart",
+      "query_id": "3_2_1",
+      "title": "加微标签记录客户数"
+    },
+    {
+      "key": "chart-3_3_1",
+      "kind": "chart",
+      "query_id": "3_3_1",
+      "title": "加微标签记录与客户意向档"
+    },
+    {
+      "key": "chart-3_4_1",
+      "kind": "chart",
+      "query_id": "3_4_1",
+      "title": "时长档与意向率"
+    },
+    {
+      "key": "chart-3_5_1",
+      "kind": "chart",
+      "query_id": "3_5_1",
+      "title": "时段与意向率"
+    },
+    {
+      "key": "chart-3_6_1",
+      "kind": "chart",
+      "query_id": "3_6_1",
+      "title": "触达频次与客户意向率"
+    },
+    {
+      "key": "chart-4_2_1",
+      "kind": "chart",
+      "query_id": "4_2_1",
+      "title": "标签原值与意向率"
+    },
+    {
+      "key": "chart-4_3_1",
+      "kind": "chart",
+      "query_id": "4_3_1",
+      "title": "标签覆盖量"
+    },
+    {
+      "key": "chart-4_4_1",
+      "kind": "chart",
+      "query_id": "4_4_1",
+      "title": "高频热词 Top15 与意向率"
+    }
+  ],
+  "chart_plan": {
+    "schema_version": 1,
+    "storage": "chart_data",
+    "model_input": false,
+    "query_count": 12
+  },
+  "report_status": "stale",
+  "preprocessing": {
+    "calls_per_topic": 10,
+    "asr_max_chars": 1500,
+    "sql_analysis_handoff": {
+      "timing": "chapter_task",
+      "chapters": [
+        "02",
+        "03"
+      ]
+    }
+  }
+}

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黄山风驰汽车销售服务集团有限公司 AI销售助手通话营销分析报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--p:#4F46E5;--pl:#818CF8;--pd:#3730A3;--s:#10B981;--d:#EF4444;--w:#F59E0B;--i:#3B82F6;--pu:#8B5CF6;--primary:#4F46E5;--info:#3B82F6;--success:#10B981;--warning:#F59E0B;--danger:#EF4444;--bg:#F8FAFC;--card:#FFF;--t:#1E293B;--ts:#64748B;--b:#E2E8F0;--r:12px;--sh:0 1px 3px rgba(0,0,0,.06)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--t);line-height:1.7;font-size:16px;zoom:1.1}
+.hdr{background:linear-gradient(135deg,#1E1B4B 0%,var(--pd) 30%,var(--p) 60%,var(--pl) 100%);color:#fff;padding:48px 0 36px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-40%;right:-8%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);border-radius:50%}
+.hdr-in{max-width:1320px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.hdr h1{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-bottom:6px}
+.hdr .sub{font-size:15px;opacity:.85}
+.hdr-meta{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap}
+.hdr-meta span{font-size:13px;opacity:.9;background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px;display:flex;align-items:center;gap:5px}
+.exec-bar{background:linear-gradient(90deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A;border-radius:var(--r);padding:12px 20px;margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:#92400E}
+.exec-bar strong{color:#78350F}
+.nav{background:var(--card);border-bottom:2px solid var(--b);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.nav-in{max-width:1320px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nv{padding:16px 20px;font-size:15px;color:var(--ts);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .25s;font-weight:500;letter-spacing:.2px}
+.nv:hover{color:var(--p);background:rgba(79,70,229,.04);border-radius:8px 8px 0 0}.nv.a{color:var(--p);border-bottom-color:var(--p);font-weight:600}
+.main{max-width:1320px;margin:0 auto;padding:24px}
+.sec{margin-bottom:28px;scroll-margin-top:72px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--p)}
+.sec-ico{width:36px;height:36px;background:linear-gradient(135deg,var(--p),var(--pl));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0}
+.sec-t{font-size:22px;font-weight:700}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--sh);border:1px solid var(--b);margin-bottom:16px;min-width:0;max-width:100%;overflow-x:auto;overflow-wrap:anywhere;word-break:break-word}
+.card:hover{box-shadow:0 4px 6px rgba(0,0,0,.05)}
+.ct{font-size:17px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chart-opts{margin-left:auto;display:inline-flex;gap:4px;background:#F1F5F9;padding:3px;border-radius:8px;flex-wrap:wrap}
+.chart-opt-btn{border:none;background:transparent;color:#64748B;font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;cursor:pointer;transition:all .2s;line-height:1.4}
+.chart-opt-btn:hover{color:var(--p);background:rgba(255,255,255,.6)}
+.chart-opt-btn.active{background:#FFFFFF;color:var(--p);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.badge{font-size:11px;background:var(--p);color:#fff;padding:2px 8px;border-radius:10px;font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;max-width:100%}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;max-width:100%}
+.grid2 > *,.grid3 > *,.decision-grid > *,.kpi-g > *,.act-fields > *{min-width:0;max-width:100%}
+.decision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:16px;max-width:100%}
+.decision-card{border-radius:10px;padding:14px;border:1px solid var(--b);background:var(--card);min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.sec > .decision-card,.card > .decision-card{margin-bottom:12px}
+.decision-card .dc-title{font-size:13px;font-weight:700;margin-bottom:6px}
+.decision-card .dc-body{font-size:12px;line-height:1.7}
+.dc-risk{background:#FEF2F2;color:#7F1D1D;border-color:#FECACA}.dc-risk .dc-title{color:#DC2626}
+.dc-opportunity{background:#ECFDF5;color:#064E3B;border-color:#A7F3D0}.dc-opportunity .dc-title{color:#059669}
+.dc-action{background:#EFF6FF;color:#1E3A5F;border-color:#BFDBFE}.dc-action .dc-title{color:#2563EB}
+.dc-warning{background:#FFF7ED;color:#78350F;border-color:#FED7AA}.dc-warning .dc-title{color:#D97706}
+.dc-hypothesis{background:#F5F3FF;color:#4C1D95;border-color:#DDD6FE}.dc-hypothesis .dc-title{color:#7C3AED}
+.kpi-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh);border:1px solid var(--b);text-align:center;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi:nth-child(1)::before{background:var(--p)}.kpi:nth-child(2)::before{background:var(--s)}.kpi:nth-child(3)::before{background:var(--w)}.kpi:nth-child(4)::before{background:var(--i)}.kpi:nth-child(5)::before{background:var(--d)}.kpi:nth-child(6)::before{background:var(--pu)}.kpi:nth-child(7)::before{background:#EC4899}.kpi:nth-child(n+8)::before{background:#06B6D4}
+.kpi-l{font-size:12px;color:var(--ts);margin-bottom:6px;font-weight:500}
+.kpi-v{font-size:28px;font-weight:700;line-height:1.1}
+.kpi-u{font-size:13px;color:var(--ts);font-weight:400;margin-left:2px}
+.kpi-c{font-size:11px;margin-top:4px;font-weight:500;color:var(--ts)}
+.chrt{position:relative;height:300px;width:100%;max-width:100%;overflow:hidden}
+.ins{background:linear-gradient(135deg,#EEF2FF,#F0F9FF);border-left:4px solid var(--p);border-radius:0 8px 8px 0;padding:16px 20px;margin:14px 0;font-size:15px;line-height:1.8;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.ins strong{color:var(--pd)}
+.funnel{display:flex;flex-direction:column;gap:10px;margin:16px 0;background:#FFFFFF;border:1px solid var(--b);border-radius:12px;padding:22px 26px;box-shadow:var(--sh);max-width:100%;overflow:hidden}
+.fn{display:flex;flex-direction:column;gap:6px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 16px}
+.fn-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fn .fl{flex:1;font-weight:600;font-size:14px;color:var(--t);min-width:120px}
+.fn .fv{font-size:18px;font-weight:700;color:var(--t);line-height:1}
+.fn .fp{font-size:13px;font-weight:600;color:var(--ts);min-width:48px;text-align:right}
+.fn-track{background:#EEF2FF;border-radius:8px;height:16px;width:100%;overflow:hidden;position:relative}
+.fn-b{height:16px;border-radius:8px;min-width:10px;background:linear-gradient(90deg,var(--p),var(--pl));transition:width .8s cubic-bezier(0.4, 0, 0.2, 1)}
+.fn-drop{font-size:12px;color:var(--ts);display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 0;background:#FFF;border-radius:6px;margin:2px 0;font-weight:500;border:1px dashed var(--b)}
+.fn-drop::before,.fn-drop::after{content:'';flex:1;height:1px;background:var(--b)}
+table{width:100%;max-width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;table-layout:auto}
+thead th{background:#F1F5F9;padding:9px 11px;text-align:left;font-weight:600;border-bottom:2px solid var(--b);overflow-wrap:anywhere;word-break:break-word}
+tbody td{padding:8px 11px;border-bottom:1px solid var(--b);vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+tbody tr:hover{background:#F8FAFC}
+.sb{display:inline-flex;align-items:center;justify-content:center;width:34px;height:22px;border-radius:11px;font-weight:700;font-size:12px;color:#fff}
+.sb-h{background:var(--s)}.sb-m{background:var(--w)}.sb-l{background:var(--d)}
+.tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:500;margin:1px 3px 1px 0}
+.tag-s{background:#ECFDF5;color:#059669}.tag-w{background:#FFFBEB;color:#D97706}.tag-d{background:#FEF2F2;color:#DC2626}.tag-i{background:#EFF6FF;color:#2563EB}.tag-p{background:#EEF2FF;color:var(--p)}
+.bar-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F1F5F9}
+.bar-r:last-child{border-bottom:none}
+.bar-n{width:110px;font-weight:600;font-size:13px;flex-shrink:0}
+.bar-w{flex:1}
+.bar-b{height:22px;border-radius:11px;display:flex;align-items:center;padding:0 10px;color:#fff;font-size:11px;font-weight:600;min-width:36px;background:var(--p);transition:width 1s ease}
+.bar-v{width:65px;text-align:right;font-weight:700;font-size:13px;flex-shrink:0}
+.act-i{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #F1F5F9;align-items:flex-start}
+.act-i:last-child{border-bottom:none}
+.act-p{width:30px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px;background:var(--p)}
+.act-c{flex:1}.act-t{font-weight:600;font-size:13px;margin-bottom:3px}.act-d{font-size:12px;color:var(--ts)}
+.act-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}
+.act-field{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ts);line-height:1.6}
+.act-field strong{display:block;color:var(--t);font-size:11px;margin-bottom:2px}
+.prg{background:#E2E8F0;border-radius:4px;height:7px;overflow:hidden;margin:4px 0}.prg-f{height:100%;border-radius:4px;background:var(--p);transition:width 1s ease}
+.quote{background:#FAFAFA;border-left:3px solid var(--w);padding:10px 14px;margin:8px 0;font-size:13px;color:#475569;border-radius:0 8px 8px 0;font-style:italic}
+a{text-decoration:none;color:inherit}
+p{margin:8px 0;font-size:14px;line-height:1.75;color:var(--t)}
+ul.insight-list{list-style:none;padding:0;margin:8px 0}
+ul.insight-list li{padding-left:18px;position:relative;margin-bottom:6px;font-size:14px;line-height:1.7}
+ul.insight-list li::before{content:'▸';position:absolute;left:0;color:var(--p);font-weight:700}
+.highlight{background:#FEF3C7;padding:1px 6px;border-radius:4px;font-weight:600;color:#B45309}
+.highlight-red{background:#FEE2E2;padding:1px 6px;border-radius:4px;font-weight:600;color:#DC2626}
+.highlight-green{background:#D1FAE5;padding:1px 6px;border-radius:4px;font-weight:600;color:#059669}
+.footer{text-align:center;padding:28px 24px;color:var(--ts);font-size:12px;border-top:1px solid var(--b);margin-top:36px}
+.cov-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:12px;padding:12px 18px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);border-radius:var(--r);backdrop-filter:blur(4px)}
+.cov-label{font-weight:700;color:#6EE7B7;white-space:nowrap;margin-right:4px;font-size:14px;letter-spacing:.5px}
+.ch{padding:5px 13px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.ch-on{background:rgba(16,185,129,.25);color:#6EE7B7;border:1px solid rgba(16,185,129,.4)}
+.ch-off{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);border:1px dashed rgba(255,255,255,.2)}
+.cov-tip{margin-left:auto;font-size:12px;color:#FCD34D;font-weight:600;white-space:nowrap;opacity:.9}
+@media(max-width:768px){body{zoom:1}.hdr{padding:32px 0 24px}.hdr h1{font-size:20px;letter-spacing:0}.hdr .sub{font-size:13px}.hdr-meta{gap:8px}.hdr-meta span{font-size:11px;padding:4px 10px}.exec-bar{font-size:12px;padding:10px 14px;gap:12px}.cov-bar{gap:6px;padding:8px 12px}.cov-tip{margin-left:0;width:100%;white-space:normal;font-size:11px}.nav-in{padding:0 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 24px),transparent)}.nv{padding:12px 14px;font-size:13px}.main{padding:14px 10px}.sec{margin-bottom:18px}.sec-h{margin-bottom:14px;padding-bottom:8px}.sec-t{font-size:18px}.sec-ico{width:30px;height:30px;font-size:15px}.kpi-g{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:12px}.kpi-v{font-size:22px}.kpi-l{font-size:11px}.kpi-u{font-size:11px}.kpi-c{font-size:10px}.grid2,.grid3{grid-template-columns:1fr}.card{padding:16px;margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}.ct{font-size:15px;margin-bottom:10px}.badge{font-size:10px}.chrt{height:220px!important}.funnel{max-width:100%}.fn-meta{gap:6px}.fn .fl{font-size:12px}.fn .fv{font-size:15px}.fn .fp{font-size:11px}.fn-b{height:8px}.bar-n{width:70px;font-size:12px}.bar-v{width:40px;font-size:12px}.bar-b{font-size:10px;padding:0 6px}table{font-size:12px}thead th{padding:8px 10px}tbody td{padding:6px 10px}.sb{width:28px;height:20px;font-size:11px}.ins{padding:12px 14px;font-size:13px;line-height:1.7;margin:10px 0}.quote{font-size:12px;padding:8px 12px}.act-i{padding:10px 0;gap:8px}.act-t{font-size:12px}.act-d{font-size:11px}.act-p{width:26px;height:20px;font-size:10px}footer{font-size:11px!important;padding:16px!important}}
+@media print{.nav{display:none}.card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}}
+html{scroll-behavior:smooth}
+</style>
+<style>mark.unv{background:#FEF08A;color:#713F12;border-radius:3px;padding:0 2px;cursor:help}</style>
+</head>
+<body>
+
+<div class="hdr">
+<div class="hdr-in">
+<h1>黄山风驰汽车销售服务集团有限公司 AI销售助手通话营销分析报告</h1>
+<div class="sub">周度全量经营复盘｜从泛外呼触达走向高潜线索分层、即时邀约锁单与私域加微培育双轨提效</div>
+<div class="hdr-meta">
+<span>🏢 <strong>服务企业：</strong>黄山风驰汽车销售服务集团有限公司</span>
+    <span>📅 <strong>统计周期：</strong>2026-11-02 至 2026-11-08</span>
+    <span>📞 <strong>分析通话量：</strong>4,776 通</span>
+</div>
+<div class="exec-bar">
+      <div><strong>数据统计范围：</strong>2026-11-02 至 2026-11-08（全量分析 4776 通 / 应答 2838 通 / 有效沟通 2447 通）</div>
+      <div><strong>核心转化基线：</strong>去重客户数 2420 人，中高意向客户 <strong>495</strong> 人（高意向 73 人 / 中意向 422 人）</div>
+      <div><strong>阅读边界：</strong>本报告结论 100% 基于真实通话录音与 AI 结构化标签聚合统计，小样本维度已标注探索性参考边界。</div>
+    </div>
+<div class="cov-bar">
+<span class="cov-label">数据来源</span>
+<span class="ch ch-on">📞 电话录音 &amp; AI结构化标签</span>
+<span class="ch ch-off">💼 企业微信</span>
+<span class="ch ch-off">💬 个人微信</span>
+<span class="ch ch-off">🎙️ 其他渠道</span>
+<span class="cov-tip">本报告基于AI助销与数析系统真实通话录音分析生成</span>
+</div>
+</div>
+</div>
+
+<div class="nav">
+<div class="nav-in" id="reportNavIn">
+<div class="nv a" onclick="go('sum')">经营总览</div>
+<div class="nv" onclick="go('lead')">线索质量</div>
+<div class="nv" onclick="go('visit')">到店提升</div>
+<div class="nv" onclick="go('market')">需求与异议</div>
+<div class="nv" onclick="go('speech')">话术洞察</div>
+<div class="nv" onclick="go('growth')">增长卡点</div>
+<div class="nv" onclick="go('team')">团队提升</div>
+<div class="nv" onclick="go('explore')">开放探索</div>
+<div class="nv" onclick="go('action')">行动建议</div>
+<div class="nv" onclick="go('method')">口径说明</div>
+</div>
+</div>
+
+<div class="main" id="reportMain">
+<div class="exec-bar">
+  <div><strong>数据筛选范围：</strong>基于周期内真实全量通话录音与AI结构化标签聚合统计，已统一剔除内部通话/无效通话（小于10s）用于意向、话术与转化分析</div>
+  <div><strong>核心经营发现：</strong>中意向4-7分客户规模大但到店锁单率偏低，微信承接与60秒以上深度沟通是最高转化杠杠，高意向8-10分客户仅73人且加微渗透率仅17.8%</div>
+  <div><strong>阅读边界：</strong>样本低于30通的维度按探索性信号（结论仅作参考）严谨解读，异议/话术/合规归类为基于标签文本关键词规则统计</div>
+</div>
+
+
+
+<div class="sec" id="sum" data-nav="经营总览">
+  <div class="sec-h"><div class="sec-ico">🎯</div><h2 class="sec-t">经营总览</h2><span class="badge">全量口径复盘与核心矛盾判断</span></div>
+  <div class="ins"><strong>核心经营判断：</strong>本周期最大转化矛盾不是“电话量不足”，而是<strong>高意向8-10分客户规模仅为73人，且其中17.8%同意加微信，到店/预约锁单动作覆盖有限</strong>；同时中意向4-7分客户422人贡献了正向推进总量的85.3%，却主要停留在“口头有意愿、未锁时点、未加微信”状态，需立即转向<strong>高意向即时邀约锁单+中意向私域加微培育</strong>双轨运营。内部通话/无效通话占用应答34.6%，大幅稀释有效销售通话池。</div>
+  <div class="kpi-g">
+    <div class="kpi"><div class="kpi-l">沟通总量</div><div class="kpi-v">4,776<span class="kpi-u">通</span></div><div class="kpi-c">全量呼叫记录</div></div>
+    <div class="kpi"><div class="kpi-l">沟通总时长</div><div class="kpi-v">44h57m19s<span class="kpi-u"></span></div><div class="kpi-c">应答口径平均57.03秒/通</div></div>
+    <div class="kpi"><div class="kpi-l">去重线索</div><div class="kpi-v">2,420<span class="kpi-u">人</span></div><div class="kpi-c">已评定业务客户1,689人</div></div>
+    <div class="kpi"><div class="kpi-l">综合正向推进率</div><div class="kpi-v">20.5%<span class="kpi-u"></span></div><div class="kpi-c">中高意向合计495人/去重线索</div></div>
+    <div class="kpi"><div class="kpi-l">高意向客户数</div><div class="kpi-v">73<span class="kpi-u">人</span></div><div class="kpi-c">8-10分·即时邀约锁单层</div></div>
+    <div class="kpi"><div class="kpi-l">中意向客户数</div><div class="kpi-v">422<span class="kpi-u">人</span></div><div class="kpi-c">4-7分·私域培育层；微信承接177人</div></div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card dc-risk"><div class="dc-title">风险｜线索质量与接通损耗交织</div><div class="dc-body">未接通+10秒内短呼合计损耗2,329通，占总通话48.8%；内部/无效通话占用应答981通，占应答34.6%。大量无效触达挤压有效销售通话池。</div></div>
+    <div class="decision-card dc-opportunity"><div class="dc-title">机会｜私域承接与深度沟通高转化</div><div class="dc-body">员工主动加微信动作综合正推率68.8%；60秒以上深度沟通合计562通，综合正推率64.6%，贡献全部正向推进量的60.7%。</div></div>
+    <div class="decision-card dc-action"><div class="dc-title">策略｜分层分发与双时段锁单</div><div class="dc-body">有明确业务诉求池323通综合正推率65.9%，无明确诉求泛外呼池1,534通仅25.1%。应优先过滤后者，集中坐席资源到高潜池与12:00-14:00高意向时段。</div></div>
+    <div class="decision-card dc-warning"><div class="dc-title">治理｜开场信任与合规红线</div><div class="dc-body">开场身份/留资来源表述模糊355通，客户明确拒绝后仍继续追问37通，内部试驾任务催客7通。信任消耗在开场10秒即发生。</div></div>
+  </div>
+  <div class="card"><div class="ct">📌 管理层该如何使用这组判断</div>
+  <p>本周期数据不应被简单理解为“线索量不够”，而应理解为<strong>有效销售通话池与高意向锁单动作双重稀缺</strong>。全量总通话4,776通中，有效销售业务池应答仅1,857通，占应答65.4%；对应中高意向合计495人，仅占去重线索20.5%。这说明每5个去重线索中，只有1个进入可经营的正向推进池，其余被低意向、内部/无效通话与拒绝/无意愿泛外呼稀释。管理层应首先把<strong>“有效销售业务池1,857通”</strong>作为核心绩效考核口径，而非总通话量。</p>
+  <p>在1,857通销售业务通话中，<strong>有明确业务诉求客群323通综合正推率65.9%，高意向率13.3%</strong>，是对标标杆。而无明确诉求泛外呼客群1,534通综合正推率仅25.1%。两者差距说明，开场30秒能否识别并锚定客户“买什么车、何时买、置换还是增购、付款方式”决定了大盘转化。例如中意向典型通话中，坐席通过“你是看哪一款车”“零首付可以”“后天你们几个人过来”连续锁定时间、付款方式、到店人数，使该通维持在中意向培育池，但尚未升级为高意向锁单。</p>
+  <div class="quote" data-record-no="261103163830454400010464005f0ccd"><strong>【中意向整通对话实录】</strong><br>“【坐席】：后天是几个人过来呀？我给您准备午饭。<br>【市民】：不用不用，我就是过去看一下，我是开民宿饭店的，得来回跑需要用。” —— 已锁定后天到店，但未升级到具体时段+微信+配置确认，仍属中意向培育层｜记录ID：261103163830454400010464005f0ccd</div>
+  <div class="quote" data-record-no="26110611574191640001022600640808"><strong>【高意向整通对话实录】</strong><br>“【市民】：销售合同归销售合同，另外搞个协议，就是他付款的那个分期付款的协议。<br>【坐席】：那我就下午去把合同搞一下，再去找他的会计呗。” —— 双方已进入合同、付款、过户多节点锁单，是高意向即时锁单样板｜记录ID：26110611574191640001022600640808</div>
+  <p>管理层应以这两个分层样本为基准：高意向线索必须当天推进到“到店时间+车型配置+付款方式+微信发送定位”四要素齐备；中意向线索必须推进到“微信通过+下次联系时间+核心关注点+家庭决策角色”四要素齐备，避免散落为无明确跟进节点的浅层触达。</p>
+  </div>
+</div>
+
+<div class="sec" id="lead" data-nav="线索质量">
+  <div class="sec-h"><div class="sec-ico">🔎</div><h2 class="sec-t">线索质量分析</h2><span class="badge">四级线索分层与销售业务池资源配置</span></div>
+  <div class="decision-card dc-action"><div class="dc-title">管理判断｜中高意向占比不足，D级与低意向池占比约79.5%</div><div class="dc-body">去重线索2,420人中，A级高潜73人仅占3.0%，B级重点培育422人占17.4%，C级低优先1,194人占49.3%，D级内部/无效或未评定731人占30.2%。C+D合计1,925人，占去重线索79.5%，说明多数线索尚未进入可经营的有效业务池。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ct">📊 去重线索经营分层环形图</div>
+      <div class="chrt"><canvas id="leadPieChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ct">📋 分层定义与规模表</div>
+      <table>
+        <thead><tr><th>层级</th><th>评分/定义</th><th>规模(人)</th><th>占去重线索</th><th>经营策略</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-s">A级高潜</span></td><td>8-10分·即时锁单层</td><td>73</td><td>3.0%</td><td>当日锁时点+试驾+合同推进</td></tr>
+          <tr><td><span class="tag tag-i">B级重点培育</span></td><td>4-7分·私域培育层</td><td>422</td><td>17.4%</td><td>微信承接+定时回访+家庭决策挖需</td></tr>
+          <tr><td><span class="tag tag-w">C级低优先</span></td><td>0-3分·低意向/流失层</td><td>1,194</td><td>49.3%</td><td>降低频次、转营销内容触达</td></tr>
+          <tr><td><span class="tag tag-d">D级内部/无效/未评定</span></td><td>内部通话/无效通话/未评定</td><td>731</td><td>30.2%</td><td>清洗、剔除、标记不参与销售考核</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="ins"><strong>混池拨打损耗判定：</strong>销售业务池累计应答1,857通，仅占应答65.4%；内部通话/无效通话（小于10s）占用应答981通，占应答34.6%、占总通话20.5%。若以销售业务池口径拆分总通话4,776通，有效销售业务池应答1,857通占38.9%，未接通与内部/无效占用应答合计2,919通占61.1%。注意：大盘时长口径下有效通话(>10s)为2,447通占51.2%，未接通+10秒内短呼为2,329通占48.8%，两套口径不可同句相加。</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ct">🎧 留资/名单来源信任损耗</div>
+      <p>“你是怎么知道我电话的？”成为开场信任消耗高频信号。客户在模糊来源下容易否定留资意图，直接导致有效沟通无法展开。</p>
+      <div class="quote" data-record-no="26110416461745410001078900016d93"><strong>【留资信任损耗实录】</strong><br>“【市民】：你怎么知道我电话的？<br>【坐席】：你你不是看过我们集团车吗？他是我们这边是总部的呀。<br>【市民】：你们内部都这这个信息都是通的，是吧？” —— 来源解释不清，客户戒备升高｜记录ID：26110416461745410001078900016d93</div>
+      <p>统计上，否认留资来源/打错/抗拒推销共78通，占比4.2%，但该类综合正推率仅17.9%、高意向率1.3%，是开场信任缺失后的典型流失表现。</p>
+    </div>
+    <div class="card">
+      <div class="ct">🔁 混池拨打的结构性损耗</div>
+      <p>内部/无效通话981通占应答34.6%，不仅虚增坐席拨打负担，还使实际可经营客户池仅1,689人。建议将D级731人和未接通+短呼2,329通统一纳入清洗看板，按日剔除内部号码、短振铃和10秒内无声挂断。</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ct">📋 资源配置：有明确业务诉求池 vs 无明确诉求泛外呼池</div>
+      <table>
+        <thead><tr><th>池别</th><th>通话数</th><th>高意向率</th><th>中意向率</th><th>综合正推率</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-s">有明确业务诉求客群</span></td><td>323</td><td>13.3%</td><td>52.6%</td><td><strong>65.9%</strong></td></tr>
+          <tr><td><span class="tag tag-w">无明确诉求泛外呼客群</span></td><td>1,534</td><td>4.0%</td><td>21.1%</td><td><strong>25.1%</strong></td></tr>
+        </tbody>
+      </table>
+      <p>资源配置结论：应优先将坐席时段与话术训练集中到有明确业务诉求池，该池高意向率是无明确诉求池的3.3倍；同时用AI标签在开场15秒内识别“有明确车型/置换/金融诉求”信号，对无明确诉求池降低销售通话频次，转投非销售培育内容。</p>
+    </div>
+    <div class="card">
+      <div class="ct">📊 两池高/中意向推进率差距</div>
+      <div class="chrt"><canvas id="poolCompareChart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="visit" data-nav="到店提升">
+  <div class="sec-h"><div class="sec-ico">📍</div><h2 class="sec-t">低到店率：从口头意向到精确预约</h2><span class="badge">五步运行法与锁店动作</span></div>
+  <div class="decision-card dc-warning"><div class="dc-title">为何中意向4-7分占比高却极少转化为高意向8-10分精确到店？</div><div class="dc-body">中意向422人占正向推进总量85.3%，但其中同意加微仅117人（渗透率27.7%），未加微待承接305人占72.3%。到店时间追问与档期邀约仅493通，高意向精确锁店仅73人。核心原因是坐席多在“价值播报”和“试驾泛邀约”停留，未完成“时段—障碍—凭证—提醒”闭环，导致客户口头应允但未进入确定性到店节点。</div></div>
+  <div class="kpi-g">
+    <div class="kpi"><div class="kpi-l">正向推进线索</div><div class="kpi-v">495<span class="kpi-u">人</span></div><div class="kpi-c">中高意向合计</div></div>
+    <div class="kpi"><div class="kpi-l">到店时间追问通话数</div><div class="kpi-v">493<span class="kpi-u">通</span></div><div class="kpi-c">占业务通话26.5%</div></div>
+    <div class="kpi"><div class="kpi-l">微信承接通话数</div><div class="kpi-v">249<span class="kpi-u">通</span></div><div class="kpi-c">综合正推率68.7%</div></div>
+    <div class="kpi"><div class="kpi-l">高意向精确锁店数</div><div class="kpi-v">73<span class="kpi-u">人</span></div><div class="kpi-c">8-10分即时锁单层</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">🧭 五步运行法：价值—时段—障碍—凭证—提醒</div>
+    <p>从“免费试驾/看车邀约774通，综合正推率45.3%”与“到店时间追问493通，综合正推率50.3%”的差距可见，仅靠“可以来看看车”无法锁定到店。真正有效的推进是把邀约拆解为五个连续动作：先用价格/置换/补贴给出到场理由，再追问“具体哪天哪个时段”，接着确认交通/家庭决策障碍，再发送微信定位作为凭证，最后在通话结束前提醒“我加您微信，通过后发定位”。</p>
+    <div class="quote" data-record-no="26110315103581840001078600a116d3"><strong>【到店推进实录】</strong><br>“【坐席】：明天过来吗？我加您微信，通过一下呗，我把方s的配置表发给您看一下。<br>【市民】：好，那我们微信聊。” —— 有明确“明天”时段+微信凭证，属于高意向锁店动作｜记录ID：26110315103581840001078600a116d3</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="ct"><span class="tag tag-s">策略卡1｜锁时段</span></div><p>对任何表现“购买意向中/高”、或提及具体车型的客户，必须在通话中追问两次具体日期和时辰。到店时间追问与档期邀约综合正推率50.3%，显著高于泛看车邀约的45.3%。可用话术：你明天上午还是下午方便？后天上午10点可以吗？</p></div>
+    <div class="card"><div class="ct"><span class="tag tag-i">策略卡2｜降到店成本</span></div><p>微信添加/发定位承接动作仅249通，但综合正推率高达68.7%。说明发送定位/配置表/补贴政策能显著降低客户到店决策成本。每次锁时点后必须发送微信定位和试驾路线。</p></div>
+    <div class="card"><div class="ct"><span class="tag tag-w">策略卡3｜建立到店数据闭环</span></div><p>将“到店时间追问”“微信添加”“试驾邀约”“实际到店核销”纳入CRM联动考核，严禁用“电话量”替代“锁店量”。每周追踪中高意向未加微362人（中高意向未加微365人）的转化卡点。</p></div>
+  </div>
+</div>
+
+<div class="sec" id="market" data-nav="需求与异议">
+  <div class="sec-h"><div class="sec-ico">📡</div><h2 class="sec-t">市场信号、客户需求与业务标签矩阵</h2><span class="badge">异议障碍与标签区分度</span></div>
+  <div class="decision-card dc-action"><div class="dc-title">管理判断｜竞品比价声量最大，但价格预算顾虑高意向率最高</div><div class="dc-body">跨品牌/竞品车型比价观望501通占比27.0%居首，但综合正推率39.9%、高意向率5.0%；价格/优惠/预算顾虑343通占18.5%，综合正推率51.3%、高意向率9.9%，这是最值得优先突破的高意向异议场景。已购/暂无换车计划321通虽然规模大，但高意向率仅2.5%，属于低效线索。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ct">📊 客户主要异议提及占比与转化推进率</div>
+      <div class="chrt"><canvas id="objectionChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ct">📋 阻碍规模及转化对比表</div>
+      <table>
+        <thead><tr><th>异议类别</th><th>通话数（提及占比）</th><th>高意向率</th><th>中意向率</th><th>综合正推率</th></tr></thead>
+        <tbody>
+          <tr><td>跨品牌/竞品车型比价观望</td><td>501 (27.0%)</td><td>5.0%</td><td>34.9%</td><td>39.9%</td></tr>
+          <tr><td>价格/优惠幅度/预算顾虑</td><td>343 (18.5%)</td><td>9.9%</td><td>41.4%</td><td>51.3%</td></tr>
+          <tr><td>已购车辆/暂无换车计划</td><td>321 (17.3%)</td><td>2.5%</td><td>11.8%</td><td>14.3%</td></tr>
+          <tr><td>时间忙/人在外地/暂不方便</td><td>251 (13.5%)</td><td>5.6%</td><td>37.8%</td><td>43.4%</td></tr>
+          <tr><td>否认留资来源/打错/抗拒推销</td><td>78 (4.2%)</td><td>1.3%</td><td>16.7%</td><td>17.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">📊 核心业务标签高/中意向交叉转化矩阵图</div>
+    <div class="chrt"><canvas id="tagMatrixChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="ct">📋 标签区分度排行明细表 <span class="badge">按区分度从高到低，每标签取最高/最低正推率取值成对展示</span></div>
+    <p>排序依据：区分度=该标签下最高与最低取值的综合正推率之差，差值越大说明该标签越能区分高转化与低转化客户；样本量小于30通的取值已在通话数旁标注“小样本”。</p>
+    <table>
+      <thead><tr><th>排名</th><th>标签=取值</th><th>通话数</th><th>高意向率</th><th>中意向率</th><th>综合正推率</th><th>区分度(pp)</th></tr></thead>
+      <tbody>
+        <tr><td>#1</td><td>用户流失风险=低流失风险</td><td>298</td><td>16.4%</td><td>54.4%</td><td>70.8%</td><td rowspan="2">58.6</td></tr>
+        <tr><td>#1</td><td>用户流失风险=高流失风险</td><td>777</td><td>2.4%</td><td>9.8%</td><td>12.2%</td></tr>
+        <tr><td>#2</td><td>是否同意添加微信=是</td><td>122</td><td>2.5%</td><td>75.4%</td><td>77.9%</td><td rowspan="2">48.2</td></tr>
+        <tr><td>#2</td><td>是否同意添加微信=否</td><td>27<span class="tag tag-w">小样本</span></td><td>3.7%</td><td>25.9%</td><td>29.6%</td></tr>
+        <tr><td>#3</td><td>员工是否加微信=是</td><td>218</td><td>5.5%</td><td>63.3%</td><td>68.8%</td><td rowspan="2">43.1</td></tr>
+        <tr><td>#3</td><td>员工是否加微信=否</td><td>1,340</td><td>5.9%</td><td>19.9%</td><td>25.7%</td></tr>
+        <tr><td>#4</td><td>用户车产状况=无车</td><td>35</td><td>11.4%</td><td>45.7%</td><td>57.1%</td><td rowspan="2">22.0</td></tr>
+        <tr><td>#4</td><td>用户车产状况=有车</td><td>458</td><td>5.2%</td><td>29.9%</td><td>35.2%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card" id="hotWordsTableCard">
+  <div class="ct">🔥 客户关注高频热词与转化表现表 <span class="badge">出自转写热词分析</span></div>
+  <p style="font-size:12px;color:#64748B;margin-bottom:8px;">按命中通话数从高到低排序（业务通话口径 1,857 通，已过滤内部通话/无效通话（小于10s））；样本量小于 30 通已标注「小样本」。</p>
+  <table>
+    <thead><tr><th>排名</th><th>高频热词</th><th>命中通话数(占比)</th><th>高意向率</th><th>中意向率</th><th>综合正推率</th></tr></thead>
+    <tbody>
+      <tr><td>#1</td><td><strong>试驾</strong></td><td>117 通 (6.3%)</td><td>6.0%</td><td>55.6%</td><td><strong>61.5%</strong></td></tr>
+      <tr><td>#2</td><td><strong>红旗</strong></td><td>95 通 (5.1%)</td><td>2.1%</td><td>35.8%</td><td><strong>37.9%</strong></td></tr>
+      <tr><td>#3</td><td><strong>置换</strong></td><td>61 通 (3.3%)</td><td>1.6%</td><td>55.7%</td><td><strong>57.4%</strong></td></tr>
+      <tr><td>#4</td><td><strong>荣威</strong></td><td>48 通 (2.6%)</td><td>0.0%</td><td>27.1%</td><td><strong>27.1%</strong></td></tr>
+      <tr><td>#5</td><td><strong>小鹏</strong></td><td>46 通 (2.5%)</td><td>4.3%</td><td>43.5%</td><td><strong>47.8%</strong></td></tr>
+      <tr><td>#6</td><td><strong>微信</strong></td><td>41 通 (2.2%)</td><td>2.4%</td><td>70.7%</td><td><strong>73.2%</strong></td></tr>
+      <tr><td>#7</td><td><strong>补贴</strong></td><td>37 通 (2.0%)</td><td>2.7%</td><td>51.4%</td><td><strong>54.1%</strong></td></tr>
+      <tr><td>#8</td><td><strong>油车</strong></td><td>33 通 (1.8%)</td><td>6.1%</td><td>48.5%</td><td><strong>54.5%</strong></td></tr>
+      <tr><td>#9</td><td><strong>电车</strong></td><td>30 通 (1.6%)</td><td>3.3%</td><td>53.3%</td><td><strong>56.7%</strong></td></tr>
+      <tr><td>#10</td><td><strong>车子</strong> <span class="tag tag-w">小样本</span></td><td>29 通 (1.6%)</td><td>3.4%</td><td>24.1%</td><td><strong>27.6%</strong></td></tr>
+      <tr><td>#11</td><td><strong>旧车</strong> <span class="tag tag-w">小样本</span></td><td>27 通 (1.5%)</td><td>3.7%</td><td>48.1%</td><td><strong>51.9%</strong></td></tr>
+      <tr><td>#12</td><td><strong>奔驰</strong> <span class="tag tag-w">小样本</span></td><td>25 通 (1.3%)</td><td>4.0%</td><td>24.0%</td><td><strong>28.0%</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+  <div class="ins"><strong>热词阶段特征解读：</strong>表中“试驾”“微信”“置换”“补贴”属于中后段推进动作/政策词，其中“微信”命中41通综合正推率73.2%，“试驾”117通综合正推率61.5%，说明进入中后段与具体动作绑定的沟通更易转化；“红旗”“荣威”“小鹏”等品牌词多出现在泛外呼开场筛选或竞品比价中，如“红旗”95通综合正推率37.9%，不必武断归因为坐席停留在浅层播报，而应理解其为开场意向筛选与比价阶段的品牌关注词。中后期坐席应逐步将话题从品牌词引导到试驾、微信、置换、补贴等动作词。</div>
+</div>
+
+<div class="sec" id="speech" data-nav="话术洞察">
+  <div class="sec-h"><div class="sec-ico">🗣️</div><h2 class="sec-t">话术洞察：从信息播报到推进转化</h2><span class="badge">动作覆盖率与可复制/需纠正话术</span></div>
+  <div class="decision-card dc-action"><div class="dc-title">管理判断｜微信承接动作综合正推率68.7%，但覆盖率仅13.4%</div><div class="dc-body">团队话术动作覆盖与高/中意向推进率数据显示，微信添加/发定位承接动作249通综合正推率68.7%，显著高于试驾/看车邀约774通的45.3%和购车补贴播报474通的46.0%。当前核心不是增加新车话术，而是把“微信承接+时点锁定”嵌入每次高/中意向沟通尾段。</div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ct">📊 团队关键话术动作覆盖与高/中意向推进率</div>
+      <div class="chrt"><canvas id="actionChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ct">📊 员工/客户情绪推进率对比</div>
+      <div class="chrt"><canvas id="emotionChart"></canvas></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ct"><span class="tag tag-s">可复制优秀话术｜红旗云翔·需求挖掘+家庭锁时</span></div>
+      <div class="quote" data-record-no="26110814371095910001034700079e54"><strong>【优秀整通对话实录】</strong><br>“【坐席】：您家这个车子如果价格合适的话，大概是什么时候有这个采购计划呀？<br>【市民】：年前吧。<br>【坐席】：那您看如果说有想法，近期要是周六周末想带家里人一起过来看看车子的话，可以，到时候再联系我呗。” —— 家庭决策角色+时间窗口+节假日结合，推进自然｜记录ID：26110814371095910001034700079e54</div>
+      <p>方法论：先用开放式问句探时间，再用带家人周末的场景化到店建议，降低单刀直入逼迫感。</p>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="tag tag-s">可复制优秀话术｜红旗H5价格异议转化</span></div>
+      <div class="quote" data-record-no="261108141240141600010247006738c6"><strong>【异议转化实录】</strong><br>“【市民】：价格合适，我也不一定买红旗了。我可能到阿东家去买个旧车了，十几万块钱买个旧车。<br>【坐席】：你像现在我们买个红旗车，它还有那个至高7万两年零息，这些您都可以享受。也可以零首付贷款，五年前两年免息都有。” —— 用金融方案化解价格敏感，而非死守报价｜记录ID：261108141240141600010247006738c6</div>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="tag tag-d">需要纠正的话术短板｜重复试驾催访与价格无力回应</span></div>
+      <div class="quote" data-record-no="2611081448003491000105000007ab0f"><strong>【需纠正实录】</strong><br>“【市民】：不是刚刚从您那出来吗？<br>【坐席】：试驾不是用你自己的号码，是吧？<br>【市民】：我两个号码。<br>【坐席】：哦，你另外一个号码多少？” —— 对刚完成试驾客户继续追问，缺乏客户已到店记录核对｜记录ID：2611081448003491000105000007ab0f</div>
+      <p>方法论：所有外呼应先核验当天/近期试驾记录，避免重复邀约触发反感。</p>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="tag tag-d">需要纠正的话术短板｜语气生硬直接拒绝大客户</span></div>
+      <div class="quote" data-record-no="26110615080609600001077400644bf6"><strong>【需纠正实录】</strong><br>“【市民】：那17000能走不能？<br>【坐席】：不行，直接拒绝了。不可以的。你要想一万大几就不用考虑了，一万以内或者万把块钱，你再给我们打电话，好吧。” —— 不只拒绝，还切断后续，高潜批量询价被负面终结｜记录ID：26110615080609600001077400644bf6</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="growth" data-nav="增长卡点">
+  <div class="sec-h"><div class="sec-ico">🚦</div><h2 class="sec-t">关键问题、全链路漏斗与增长卡点</h2><span class="badge">漏斗拆解与深度时段交叉</span></div>
+  <div class="decision-card dc-risk"><div class="dc-title">管理判断｜漏斗中最大渗漏发生在“有效沟通→中高意向合计”</div><div class="dc-body">总触达4,776通到有效沟通2,447通，有效沟通占51.2%；但中高意向合计495人仅占有效沟通20.2%，即有近80%的有效沟通未能形成明确的4分以上正向推进。盲点在于大量有效通话被已购/暂无换车计划、竞品比价观望与时间忙等异议拖住，坐席未能在通话中完成微信承接或时点锁定。</div></div>
+  <div class="funnel">
+    <div class="fn" data-pct="100"><div class="fn-meta"><span class="fl">1. 总触达量</span><span class="fv">4,776通</span><span class="fp">100.0%</span></div><div class="fn-track"><div class="fn-b" style="width:100.0%; background:var(--p)"></div></div></div>
+    <div class="fn-drop">↓ 未接通损耗率 40.6%</div>
+    <div class="fn" data-pct="59.4"><div class="fn-meta"><span class="fl">2. 成功应答量</span><span class="fv">2,838通</span><span class="fp">59.4%</span></div><div class="fn-track"><div class="fn-b" style="width:59.4%; background:var(--i)"></div></div></div>
+    <div class="fn-drop">↓ 10秒内短呼/挂断损耗 13.8%</div>
+    <div class="fn" data-pct="51.2"><div class="fn-meta"><span class="fl">3. 有效沟通量(>10s)</span><span class="fv">2,447通</span><span class="fp">占触达51.2%，占应答86.2%</span></div><div class="fn-track"><div class="fn-b" style="width:51.2%; background:var(--i)"></div></div></div>
+    <div class="fn-drop">↓ 意向分层筛选（区分中意向培育层 vs 高意向锁单层）</div>
+    <div class="fn" data-pct="20.2"><div class="fn-meta"><span class="fl">4. 中高意向合计（正向推进）</span><span class="fv">495人</span><span class="fp">占有效沟通20.2%</span></div><div class="fn-track"><div class="fn-b" style="width:20.2%; background:var(--s)"></div></div></div>
+    <div class="fn" data-pct="17.2"><div class="fn-meta"><span class="fl">├─ 4A. 中意向客户（4-7分·培育池）</span><span class="fv">422人</span><span class="fp">占有效沟通17.2%</span></div><div class="fn-track"><div class="fn-b" style="width:17.2%; background:var(--i)"></div></div></div>
+    <div class="fn" data-pct="3.0"><div class="fn-meta"><span class="fl">└─ 4B. 高意向客户（8-10分·锁单池）</span><span class="fv">73人</span><span class="fp">占有效沟通3.0%</span></div><div class="fn-track"><div class="fn-b" style="width:3.5%; background:var(--s)"></div></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ct"><span class="tag tag-s">正在推动成交增长的3大因素</span></div>
+      <p>1. 微信承接/发定位动作：249通，综合正推率68.7%，中意向率63.5%。<br>2. 60秒以上深度沟通：562通，综合正推率64.6%，其中120秒以上综合正推率77.1%。<br>3. 有明确业务诉求客群：323通，高意向率13.3%，综合正推率65.9%。</p>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="tag tag-d">正在系统性阻碍增长的3大因素</span></div>
+      <p>1. 已购车辆/暂无换车计划321通，综合正推率仅14.3%，高意向率2.5%。<br>2. 无明确诉求泛外呼池1,534通，综合正推率25.1%，是销售资源最大稀释项。<br>3. 内部/无效通话占用应答981通，占应答34.6%，使真实有效业务池被压缩至1,857通。</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">📊 通话深度（时长分布）与高/中意向推进对比</div>
+    <div class="chrt"><canvas id="durationChart"></canvas></div>
+    <table>
+      <thead><tr><th>通话时长档</th><th>通话数</th><th>占比(业务通话)</th><th>高意向率</th><th>中意向率</th><th>综合正推率</th><th>经营解读</th></tr></thead>
+      <tbody>
+        <tr><td>30秒以下</td><td>889</td><td>47.9%</td><td>3.1%</td><td>9.6%</td><td>12.7%</td><td><span class="tag tag-d">高碎片化，不宜作为销售主战场</span></td></tr>
+        <tr><td>30-60秒</td><td>406</td><td>21.9%</td><td>4.7%</td><td>25.4%</td><td>30.0%</td><td>初步筛选，适合做开场承接</td></tr>
+        <tr><td>60-120秒</td><td>309</td><td>16.6%</td><td>6.8%</td><td>47.6%</td><td>54.4%</td><td><span class="tag tag-i">中意向培育关键时长</span></td></tr>
+        <tr><td>120秒以上</td><td>253</td><td>13.6%</td><td>14.6%</td><td>62.5%</td><td>77.1%</td><td><span class="tag tag-s">高价值深度沟通，应复盘并复制</span></td></tr>
+      </tbody>
+    </table>
+    <p>60秒以上深度沟通合计562通，贡献全部正向推进598通的60.7%，其中高意向58通、中意向305通。30秒以下虽然量最大，但综合正推率仅12.7%，属于无效碎片化长通话前未有效筛选的表现。</p>
+  </div>
+</div>
+
+<div class="sec" id="team" data-nav="团队提升">
+  <div class="sec-h"><div class="sec-ico">🧑‍🤝‍🧑</div><h2 class="sec-t">团队整体能力与边界治理</h2><span class="badge">人均产能与合规复核</span></div>
+  <div class="decision-card dc-action"><div class="dc-title">管理判断｜坐席人均高意向识别仅1.0人，中意向识别5.9人，结构失衡</div><div class="dc-body">71名坐席，人均有效沟通34.5通/人，人均识别正向推进客户7.0人/坐席，占有效沟通20.2%；但人均高意向仅1.0人，人均中意向5.9人。团队目前能识别中意向，但缺乏把中意向升级为高意向的锁单能力。</div></div>
+  <table>
+    <thead><tr><th>核心指标</th><th>数值</th><th>口径</th><th>管理解读</th></tr></thead>
+    <tbody>
+      <tr><td>订购号码数</td><td>71人</td><td>坐席人数</td><td>坐席规模与人均产能计算基础</td></tr>
+      <tr><td>人均总通话</td><td>67.3通/人</td><td>总量/坐席</td><td>总拨打量充足，但需看有效承接</td></tr>
+      <tr><td>人均应答</td><td>40.0通/人</td><td>应答/坐席</td><td>接通即沟通机会</td></tr>
+      <tr><td>人均有效沟通(>10s)</td><td>34.5通/人</td><td>有效通话/坐席</td><td>占人均应答86.2%</td></tr>
+      <tr><td>人均触达去重客户</td><td>34.1人/坐席</td><td>去重客户/坐席</td><td>线索利用密度</td></tr>
+      <tr><td>人均识别正向推进客户</td><td>7.0人/坐席</td><td>中高意向/坐席</td><td>占有效沟通20.2%</td></tr>
+      <tr><td>人均识别高意向客户</td><td>1.0人/坐席</td><td>高意向/坐席</td><td>高意向规模缺口明显</td></tr>
+      <tr><td>人均识别中意向客户</td><td>5.9人/坐席</td><td>中意向/坐席</td><td>培育池需私域化承接</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="card"><div class="ct"><span class="tag tag-d">高优先复核｜开场身份/留资来源表述模糊</span></div><div class="quote" data-record-no="26110416461745410001078900016d93"><strong>【模糊留资实录】</strong><br>“【坐席】：我们是集团总部的呀。<br>【市民】：你们内部都这个信息都是通的，是吧？” —— 未说明具体来源，降低信任｜记录ID：26110416461745410001078900016d93</div><p>统计355通占业务通话19.1%，其中高意向率4.5%，低于整体综合正推率。</p></div>
+    <div class="card"><div class="ct"><span class="tag tag-d">高优先复核｜客户明确拒绝后仍继续追问</span></div><div class="quote" data-record-no="26110416461745410001078900016d93"><strong>【拒绝后追问实录】</strong><br>“【市民】：我加了好多的不方便哈。<br>【坐席】：加了好多，你你不是看过我们集团车吗？” —— 客户拒绝加微信后仍试图追问，未留余地｜记录ID：26110416461745410001078900016d93</div><p>统计37通，占比2.0%，需质检重点拦截。</p></div>
+    <div class="card"><div class="ct"><span class="tag tag-d">高优先复核｜口头意向未锁具体日期与时段</span></div><div class="quote" data-record-no="2611051535255872000103470003068d"><strong>【未锁时段实录】</strong><br>“【市民】：有有时间我会联系联系那个业务员。<br>【坐席】：加过我们业务员微信是吧？” —— 客户未给时间，坐席未追问，仅确认微信｜记录ID：2611051535255872000103470003068d</div><p>统计452通，占业务通话24.3%，属于最大流程缺口。</p></div>
+    <div class="card"><div class="ct"><span class="tag tag-w">待审查｜以内部试驾任务/考核为由催客</span></div><div class="quote" data-record-no="2611081355052553000104940007969b"><strong>【催客实录】</strong><br>“【坐席】：昨天跟你老公约好的，说今天过来哦，你刚好今天回来了，要么就带小孩过来看看晕不晕车。” —— 未见考核证据，但反复催客增加压迫感｜记录ID：2611081355052553000104940007969b</div><p>统计7通，样本极小，作探索性信号。</p></div>
+    <div class="card"><div class="ct"><span class="tag tag-w">待审查｜无效寒暄/单字应答/表达碎片化</span></div><div class="quote" data-record-no="261102165025831700010464005d1fa0"><strong>【碎片化实录】</strong><br>“【坐席】：我这边是全4s店的那车子这块信息怎么考虑呀？<br>【市民】：什么东西？” —— 开篇即表述混乱，客户未建立认知｜记录ID：261102165025831700010464005d1fa0</div><p>统计78通，占业务通话4.2%，多出现在低意向层。</p></div>
+    <div class="card"><div class="ct"><span class="tag tag-w">待审查｜员工违规用语</span></div><div class="quote" data-record-no="26110615080609600001077400644bf6"><strong>【生硬拒绝实录】</strong><br>“【坐席】：你要想一万大几就不用考虑了，一万以内或者万把块钱，你再给我们打电话，好吧。” —— 语气生硬不耐烦，切断复购/大客户可能｜记录ID：26110615080609600001077400644bf6</div><p>统计7通，其中辱骂6通，样本不足但仍需个案追责。</p></div>
+  </div>
+</div>
+
+<div class="sec" id="explore" data-nav="开放探索">
+  <div class="sec-h"><div class="sec-ico">🔬</div><h2 class="sec-t">开放式探索：家庭决策网络与留资信任损耗</h2><span class="badge">待验证假设与小样本信号</span></div>
+  <div class="decision-card dc-hypothesis"><div class="dc-title">探索性信号1：家庭共同决策可显著影响锁店效率</div><div class="dc-body">中意向样本2中客户提到“小孩喜欢油车”“我觉得也是看价格”，低意向样本2中坐席反复强调“你老公昨天说今天来”，说明家庭决策角色未纳入标准跟进SOP。数据源中“已婚”标签62通，其中综合正推率65.0%、高意向率18.3%，但样本量有限，仅作探索性参考。建议后续对每通中高意向通话记录“主要决策人/家庭角色/孩子购车偏好”字段。</div></div>
+  <div class="decision-card dc-hypothesis"><div class="dc-title">探索性信号2：开场前10秒留资来源被否认导致信任损耗</div><div class="dc-body">“你怎么知道我电话的？”在案例26110416461745410001078900016d93中直接出现，且客户拒绝加微信。留资来源表述模糊统计355通，占业务通话19.1%，说明近五分之一有效通话面临开场信任风险。建议把“留资来源透明化”作为开场SOP，如“您此前在小鹏试驾登记/抖音点击/双11活动留过信息”。</div></div>
+  <div class="grid2">
+    <div class="card"><div class="ct">家庭共同决策信号实录</div>
+    <div class="quote" data-record-no="2611081355052553000104940007969b"><strong>【家庭决策实录】</strong><br>“【市民】：我老公上洗手间去了，你说。<br>【坐席】：昨天跟你老公约好的，说今天过来哦，然后昨天你刚好带团去了哈。” —— 夫妻双方信息不对称，坐席被夹在中间，锁店效率低｜记录ID：2611081355052553000104940007969b</div>
+    <div class="quote" data-record-no="261108141240141600010247006738c6"><strong>【孩子偏好介入实录】</strong><br>“【市民】：其实我也不想买油车，但是小孩喜欢油车。<br>【坐席】：现在红旗车卖的很好的。” —— 坐席未抓住孩子偏好与油车/插混替代策略｜记录ID：261108141240141600010247006738c6</div></div>
+    <div class="card"><div class="ct">留资来源信任损耗实录</div>
+    <div class="quote" data-record-no="26110416461745410001078900016d93"><strong>【来源否认实录】</strong><br>“【市民】：你怎么知道我电话的？<br>【坐席】：你你不是看过我们集团车吗？<br>【市民】：你们内部都这这个信息都是通的，是吧？” —— 客户戒备导致加微失败｜记录ID：26110416461745410001078900016d93</div>
+    <div class="quote" data-record-no="261102165025831700010464005d1fa0"><strong>【身份错乱实录】</strong><br>“【坐席】：我这边是全4s店的那车子这块信息怎么考虑呀？<br>【市民】：什么东西？” —— 品牌名口误进一步加剧不信任｜记录ID：261102165025831700010464005d1fa0</div></div>
+  </div>
+</div>
+
+<div class="sec" id="action" data-nav="行动建议">
+  <div class="sec-h"><div class="sec-ico">✅</div><h2 class="sec-t">行动建议与阶段目标</h2><span class="badge">P0/P1/P2五维落地卡</span></div>
+  <div class="ins"><strong>执行主线：</strong>先用“双时段精确预约+微信凭证”锁死高意向73人，再用“有明确诉求池323通”为边界把中意向422人导入私域加微培育；同步治理开场信任损耗，防止新线索在10秒内流失。</div>
+  <div class="card"><div class="ct"><span class="tag tag-d">P0</span> 双时段精确预约与高意向锁单SOP</div><div class="act-fields"><div class="act-field"><strong>动作</strong>高意向8-10分客户必须在首通结束前完成“上午/下午+具体小时”双时段确认，并发送微信定位+配置表。拒绝后不纠缠，立即转中意向培育。</div><div class="act-field"><strong>为什么现在做</strong>高意向客户仅73人，加微渗透率仅17.8%，未加微待承接60人占82.2%；到店时间追问493通综合正推率50.3%，锁定动作可显著减少流失。</div><div class="act-field"><strong>负责人</strong>销售主管/内训师</div><div class="act-field"><strong>复盘指标</strong>7日：高意向加微渗透率升至40%；14日：高意向未加微60人消减至30人；30日：高意向到店预约命中率≥60%。</div><div class="act-field"><strong>证据</strong>高意向样本26110611574191640001022600640808已展示合同锁单动作；到店时段标签数据显示12:00-14:00高意向率13.0%为峰值。</div></div></div>
+  <div class="card"><div class="ct"><span class="tag tag-d">P0</span> 明确需求池与中意向培育池分层分发</div><div class="act-fields"><div class="act-field"><strong>动作</strong>按“有明确业务诉求323通”建A池优先拨打；中意向422人若无明确诉求则转入微信私域培育，每周至少2次内容触达+1次时段回访。</div><div class="act-field"><strong>为什么现在做</strong>有明确业务诉求池综合正推率65.9%，无明确诉求泛外呼池仅25.1%，混池拨打直接拉低转化。</div><div class="act-field"><strong>负责人</strong>运营负责人/CRM专员</div><div class="act-field"><strong>复盘指标</strong>7日：A池拨打量占比升至50%；14日：中意向加微渗透率由27.7%升至45%；30日：中高意向综合正推率由20.5%升至25%以上。</div><div class="act-field"><strong>证据</strong>用户流失风险=低流失风险298通综合正推率70.8%，高流失风险777通仅12.2%，区分度58.6pp。</div></div></div>
+  <div class="card"><div class="ct"><span class="tag tag-d">P0</span> 拒联/留资来源/话术红线治理</div><div class="act-fields"><div class="act-field"><strong>动作</strong>开场必须说明“某平台/活动留资”透明来源；客户拒绝加微后只留一句话后撤，禁止追问；质检对37通拒绝后继续追问和7通违规用语当日追责。</div><div class="act-field"><strong>为什么现在做</strong>留资来源表述模糊355通占业务通话19.1%，开场信任损耗直接导致加微失败；拒绝后追问和违规用语加剧客诉风险。</div><div class="act-field"><strong>负责人</strong>质检主管/合规负责人</div><div class="act-field"><strong>复盘指标</strong>7日：留资来源表述模糊通话环比下降30%；14日：拒绝后继续追问37通归零；30日：违规用语0通。</div><div class="act-field"><strong>证据</strong>26110416461745410001078900016d93中“你怎么知道我电话的？”及坐席继续追问；26110615080609600001077400644bf6中生硬拒绝。</div></div></div>
+  <div class="card"><div class="ct"><span class="tag tag-i">P1</span> 预约—微信提醒—到店核销闭环</div><div class="act-fields"><div class="act-field"><strong>动作</strong>每笔预约后2小时微信发定位+车型配置+补贴政策；到店前1天再发提醒；到店核销后2小时内跟进试驾感受。</div><div class="act-field"><strong>为什么现在做</strong>微信承接通话249通综合正推率68.7%，是最高转化动作；但当前微信承接覆盖率仅13.4%，闭环缺失使预约大量飘散。</div><div class="act-field"><strong>负责人</strong>销售顾问/DCC主管</div><div class="act-field"><strong>复盘指标</strong>7日：微信承接覆盖率由13.4%升至30%；14日：预约到店核销率≥50%；30日：微信承接综合正推率稳定65%以上。</div><div class="act-field"><strong>证据</strong>是否同意添加微信=是122通综合正推率77.9%，员工是否加微信=是218通综合正推率68.8%。</div></div></div>
+  <div class="card"><div class="ct"><span class="tag tag-i">P1</span> 按异议障碍配置差异化话术</div><div class="act-fields"><div class="act-field"><strong>动作</strong>价格/预算顾虑343通高意向率9.9%，优先配备“置换补贴+金融方案+到店申请价”话术；竞品比价501通则配备“品牌权益+试驾对比+统一报价透明”话术；已购/暂无换车计划321通降级为非销售触达。</div><div class="act-field"><strong>为什么现在做</strong>价格/预算顾虑类异议综合正推率51.3%，高意向率9.9%，是异议中最高质场景；而已购类仅14.3%综合正推率，无需重度跟进。</div><div class="act-field"><strong>负责人</strong>内训师/话术设计组</div><div class="act-field"><strong>复盘指标</strong>7日：价格异议类综合正推率提升5pp；14日：竞品比价类微信承接率提升10pp；30日：已购类通话时长占比下降。</div><div class="act-field"><strong>证据</strong>异议统计表：价格/预算343通高意向率9.9%；竞品501通中意向率34.9%，综合正推率39.9%。</div></div></div>
+  <div class="card"><div class="ct"><span class="tag tag-i">P2</span> 家庭共同决策与老客置换流程</div><div class="act-fields"><div class="act-field"><strong>动作</strong>对中高意向客户增加“这车平时谁开？家人有无油车/电车偏好？是否涉及旧车置换？”三问，记录家庭决策角色；老客置换线索转解释流程而非直接拒绝。</div><div class="act-field"><strong>为什么现在做</strong>“已婚”标签62通综合正推率65.0%，“有子女”40通综合正推率68.4%，虽然样本有限，但家庭决策信号在高意向中反复出现；老客置换原价预期是红旗客户高频诉求。</div><div class="act-field"><strong>负责人</strong>客户运营/置换专员</div><div class="act-field"><strong>复盘指标</strong>7日：家庭决策字段补全率≥80%；14日：家庭共同决策线索到店率提升5pp；30日：老客置换转介线索≥30条。</div><div class="act-field"><strong>证据</strong>2611081355052553000104940007969b中老公已约但妻子未同步；26110314485545100001050300a0cadf中客户期望原价置换。</div></div></div>
+</div>
+
+<div class="sec" id="method" data-nav="口径说明">
+  <div class="sec-h"><div class="sec-ico">📐</div><h2 class="sec-t">指标口径与阅读边界</h2><span class="badge">计算规则与辅助参考声明</span></div>
+  <table>
+    <thead><tr><th>指标</th><th>定义/计算口径</th><th>判定规则</th></tr></thead>
+    <tbody>
+      <tr><td>沟通总量</td><td>全量呼叫记录 call_record 总通话量</td><td>4,776通</td></tr>
+      <tr><td>沟通时长</td><td>应答通话累计时长</td><td>44h57m19s，共161,839秒</td></tr>
+      <tr><td>去重线索数</td><td>按呼出/呼入去重后客户人数</td><td>2,420人</td></tr>
+      <tr><td>有效沟通</td><td>应答通话中通话时长>10s的通话数</td><td>2,447通，占应答86.2%</td></tr>
+      <tr><td>综合正向推进率</td><td>中高意向(4-10分)合计 / 去重线索数 or 有效沟通</td><td>495/2,420=20.5% 或 495/2,447=20.2%</td></tr>
+      <tr><td>高意向A级线索率[8-10分]</td><td>高意向客户数 / 去重线索数</td><td>73/2,420=3.0%</td></tr>
+      <tr><td>中意向B级线索率[4-7分]</td><td>中意向客户数 / 去重线索数</td><td>422/2,420=17.4%</td></tr>
+      <tr><td>微信承接</td><td>全业务池去重客户同意添加微信数</td><td>177人；中高意向合计130人占73.4%</td></tr>
+      <tr><td>转化目标动作命中</td><td>到店/预约时间、试驾邀约、微信/定位发送动作被关键词规则命中</td><td>到店时间追问493通；试驾774通；微信承接249通</td></tr>
+      <tr><td>D级内部/无效或未评定线索率</td><td>D级731人 / 去重线索数</td><td>30.2%</td></tr>
+      <tr><td>销售业务通话口径</td><td>已过滤内部通话/无效通话（小于10s）后的业务通话量</td><td>1,857通，占应答65.4%</td></tr>
+    </tbody>
+  </table>
+  <div class="ins"><strong>阅读边界声明：</strong>异议/话术/合规归类基于标签文本关键词规则统计，仅作辅助参考；样本低于30通的维度（如是否同意添加微信=否27通、员工违规用语7通、客户情绪消极1通、用户年龄5通等）均为探索性信号，结论仅作参考。正文中“转化”围绕到店/预约时间锁定、试驾体验邀约、微信承接与定位发送展开，不涉及其他行业转化场景。所有通话评分、转写与标签分析统一表述为「本系统AI意向评分」或「AI结构化标签」，未引入任何外部第三方语音/AI厂商。</div>
+</div>
+</div>
+
+<script>
+if(typeof Chart!=='undefined'){
+Chart.defaults.font.family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif";
+Chart.defaults.font.size=12;Chart.defaults.color='#64748B';
+}
+const C={p:'#4F46E5',pl:'#818CF8',s:'#10B981',d:'#EF4444',w:'#F59E0B',i:'#3B82F6',pu:'#8B5CF6',pk:'#EC4899',cy:'#06B6D4',g:'#6366F1'};
+const UNIFIED_PALETTE=['#4F46E5','#3B82F6','#10B981','#F59E0B','#8B5CF6','#06B6D4','#EC4899'];
+
+function normalizeChartColors(type,data){
+if(!data||!Array.isArray(data.datasets))return;
+const graySet=new Set(['#cbd5e1','#94a3b8','#e2e8f0','#64748b','rgb(203,213,225)']);
+data.datasets.forEach((ds,idx)=>{
+const lbl=(ds.label||'').toString();
+if(typeof ds.backgroundColor==='string'){
+const low=ds.backgroundColor.trim().toLowerCase();
+if(graySet.has(low)){
+if(lbl.includes('高意向'))ds.backgroundColor=C.s;
+else if(lbl.includes('中意向'))ds.backgroundColor=C.i;
+else if(lbl.includes('正推')||lbl.includes('正向'))ds.backgroundColor=C.p;
+else ds.backgroundColor=UNIFIED_PALETTE[idx%UNIFIED_PALETTE.length];
+}
+}else if(Array.isArray(ds.backgroundColor)){
+ds.backgroundColor=ds.backgroundColor.map((c,i)=>{
+const low=(c||'').toString().trim().toLowerCase();
+return graySet.has(low)?UNIFIED_PALETTE[i%UNIFIED_PALETTE.length]:c;
+});
+}
+});
+}
+
+function attachChartSwitcher(ctx,chart){
+const card=ctx.closest('.card');
+if(!card)return;
+const ct=card.querySelector('.ct');
+if(!ct||ct.querySelector('.chart-opts'))return;
+const dsList=chart.data&&chart.data.datasets?chart.data.datasets:[];
+if(dsList.length<2)return;
+
+const wrap=document.createElement('div');
+wrap.className='chart-opts';
+
+const hasHigh=dsList.some(d=>(d.label||'').includes('高意向'));
+const hasMed=dsList.some(d=>(d.label||'').includes('中意向'));
+
+const modes=[{label:'全部视图',filter:()=>true}];
+if(hasHigh&&hasMed){
+modes.push({label:'高 vs 中意向',filter:(d)=>((d.label||'').includes('高意向')||(d.label||'').includes('中意向'))});
+}
+dsList.forEach((d,idx)=>{
+let shortLbl=(d.label||('序列'+(idx+1))).replace(/\(%\)/g,'').replace(/\[.*?\]/g,'').trim();
+if(shortLbl.length>8)shortLbl=shortLbl.slice(0,8);
+modes.push({label:shortLbl,filter:(_,i)=>i===idx});
+});
+
+modes.forEach((m,mIdx)=>{
+const btn=document.createElement('button');
+btn.type='button';
+btn.className='chart-opt-btn'+(mIdx===0?' active':'');
+btn.textContent=m.label;
+btn.onclick=function(){
+wrap.querySelectorAll('.chart-opt-btn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+dsList.forEach((d,i)=>{
+const vis=m.filter(d,i);
+chart.setDatasetVisibility(i,vis);
+});
+chart.update();
+};
+wrap.appendChild(btn);
+});
+ct.appendChild(wrap);
+}
+
+function makeChart(id,type,data,opts={}){
+try{
+const ctx=document.getElementById(id);
+if(!ctx||typeof Chart==='undefined'){
+console.warn('Canvas not found or Chart.js unavailable:',id);
+return null;
+}
+const existing=Chart.getChart?Chart.getChart(ctx):null;
+if(existing)existing.destroy();
+normalizeChartColors(type,data);
+// 兼容两类传参：直接传 options 字典，或包裹了 {options: {...}}
+let chartOptions=(opts&&opts.options)?opts.options:(opts||{});
+chartOptions=Object.assign({responsive:true,maintainAspectRatio:false},chartOptions);
+const chart=new Chart(ctx,{type,data,options:chartOptions});
+attachChartSwitcher(ctx,chart);
+return chart;
+}catch(e){console.warn('makeChart error:',id,e);return null;}
+}
+</script>
+
+<!-- 独立图表执行上下文，即使单个图表异常也不阻塞后续脚本 -->
+<script>
+try {
+makeChart("leadPieChart", "doughnut", {
+  labels: ["高潜 A级 (8-10分)", "重点培育 B级 (4-7分)", "低优先 C级 (0-3分)", "不可用/存疑 D级"],
+  datasets: [{ data: [73, 422, 1194, 731], backgroundColor: [C.s, C.i, C.w, C.d], borderWidth: 2, borderColor: '#fff' }]
+}, { cutout: '58%', plugins: { legend: { position: 'right' } } });
+} catch(e) { console.warn('chart render error', e); }
+try {
+makeChart("poolCompareChart", "bar", {
+  labels: [["有明确业务诉求客群", "(n=323 · 占17.4%)"], ["无明确诉求泛外呼客群", "(n=1,534 · 占82.6%)"]],
+  datasets: [{ label: "高意向率(%) [8-10分]", data: [13.3, 4.0], backgroundColor: C.s, borderRadius: 6 }, { label: "中意向率(%) [4-7分]", data: [52.6, 21.1], backgroundColor: C.i, borderRadius: 6 }, { label: "综合正向推进率(%)", data: [65.9, 25.1], backgroundColor: C.p, borderRadius: 6 }]
+}, { plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: '占比 / 推进率 (%)' }, grid: { color: '#F1F5F9' } }, x: { grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0 } } } });
+} catch(e) { console.warn('chart render error', e); }
+try {
+makeChart("objectionChart", "bar", {
+  labels: ["跨品牌/竞品车型比价观望(n=501)", "价格/优惠幅度/预算顾虑(n=343)", "已购车辆/暂无换车计划(n=321)", "时间忙/人在外地/暂不方便(n=251)", "否认留资来源/打错/抗拒推销(n=78)"],
+  datasets: [{ label: "提及占比(%)", data: [27.0, 18.5, 17.3, 13.5, 4.2], backgroundColor: C.w, borderRadius: 6 }, { label: "高意向率(%) [8-10分]", data: [5.0, 9.9, 2.5, 5.6, 1.3], backgroundColor: C.s, borderRadius: 6 }, { label: "中意向率(%) [4-7分]", data: [34.9, 41.4, 11.8, 37.8, 16.7], backgroundColor: C.i, borderRadius: 6 }, { label: "综合正向推进率(%)", data: [39.9, 51.3, 14.3, 43.4, 17.9], backgroundColor: C.p, borderRadius: 6 }]
+}, { plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: '占比 / 推进率 (%)' }, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } } });
+} catch(e) { console.warn('chart render error', e); }
+try {
+makeChart("tagMatrixChart", "bar", {
+  labels: [["#1 区分度58.6个百分点", "用户流失风险=低流失风险(n=298)"], ["#1 区分度58.6个百分点", "用户流失风险=高流失风险(n=777)"], ["#2 区分度48.2个百分点", "是否同意添加微信=是(n=122)"], ["#2 区分度48.2个百分点", "是否同意添加微信=否(n=27)"], ["#3 区分度43.1个百分点", "员工是否加微信=是(n=218)"], ["#3 区分度43.1个百分点", "员工是否加微信=否(n=1340)"], ["#4 区分度22.0个百分点", "用户车产状况=无车(n=35)"], ["#4 区分度22.0个百分点", "用户车产状况=有车(n=458)"]],
+  datasets: [{ label: "高意向率(%) [8-10分]", data: [16.4, 2.4, 2.5, 3.7, 5.5, 5.9, 11.4, 5.2], backgroundColor: C.s, borderRadius: 6 }, { label: "中意向率(%) [4-7分]", data: [54.4, 9.8, 75.4, 25.9, 63.3, 19.9, 45.7, 29.9], backgroundColor: C.i, borderRadius: 6 }, { label: "综合正向推进率(%)", data: [70.8, 12.2, 77.9, 29.6, 68.8, 25.7, 57.1, 35.2], backgroundColor: C.p, borderRadius: 6 }]
+}, { plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: '占比 / 推进率 (%)' }, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } } });
+} catch(e) { console.warn('chart render error', e); }
+try {
+makeChart("actionChart", "bar", {
+  labels: ["到店时间追问与档期邀约(n=493)", "免费试驾体验/看车邀约(n=774)", "微信添加/发定位承接动作(n=249)", "购车补贴/限时促销活动播报(n=474)", "旧车置换/金融分期方案切入(n=337)"],
+  datasets: [{ label: "高意向率(%) [8-10分]", data: [7.1, 7.0, 5.2, 7.2, 6.5], backgroundColor: C.s, borderRadius: 6 }, { label: "中意向率(%) [4-7分]", data: [43.2, 38.4, 63.5, 38.8, 38.3], backgroundColor: C.i, borderRadius: 6 }, { label: "综合正向推进率(%)", data: [50.3, 45.3, 68.7, 46.0, 44.8], backgroundColor: C.p, borderRadius: 6 }]
+}, { plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: '占比 / 推进率 (%)' }, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } } });
+} catch(e) { console.warn('chart render error', e); }
+try {
+makeChart("emotionChart", "bar", {
+  labels: ["员工情绪:中性情绪(n=843)", "员工情绪:积极情绪(n=712)", "客户情绪:平静(n=1475)", "客户情绪:不满意(n=34)", "客户情绪:好奇(n=5)", "客户情绪:焦虑(n=5)"],
+  datasets: [{ label: "高意向率(%) [8-10分]", data: [4.5, 7.4, 6.0, 2.9, 0.0, 20.0], backgroundColor: C.s, borderRadius: 6 }, { label: "中意向率(%) [4-7分]", data: [13.0, 41.3, 26.6, 14.7, 20.0, 20.0], backgroundColor: C.i, borderRadius: 6 }, { label: "综合正向推进率(%)", data: [17.6, 48.7, 32.6, 17.6, 20.0, 40.0], backgroundColor: C.p, borderRadius: 6 }]
+}, { plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: '占比 / 推进率 (%)' }, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } } });
+} catch(e) { console.warn('chart render error', e); }
+try {
+makeChart("durationChart", "bar", {
+  labels: ["30秒以下(n=889)", "30-60秒(n=406)", "60-120秒(n=309)", "120秒以上(n=253)"],
+  datasets: [{ label: "高意向率(%) [8-10分]", data: [3.1, 4.7, 6.8, 14.6], backgroundColor: C.s, borderRadius: 6 }, { label: "中意向率(%) [4-7分]", data: [9.6, 25.4, 47.6, 62.5], backgroundColor: C.i, borderRadius: 6 }, { label: "综合正向推进率(%)", data: [12.7, 30.0, 54.4, 77.1], backgroundColor: C.p, borderRadius: 6 }]
+}, { plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: '占比 / 推进率 (%)' }, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } } });
+} catch(e) { console.warn('chart render error', e); }
+</script>
+
+<!-- 智能兜底渲染器：若任何 canvas 未能渲染，仅从同章节表格中的真实数据提取渲染；找不到表格数据则隐藏该画布，绝不使用任何内置/虚构数据 -->
+<script>
+(function ensureAllCanvasesRendered(){
+if(typeof Chart==='undefined')return;
+const parseNum=s=>{if(!s)return 0;const m=s.replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):0;};
+document.querySelectorAll('canvas[id]').forEach(cv=>{
+  if(Chart.getChart(cv))return;
+  const id=cv.id;
+  const card=cv.closest('.card');
+  const titleTxt=card&&card.querySelector('.ct')?card.querySelector('.ct').textContent:'';
+  const grid=cv.closest('.grid2');
+  const sec=cv.closest('.sec');
+  let tbl=grid?grid.querySelector('table'):null;
+  if(!tbl&&card&&card.nextElementSibling&&card.nextElementSibling.querySelector)tbl=card.nextElementSibling.querySelector('table');
+  if(!tbl&&sec)tbl=sec.querySelector('table');
+  const hideCv=()=>{const w=cv.closest('.chrt');if(w)w.style.display='none';};
+  if(!tbl){hideCv();return;}
+  const ths=[...tbl.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+  const trs=[...tbl.querySelectorAll('tbody tr')];
+  if(trs.length===0){hideCv();return;}
+  const isPie=/pie|doughnut|ring/i.test(id)||/环形|四层|分层结构/.test(titleTxt);
+  if(isPie){
+    const labels=[],vals=[];
+    trs.forEach(tr=>{
+      const tds=[...tr.querySelectorAll('td')].map(td=>td.textContent.trim());
+      if(tds.length>=2){
+        const lbl=tds.length>=3&&/分/.test(tds[1])?`${tds[0]} (${tds[1]})`:tds[0];
+        const numCol=tds.find((t,idx)=>idx>0&&/^\d[\d,]*(\s*人|\s*通)?$/.test(t))||tds[2]||tds[1];
+        labels.push(lbl);
+        vals.push(parseNum(numCol));
+      }
+    });
+    if(labels.length>0){
+      makeChart(id,'doughnut',{
+        labels,
+        datasets:[{data:vals,backgroundColor:[C.s,C.i,C.w,C.d,C.p],borderWidth:2,borderColor:'#fff'}]
+      },{cutout:'58%',plugins:{legend:{position:'right'}}});
+    }
+    return;
+  }
+  const highIdx=ths.findIndex(h=>h.includes('高意向'));
+  const medIdx=ths.findIndex(h=>h.includes('中意向'));
+  const posIdx=ths.findIndex(h=>h.includes('正推')||h.includes('推进')||h.includes('综合'));
+  const cntIdx=ths.findIndex(h=>h.includes('通话数')||h.includes('人数')||h.includes('规模'));
+  const valStartIdx=Math.min(...[highIdx,medIdx,posIdx,cntIdx].filter(i=>i>0));
+  const labels=[],highData=[],medData=[],posData=[];
+  trs.slice(0,8).forEach(tr=>{
+    const tds=[...tr.querySelectorAll('td')].map(td=>td.textContent.trim());
+    if(tds.length<2)return;
+    let lbl=(valStartIdx>=2)?`${tds[0]}·${tds[1]}`:tds[0];
+    if(cntIdx>0&&tds[cntIdx]){
+      const nVal=parseNum(tds[cntIdx]);
+      if(nVal>0&&!lbl.includes('n='))lbl+=`(n=${nVal})`;
+    }
+    labels.push(lbl);
+    if(highIdx>=0&&tds[highIdx]!==undefined){
+      const txt=tds[highIdx];
+      const pctMatch=txt.match(/(\d+(?:\.\d+)?)\s*%/);
+      highData.push(pctMatch?parseFloat(pctMatch[1]):parseNum(txt));
+    }
+    if(medIdx>=0&&tds[medIdx]!==undefined){
+      const txt=tds[medIdx];
+      const pctMatch=txt.match(/(\d+(?:\.\d+)?)\s*%/);
+      medData.push(pctMatch?parseFloat(pctMatch[1]):parseNum(txt));
+    }
+    if(posIdx>=0&&tds[posIdx]!==undefined){
+      const txt=tds[posIdx];
+      const pctMatch=txt.match(/(\d+(?:\.\d+)?)\s*%/);
+      posData.push(pctMatch?parseFloat(pctMatch[1]):parseNum(txt));
+    }
+  });
+  const datasets=[];
+  if(highData.length>0)datasets.push({label:'高意向率(%) [8-10分]',data:highData,backgroundColor:C.s,borderRadius:6});
+  if(medData.length>0)datasets.push({label:'中意向率(%) [4-7分]',data:medData,backgroundColor:C.i,borderRadius:6});
+  if(posData.length>0)datasets.push({label:'综合正向推进率(%)',data:posData,backgroundColor:C.p,borderRadius:6});
+  if(datasets.length>0&&labels.length>0){
+    makeChart(id,'bar',{labels,datasets},{
+      plugins:{legend:{position:'top'}},
+      scales:{y:{beginAtZero:true,title:{display:true,text:'推进率 (%)'},grid:{color:'#F1F5F9'}},x:{grid:{display:false}}}
+    });
+  }
+});
+})();
+</script>
+
+<!-- 独立交互与漏斗动效脚本 -->
+<script>
+function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+
+// 自动构建吸顶导航栏
+(function(){
+const navIn=document.getElementById('reportNavIn');
+const secs=[...document.querySelectorAll('.main .sec')];
+secs.forEach((s,idx)=>{if(!s.id)s.id='sec_'+(idx+1);});
+if(navIn&&navIn.children.length===0&&secs.length>0){
+secs.forEach((s,idx)=>{
+const navTitle=s.getAttribute('data-nav')||(s.querySelector('.sec-t')?s.querySelector('.sec-t').textContent.trim():('章节'+(idx+1)));
+const item=document.createElement('div');
+item.className='nv'+(idx===0?' a':'');
+item.setAttribute('onclick',"go('"+s.id+"')");
+item.textContent=navTitle;
+navIn.appendChild(item);
+});
+}
+const nvs=document.querySelectorAll('.nv');
+if(secs.length>0&&nvs.length>0&&typeof IntersectionObserver!=='undefined'){
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){nvs.forEach(n=>n.classList.remove('a'));const an=document.querySelector(`.nv[onclick="go('${e.target.id}')"]`);if(an&&navIn){an.classList.add('a');navIn.scrollTo({left:an.offsetLeft-navIn.offsetWidth/2+an.offsetWidth/2,behavior:'smooth'})}}})},{rootMargin:'-80px 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+}
+})();
+
+// 全链路流失漏斗真实比例缩放与色彩保护
+(function(){
+document.querySelectorAll('.funnel').forEach(funnel=>{
+const fns=[...funnel.querySelectorAll('.fn[data-pct]')];
+if(fns.length<1)return;
+const pcts=fns.map(f=>parseFloat(f.dataset.pct)||0);
+const maxP=Math.max(...pcts,100);
+fns.forEach(f=>{
+const p=parseFloat(f.dataset.pct)||0;
+const b=f.querySelector('.fn-b');
+if(b){
+const ratio=Math.max(p>0?3.5:0,Math.min(100,(p/maxP)*100));
+b.style.width=ratio.toFixed(1)+'%';
+const bgAttr=b.getAttribute('style')||'';
+if(bgAttr.includes('--success'))b.style.background='var(--s)';
+else if(bgAttr.includes('--primary'))b.style.background='var(--p)';
+else if(bgAttr.includes('--info'))b.style.background='var(--i)';
+else if(bgAttr.includes('--warning'))b.style.background='var(--w)';
+else if(bgAttr.includes('--danger'))b.style.background='var(--d)';
+}
+});
+});
+})();
+
+// 响应式条形图最小宽度保护
+(function(){
+var MIN_W=28;
+document.querySelectorAll('.card').forEach(function(card){
+var bars=[].slice.call(card.querySelectorAll('.bar-b'));
+if(bars.length<2)return;
+var pcts=bars.map(function(b){return parseFloat(b.style.width)||0});
+var maxP=Math.max.apply(null,pcts),minP=Math.min.apply(null,pcts);
+if(maxP===0||minP>=MIN_W)return;
+var range=maxP-minP||1;
+bars.forEach(function(b,i){b.style.width=(MIN_W+((pcts[i]-minP)/range)*(100-MIN_W))+'%'});
+});
+})();
+</script>
+<div style="max-width:1240px;margin:16px auto;padding:10px 16px;border-radius:8px;font-size:12px;color:#166534;background:#F0FDF4;border:1px solid #86EFAC">✓ 数据核验：已核验正文中 382 处带单位的数值与记录ID，均可在源数据中找到；图表与热词表由系统直接生成。</div>
+<footer style="text-align:center;padding:24px;color:#999;font-size:13px;border-top:1px solid #eee;margin-top:40px;">中国联通云犀平台AI助销系统 · 行业报告智能体出品</footer>
+</body>
+</html>
+

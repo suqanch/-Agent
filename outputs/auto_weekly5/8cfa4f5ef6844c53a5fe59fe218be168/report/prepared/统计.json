@@ -1,0 +1,66 @@
+{
+  "calls_total": 4144,
+  "answered_calls": 2472,
+  "longer_calls": 1149,
+  "duration_total_seconds": 141679,
+  "duration_total_raw": "39h21m19s",
+  "duration_average_seconds": 57.31,
+  "call_type": {
+    "呼入": 308,
+    "呼出": 2164
+  },
+  "duration_bands": {
+    "30秒以下": 1323,
+    "30-60秒": 545,
+    "60-120秒": 332,
+    "120秒以上": 272
+  },
+  "time_period": {
+    "08:00-10:00": 140,
+    "10:00-12:00": 549,
+    "12:00-14:00": 132,
+    "14:00-16:00": 916,
+    "16:00-18:00": 533,
+    "18:00-20:00": 135,
+    "20:00-08:00": 67
+  },
+  "customer_metrics": {
+    "customerCount": 2129,
+    "lowIntentCustomerCount": 1053,
+    "mediumIntentCustomerCount": 368,
+    "highIntentCustomerCount": 68,
+    "wechatConsentCustomerCount": 155,
+    "employeeCount": 2
+  },
+  "interface_over_ten_seconds": 2115,
+  "funnel": {
+    "labels": [
+      "总通话",
+      "应答通话",
+      "30–60秒、60–120秒、120秒以上合计"
+    ],
+    "counts": [
+      4144,
+      2472,
+      1149
+    ],
+    "overall_ratios": [
+      1.0,
+      0.5965250965250966,
+      0.27726833976833976
+    ],
+    "adjacent_conversion": [
+      0.5965250965250966,
+      0.46480582524271846
+    ],
+    "adjacent_loss": [
+      0.40347490347490345,
+      0.5351941747572815
+    ]
+  },
+  "limitations": [
+    "平均时长分母未明示；时长档端点按接口原名，恰好30秒的归档待确认。",
+    "客户意向不是通话正式评分，不能与SQL候选分组互相补数。"
+  ],
+  "source": "overview"
+}

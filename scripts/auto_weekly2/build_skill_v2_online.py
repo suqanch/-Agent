@@ -14,7 +14,8 @@ def main():
         p
         for p in SOURCE.rglob("*")
         if p.is_file()
-        and p.suffix in (".py", ".md", ".json", ".sql", ".html", ".css", ".js")
+        and p.suffix
+        in (".py", ".md", ".json", ".sql", ".html", ".css", ".js", ".txt")
         and "__pycache__" not in p.parts
         and "runs" not in p.relative_to(SOURCE).parts
     )

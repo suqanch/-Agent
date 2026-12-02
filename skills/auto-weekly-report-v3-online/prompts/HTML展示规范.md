@@ -1,33 +1,29 @@
-# HTML展示规范
+# HTML 展示规范
 
-模型输出Markdown章节与图表配置，不输出HTML/CSS/JavaScript。逐图变量和JSON严格遵守[图表数据与变量](../references/图表数据与变量.md)。render生成完整Markdown与单文件离线HTML。
+章节作者只负责 Markdown 和 `chart-data` 意图，不直接写 HTML、CSS 或 JavaScript。完整契约见 `references/markdown-contract.md`。
 
-## 参考与阅读顺序
+构建只使用当前 Skill 的 `scripts/workflow.py`。`build-chapter`、
+`build-report` 和 `validate-report` 是该 Python 入口的 action，不是
+`.sh` 文件。不得将任务中的正式命令改写为 `build-chapter.sh`、
+`build-report.sh` 或 `validate-report.sh`。
 
-- [周报样例2](../output-example/周报样例2.html)：紫色渐变页头、吸顶导航、KPI、环形图、横向条形与分组柱形、引用块。
-- [周报样例3](../output-example/周报样例3.html)：先经营判断后数字、分组比较、指标切换、漏斗信息行及轨道、行动建议层次。
-- 只参考形式，不复制数字、客户接通话漏斗、D级推算、提升目标、埋点、录音插件或任务标识。
+`workflow.py` 会内部使用同级 `baoyu-markdown-to-html` Skill 将 Markdown
+转为带样式 HTML，再完成图表解析、V3 页面封装和离线资产内联。
+不直接调用 `baoyu-markdown-to-html/scripts/main.ts` 生成正式章节或总报告，
+否则会绕过 V3 构建契约。
 
-每章先给核心判断，按三级标题完整论述。在相关小节独占一行写<!-- chart:图表ID -->，推荐“判断—图—解释与证据”。不以图表替代03/05完整分析、上下文、引用、反例和建议，不折叠隐藏整章正文。
+将 Skill 目录和报告目录分别解析为 `<skill-dir>` 和 `<run-dir>`。
+每章写入 `chapters/NN.md` 后必须立即执行：
 
-## 数据与配置
+```bash
+python "<skill-dir>/scripts/workflow.py" build-chapter --run-dir "<run-dir>" --chapter chapters/NN.md
+```
 
-先读本章prepared/chart_catalog/NN.json，再用chart-data定点读取数据。用chart-config创建charts/NN.json，模型只选择图、改标题注释和位置。03/05每个专题保存chart_candidates，不从限量ASR造总体排行。06用正文卡片和行动表，不新增数值图。默认图与候选见逐图契约。
+只有当 `html/chapters/NN.html` 生成成功，且结论、表格、图表数据可相互核对时，该章才完成。修复某章时只重新构建该章，不重跑其他章节。
 
-模型不抄写数值数组、不修改分母公式。图形、分类、字段绑定由程序模板决定；图例和分类用SQL原值。仅允许指定插图标记，其他原始HTML继续转义。不使用复杂嵌套、合并单元格或依赖插件的Markdown。
+六章通过后依次执行：
 
-## 图形与布局
-
-Chart.js4.4.1、初始化脚本、CSS和数据全部内联，报告不访问外部资源。Python仍只用标准库。支持横向条形、纵向柱形、分组柱形、环形、原生HTML漏斗。
-
-高意向绿#10B981、中意向蓝#3B82F6、正向意向紫#4F46E5、低意向计数橙#F59E0B；三项意向比例并列，不堆叠。数量与比例通过按钮切换，分类顺序保持；数量轴从0，比例轴0—100%。每图同源核对表包含数值、分子分母，悬停显示完整分类及精确值。
-
-常规图高约300px，横向图随类别数增高，每12类分页，核对表保留全量。分组图超过6类或名称超过12字符时横向。环形中空58%，图例含数量和占比。漏斗按真实比例绘轨道，不抬高最小宽度，文字在轨道外，客户意向独立展示。
-
-内容最大宽1320px，浅灰背景、白色卡片、12px圆角和紫色渐变页头。总览桌面双列，860px以下单列。600/390px检查按钮换行、长标签、表格与底部环形图例。引用为浅灰底橙色左边框，正文完整保留。P0/P1/P2只取作者明确建议，不由程序猜测风险分类。
-
-按钮支持键盘与焦点状态，图表有可访问名称及核对表，遵循减少动画偏好。打印保留图与数据表。
-
-## 验收和缺口
-
-断网打开最终HTML检查无资源请求、无脚本错误、切换分页可用。比较1440/860/600/390px及两个样例。缺失不是零、零分母不计算；字段绑定、配置过期或插入标记错误在位置附近显示，并写chart_diagnostics.json及manifest.chart_status。原report_status仍表示缺章，不加写作评分、拒绝或重写循环。离线验证不代表真实数据库或经营结论已核验。
+```bash
+python "<skill-dir>/scripts/workflow.py" build-report --run-dir "<run-dir>"
+python "<skill-dir>/scripts/workflow.py" validate-report --run-dir "<run-dir>"
+```

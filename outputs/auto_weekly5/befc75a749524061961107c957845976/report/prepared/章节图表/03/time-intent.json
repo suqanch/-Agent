@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "chapter": "03",
+  "data_revision": "2ac641ed4a3f8e0314395bfecb56fafd6f5432988f2a2eaf4b82597feecbd895",
+  "status": "available",
+  "insert_after": "## 核心用户洞察",
+  "chart_spec": {
+    "id": "chapter03_time_intent",
+    "purpose": "观察不同时段的客户意向率差异",
+    "type": "line",
+    "dataset_id": "time_intent",
+    "category": "range_name",
+    "category_label": "通话时段",
+    "series": [
+      {
+        "field": "high_intent_rate",
+        "label": "高意向率"
+      },
+      {
+        "field": "medium_intent_rate",
+        "label": "中意向率"
+      },
+      {
+        "field": "positive_rate",
+        "label": "综合正推率"
+      }
+    ]
+  },
+  "dataset": {
+    "source_queries": [
+      "3_5_1"
+    ],
+    "category_field": "range_name",
+    "entity": "call",
+    "rows": [
+      {
+        "range_name": "08:00-10:00",
+        "call_count": 63,
+        "high_intent_call_count": 3,
+        "high_intent_rate": 0.047619047619047616,
+        "medium_intent_call_count": 22,
+        "medium_intent_rate": 0.3492063492063492,
+        "positive_call_count": 25,
+        "positive_rate": 0.3968253968253968,
+        "source": {
+          "query_id": "3_5_1",
+          "row_index": 0
+        }
+      },
+      {
+        "range_name": "10:00-12:00",
+        "call_count": 336,
+        "high_intent_call_count": 19,
+        "high_intent_rate": 0.05654761904761905,
+        "medium_intent_call_count": 109,
+        "medium_intent_rate": 0.3244047619047619,
+        "positive_call_count": 128,
+        "positive_rate": 0.38095238095238093,
+        "source": {
+          "query_id": "3_5_1",
+          "row_index": 1
+        }
+      },
+      {
+        "range_name": "12:00-14:00",
+        "call_count": 79,
+        "high_intent_call_count": 12,
+        "high_intent_rate": 0.1518987341772152,
+        "medium_intent_call_count": 24,
+        "medium_intent_rate": 0.3037974683544304,
+        "positive_call_count": 36,
+        "positive_rate": 0.45569620253164556,
+        "source": {
+          "query_id": "3_5_1",
+          "row_index": 2
+        }
+      },
+      {
+        "range_name": "14:00-16:00",
+        "call_count": 565,
+        "high_intent_call_count": 35,
+        "high_intent_rate": 0.061946902654867256,
+        "medium_intent_call_count": 137,
+        "medium_intent_rate": 0.2424778761061947,
+        "positive_call_count": 172,
+        "positive_rate": 0.30442477876106194,
+        "source": {
+          "query_id": "3_5_1",
+          "row_index": 3
+        }
+      },
+      {
+        "range_name": "16:00-18:00",
+        "call_count": 346,
+        "high_intent_call_count": 18,
+        "high_intent_rate": 0.05202312138728324,
+        "medium_intent_call_count": 92,
+        "medium_intent_rate": 0.2658959537572254,
+        "positive_call_count": 110,
+        "positive_rate": 0.3179190751445087,
+        "source": {
+          "query_id": "3_5_1",
+          "row_index": 4
+        }
+      },
+      {
+        "range_name": "18:00-20:00",
+        "call_count": 74,
+        "high_intent_call_count": 4,
+        "high_intent_rate": 0.05405405405405406,
+        "medium_intent_call_count": 20,
+        "medium_intent_rate": 0.2702702702702703,
+        "positive_call_count": 24,
+        "positive_rate": 0.32432432432432434,
+        "source": {
+          "query_id": "3_5_1",
+          "row_index": 5
+        }
+      },
+      {
+        "range_name": "20:00-08:00",
+        "call_count": 37,
+        "high_intent_call_count": 0,
+        "high_intent_rate": 0.0,
+        "medium_intent_call_count": 6,
+        "medium_intent_rate": 0.16216216216216217,
+        "positive_call_count": 6,
+        "positive_rate": 0.16216216216216217,
+        "source": {
+          "query_id": "3_5_1",
+          "row_index": 6
+        }
+      }
+    ]
+  },
+  "interpretation_rules": [
+    "时段与意向率只能解释为关联，不能解释为因果。"
+  ]
+}

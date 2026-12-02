@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "chapter": "05",
+  "data_revision": "2ac641ed4a3f8e0314395bfecb56fafd6f5432988f2a2eaf4b82597feecbd895",
+  "status": "empty",
+  "insert_after": "## 核心判断",
+  "chart_spec": {
+    "id": "chapter05_keyword_intent",
+    "purpose": "观察高频热词与客户意向率的关系",
+    "type": "horizontal-bar",
+    "dataset_id": "keyword_intent",
+    "category": "word",
+    "category_label": "高频热词",
+    "series": [
+      {
+        "field": "positive_rate",
+        "label": "综合正推率"
+      }
+    ]
+  },
+  "dataset": {
+    "source_queries": [
+      "4_4_1"
+    ],
+    "category_field": "word",
+    "entity": "call",
+    "rows": []
+  },
+  "interpretation_rules": [
+    "热词与意向率只能解释为关联，不得声称热词带来意向。"
+  ]
+}

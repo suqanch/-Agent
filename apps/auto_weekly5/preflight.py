@@ -5,6 +5,7 @@ import asyncio
 import hashlib
 import json
 import re
+import shutil
 import time
 from dataclasses import replace
 from datetime import datetime
@@ -41,6 +42,28 @@ NO_ARGS_TOOL = {
         },
     },
 }
+
+
+def probe_html_runtime(settings):
+    """V3启动前检查两个Skill和离线JS运行时。"""
+    checks = {
+        "report_skill": (
+            settings.report_skill_path / "scripts/html_pipeline.py"
+        ).is_file(),
+        "html_skill": (settings.html_skill_path / "scripts/main.ts").is_file(),
+        "html_dependencies": (
+            settings.html_skill_path / "scripts/node_modules/baoyu-md"
+        ).is_dir(),
+        "javascript_runtime": bool(shutil.which("bun") or shutil.which("node")),
+        "local_chart_library": (
+            settings.report_skill_path / "assets/vendor/chart-4.4.1.umd.min.js"
+        ).is_file(),
+    }
+    return {
+        "status": "passed" if all(checks.values()) else "failed",
+        "coverage": "local_html_runtime",
+        "checks": checks,
+    }
 
 
 def atomic_json(path, value):
@@ -109,7 +132,8 @@ def check_completion(response, *, allow_tools=False):
 
 
 async def probe_role(settings, role):
-    model = build_model(settings, role)
+    profile = {"leader": settings.leader, "worker": settings.worker}[role]
+    model = build_model(settings, profile, purpose="reasoning")
     model.max_retries = 0
     model.client.max_retries = 0
     client = model.client._client
@@ -133,13 +157,11 @@ async def probe_role(settings, role):
     client.event_hooks["response"].append(on_response)
     timeout = settings.client["timeout"]
     call = None
-    # 官方 Agent 使用自己的 model 压缩，两个工作模型都需支持结构化摘要。
     phases = (
         "chat",
         "tool_call",
         "tool_result",
         "configured_stream",
-        "structured_summary",
         "empty_tool_result",
     )
     model.stream = False
@@ -150,22 +172,7 @@ async def probe_role(settings, role):
             started = time.monotonic()
             try:
                 async with asyncio.timeout(timeout):
-                    if phase == "structured_summary":
-                        response = await model.generate_structured_output(
-                            [
-                                UserMsg(
-                                    "user",
-                                    "周报第二章已保存，第五章尚未完成，请生成上下文摘要。",
-                                )
-                            ],
-                            settings.context_config.summary_schema,
-                        )
-                        settings.context_config.summary_template.format(
-                            **response.content
-                        )
-                        if response.finished_reason != "completed":
-                            raise RuntimeError("结构化摘要未完成")
-                    elif phase == "empty_tool_result":
+                    if phase == "empty_tool_result":
                         # 重现无参工具返回空 arguments 后的下一轮请求。
                         # 使用正式 model/formatter 发送，不能直接用 SDK 绕过修正。
                         history = Msg(
@@ -288,6 +295,67 @@ async def probe_role(settings, role):
     return result
 
 
+async def probe_compression(settings):
+    """只检查实际共享的Leader档位结构化摘要协议。"""
+    model = build_model(settings, settings.leader, purpose="compression")
+    model.max_retries = 0
+    model.client.max_retries = 0
+    client = model.client._client
+    check = {"phase": "structured_summary", "requests": []}
+    result = {
+        "role": "compression",
+        "model": model.model,
+        "used_by": ["Leader", "DataWorker", "ConversationWorker", "Writer"],
+        "checks": [check],
+        "coverage": "protocol_only",
+    }
+
+    async def on_request(request):
+        check["requests"].append(request_summary(request))
+
+    async def on_response(response):
+        if check["requests"]:
+            check["requests"][-1]["http_status"] = response.status_code
+
+    client.event_hooks["request"].append(on_request)
+    client.event_hooks["response"].append(on_response)
+    started = time.monotonic()
+    try:
+        try:
+            async with asyncio.timeout(settings.client["timeout"]):
+                response = await model.generate_structured_output(
+                    [
+                        UserMsg(
+                            "user",
+                            "周报第二章已保存，第五章尚未完成，请生成上下文摘要。",
+                        )
+                    ],
+                    settings.context_config.summary_schema,
+                )
+                settings.context_config.summary_template.format(**response.content)
+                if response.finished_reason != "completed":
+                    raise RuntimeError("结构化摘要未完成")
+            check["status"] = "passed"
+        except Exception as exc:  # noqa: BLE001 - 输出脱敏诊断
+            check.update(
+                status="failed",
+                error=safe_error(exc, settings.values["OPENAI_API_KEY"]),
+            )
+        finally:
+            check["elapsed_seconds"] = round(time.monotonic() - started, 3)
+            print(
+                "compression/structured_summary: "
+                f"{check['status']} ({check['elapsed_seconds']}s)",
+                flush=True,
+            )
+        result["status"] = check["status"]
+    finally:
+        client.event_hooks["request"].remove(on_request)
+        client.event_hooks["response"].remove(on_response)
+        await model.client.close()
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--env-file", type=Path, default=ROOT / ".env")
@@ -301,10 +369,13 @@ def main(argv=None):
     )
 
     async def run():
-        results = {}
+        results = {"html_runtime": probe_html_runtime(settings)}
+        atomic_json(directory / "model_preflight.json", results)
         for role in ("leader", "worker") if args.role == "all" else (args.role,):
             results[role] = await probe_role(settings, role)
             atomic_json(directory / "model_preflight.json", results)
+        results["compression"] = await probe_compression(settings)
+        atomic_json(directory / "model_preflight.json", results)
         return results
 
     result = asyncio.run(run())

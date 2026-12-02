@@ -14,9 +14,9 @@ from apps.auto_weekly5.preparation import (
 )
 
 SCOPE = {
-    "AUTO_WEEKLY2_ACCOUNT_ID": "account",
-    "AUTO_WEEKLY2_START_DATE": "2026-11-02",
-    "AUTO_WEEKLY2_END_DATE": "2026-11-09",
+    "AUTO_WEEKLY3_ACCOUNT_ID": "account",
+    "AUTO_WEEKLY3_START_DATE": "2026-11-02",
+    "AUTO_WEEKLY3_END_DATE": "2026-11-09",
 }
 
 
@@ -53,6 +53,74 @@ class PreparationTests(unittest.TestCase):
             (report / "prepared" / folder / "索引.json").write_text(
                 json.dumps(entries, ensure_ascii=False)
             )
+        datasets = {
+            "call_direction": {
+                "source_queries": ["2_2_1"],
+                "category_field": "direction",
+                "entity": "call",
+                "rows": [{"direction": "呼出", "call_count": 8}],
+            },
+            "tag_coverage": {
+                "source_queries": ["4_3_1"],
+                "category_field": "tag_name",
+                "entity": "call",
+                "rows": [{"tag_name": "用户购买意向", "call_count": 6}],
+            },
+            "customer_intent": {
+                "source_queries": ["3_1_1"],
+                "category_field": "intent_label",
+                "entity": "customer",
+                "rows": [{"intent_label": "高意向", "cnt": 2}],
+            },
+            "wechat_intent": {
+                "source_queries": ["3_2_1", "3_3_1"],
+                "category_field": "intent_label",
+                "entity": "customer",
+                "rows": [{"intent_label": "高意向", "cnt": 1}],
+            },
+            "time_intent": {
+                "source_queries": ["3_5_1"],
+                "category_field": "range_name",
+                "entity": "call",
+                "rows": [{"range_name": "09:00-11:00", "positive_rate": 0.5}],
+            },
+            "call_funnel": {
+                "source_queries": ["2_1_1", "2_2_1", "business_pool"],
+                "category_field": "stage",
+                "entity": "call",
+                "monotonic": True,
+                "rows": [{"stage": "总通话", "call_count": 10}],
+            },
+            "duration_intent": {
+                "source_queries": ["3_4_1"],
+                "category_field": "range_name",
+                "entity": "call",
+                "rows": [{"range_name": "30-60秒", "positive_rate": 0.4}],
+            },
+            "keyword_intent": {
+                "source_queries": ["4_4_1"],
+                "category_field": "word",
+                "entity": "call",
+                "rows": [],
+            },
+            "touch_intent": {
+                "source_queries": ["3_6_1"],
+                "category_field": "range_name",
+                "entity": "customer",
+                "rows": [{"range_name": "1次", "positive_rate": 0.3}],
+            },
+        }
+        (report / "chart_data").mkdir()
+        (report / "chart_data/datasets.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "data_revision": "revision-1",
+                    "datasets": datasets,
+                },
+                ensure_ascii=False,
+            )
+        )
         return report
 
     def test_accepts_complete_prepared_handoff(self):
@@ -62,6 +130,41 @@ class PreparationTests(unittest.TestCase):
             self.assertEqual(manifest["status"], "prepared")
             self.assertEqual((len(index03), len(index05)), (5, 5))
 
+    def test_writes_one_bounded_json_file_per_assigned_chart(self):
+        with tempfile.TemporaryDirectory() as folder:
+            report = self.build_report(folder)
+            from apps.auto_weekly5.preparation import write_chapter_chart_inputs
+
+            paths = write_chapter_chart_inputs(report)
+            relative = [str(path.relative_to(report)) for path in paths]
+            self.assertEqual(
+                relative,
+                [
+                    "prepared/章节图表/01/call-direction.json",
+                    "prepared/章节图表/02/tag-coverage.json",
+                    "prepared/章节图表/03/customer-intent.json",
+                    "prepared/章节图表/03/wechat-intent.json",
+                    "prepared/章节图表/03/time-intent.json",
+                    "prepared/章节图表/04/call-funnel.json",
+                    "prepared/章节图表/05/duration-intent.json",
+                    "prepared/章节图表/05/keyword-intent.json",
+                    "prepared/章节图表/06/touch-intent.json",
+                ],
+            )
+            call_direction = json.loads(paths[0].read_text())
+            self.assertEqual(call_direction["chapter"], "01")
+            self.assertEqual(
+                call_direction["chart_spec"]["dataset_id"], "call_direction"
+            )
+            self.assertEqual(
+                call_direction["dataset"]["rows"],
+                [{"direction": "呼出", "call_count": 8}],
+            )
+            self.assertEqual(call_direction["status"], "available")
+            keyword = json.loads(paths[-2].read_text())
+            self.assertEqual(keyword["status"], "empty")
+            self.assertEqual(keyword["dataset"]["rows"], [])
+
     def test_rejects_missing_index_material_and_scope_drift(self):
         with tempfile.TemporaryDirectory() as folder:
             report = self.build_report(folder)
@@ -70,7 +173,7 @@ class PreparationTests(unittest.TestCase):
                 assert_prepared(report, SCOPE)
         with tempfile.TemporaryDirectory() as folder:
             report = self.build_report(folder)
-            changed = dict(SCOPE, AUTO_WEEKLY2_ACCOUNT_ID="other")
+            changed = dict(SCOPE, AUTO_WEEKLY3_ACCOUNT_ID="other")
             with self.assertRaises(PreparationError):
                 assert_prepared(report, changed)
 

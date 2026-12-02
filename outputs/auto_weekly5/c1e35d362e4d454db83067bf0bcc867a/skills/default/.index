@@ -1,0 +1,13 @@
+{
+  "skills_dir_mtime": 1795571341.238303,
+  "skills": {
+    "auto-weekly-report-v3-online": {
+      "hash": "adfd5c3718196beed2a5ab7c7d02dcc885ada03acad2a9511d661b1bd4a0a91f",
+      "skill_name": "auto-weekly-report-v3-online"
+    },
+    "baoyu-markdown-to-html": {
+      "hash": "b0493c0e2d9cf71a8195653f13da711c5b4c2c4cdb0ee48053cbcaeddcb6bcba",
+      "skill_name": "baoyu-markdown-to-html"
+    }
+  }
+}

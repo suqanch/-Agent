@@ -1,36 +1,59 @@
 ---
-name: auto-weekly-report-v2-online
-description: 使用SQL聚合统计和限量ASR案例，先完成全部取数，再生成六章中文营销周报、Markdown和离线HTML。
+name: auto-weekly-report-v3-online
+description: 通过只读 MySQL 数据生成六章汽车行业营销周报，并在每章 Markdown 完成后生成可独立调试的交互式 HTML。适用于 V3 周报的取数、分析、章节写作、局部重建和最终发布。
 ---
 
-# 企业通话周报 online
+# 汽车行业营销周报 V3 Online
 
-先读[取数格式](references/取数格式.md)和[查询语义](SQL_REFERENCE.md)。脚本仅使用Python标准库，不访问网络，无需.env或数据库密码。
+沿用既有取数、预处理和六章分析边界，但不再使用固定报告渲染器。每个章节先写 Markdown，立即调用同级 `baoyu-markdown-to-html` Skill 生成独立 HTML；六章完整后使用同一构建链输出总报告。
 
-1. 运行任何命令前修改本Skill的config.py，确认账号、开始日期（含）、结束日期（不含）及每标签抽样量。init后参数以运行目录manifest为准；改范围必须新建运行目录。
-2. 执行`python scripts/workflow.py init`，记下运行目录R。用宿主数据库工具执行R/queries中的SQL，每个查询结果完整保存到R/raw/<查询名>/part-0001.jsonl；空结果也保存空文件。
-3. 第一轮取数完成后执行`python scripts/workflow.py expand-queries --run-dir R`，执行新增加的标签统计和坐席查询。全部清单查询（含限量案例）都取完才进入下一步；取数期间不分析、不写章节。
-4. 读[prepare流程](references/prepare流程.md)，执行`python scripts/workflow.py prepare --run-dir R`。缺文件或无法解析时修正后重试，禁止补造结果。
-5. 先读[分析流程](references/分析流程.md)，逐维度统计检查、原文核验并保存analysis_notes，再按[写作顺序](references/写作顺序.md)及prompts各章说明逐专题保存分析和正文：02→03专题与汇总→04→05专题与汇总→01→06。先读HTML展示规范、[图表变量与交接](references/图表数据与变量.md)及output-example视觉参考；不复用示例数字结论。每个专题保存chart_candidates；每章汇总用chart-config生成charts/NN.json，在Markdown相关位置插入命令给出的图表标记。06生成空图配置。
-6. 执行`python scripts/workflow.py render --run-dir R`，检查桌面和窄屏，返回report.md、report.html及具体缺口。检查manifest中的report_status与chart_status、chart_diagnostics.json；缺章或图表缺口须分别交代。
+## 必须保持的边界
 
-## 数值处理与取数重试
+- 数据库仅由 `collect` 阶段通过只读连接访问；写作阶段不重新查库。
+- `prepare` 仅产生分析输入；`charts` 仅产生 `chart_data/datasets.json`，不输出 HTML。
+- 模型在章节 Markdown 中不得写 `<script>`、`<style>`、事件属性或图表数值。图表只能用 `chart-data` 引用已有数据集。
+- 图表类型由分析目的和数据分布决定，不按章节硬编码。
+- 缺失数值保持缺失，不按 0 补齐。构建失败时不覆盖上一份成功 HTML。
 
-`runtime/resources/data_policy.json` 集中保存逐查询数值字段映射及取数重试设置，独立于范围配置 `config.py`。prepare 按映射转换统计数字字符串，正文与图表共用转换结果；计数为非负整数，时长和均值允许非负小数。缺失不补零，非法值报出查询、行号和字段；原始 JSONL、标签、编号及 ASR 不改写。
+## 执行流程
 
-宿主应加载本 Skill 的 `scripts/data_policy.py`，调用异步 `export(query, execute, emit)`：`execute("export", query=query)` 为宿主现有 SQL 导出方法，`emit(event)` 为宿主脱敏日志回调。脚本不连接数据库、不读取凭据。app5 新会话已接入两轮 SQL 导出；其他宿主仅阅读本文不会自动获得重试功能，须实现同样的回调接入。
+将本 `SKILL.md` 所在目录解析为 `<skill-dir>`，将当前报告目录解析为
+`<run-dir>`。所有命令都通过唯一入口
+`python "<skill-dir>/scripts/workflow.py" <action>` 执行，不依赖当前工作目录。
 
-默认每个查询首次执行外最多重试 3 次，固定等待 5 秒；修改 JSON 中 `retry.max_retries`、`retry.delay_seconds` 可调整，次数 0 表示禁用重试。只重试明确的断连、网络不可达及超时；鉴权、权限、SQL、配置、文件、数值格式及无法区分原因的 SSH 启动错误立即停止。每次重试重新调用宿主导出，宿主须重新连接并从头写临时文件，成功后原子替换，完整结果可复用。取消立即传播，prepare 本身不自动重试。日志记录次数、等待、错误及成功/复用状态，宿主须过滤凭据。
+`build-chapter`、`build-report` 和 `validate-report` 是 `workflow.py` 的
+action，不是 shell 脚本名。本 Skill 不提供也不使用
+`build-chapter.sh`、`build-report.sh` 或 `validate-report.sh`；不得搜索、
+猜测或创建这些文件。任务已给出具体命令时必须原样执行。
 
-写作采用分组概要：03/05每个专题保存一份约800—1200中文字符的结论JSON，不逐通展开；章节汇总只用精简概要和必要统计。01/06优先使用本次会话记忆，不强制重读前章，缺少数字或引用时仅定点核对。具体字段及迭代上限收尾见00-通用规则和对应章节提示词。
+HTML 转换使用同级 `baoyu-markdown-to-html` Skill，但由
+`scripts/workflow.py` 内部调用。章节作者不直接运行 baoyu 脚本：
+`workflow.py` 还负责解析 `chart-data`、注入本地图表数据、套用 V3 模板、
+内联离线资产并原子替换产物；直接调用 baoyu 会绕过这些步骤。
+HTML Skill 默认位于 `<skill-dir>/../baoyu-markdown-to-html`，也可用
+`BAOYU_MARKDOWN_TO_HTML_DIR` 显式指定。
 
-## Online 数据契约
+1. `python "<skill-dir>/scripts/workflow.py" init`
+2. `python "<skill-dir>/scripts/workflow.py" collect --run-dir "<run-dir>"`
+3. `python "<skill-dir>/scripts/workflow.py" prepare --run-dir "<run-dir>"`
+4. `python "<skill-dir>/scripts/workflow.py" charts --run-dir "<run-dir>"`
+5. 按 `references/写作顺序.md` 和各章 prompt 写入 `chapters/NN.md`。每章写完立即执行：
 
-只使用本次SQL结果。全量大盘不筛分类或时长；业务池为duration>10且call_category NOT IN ('internal','invalid')，NULL分类不纳入。恰好10秒不计有效。漏斗总通话→应答→业务池，不用时长推断成交或深入交流。
-统计查询语义见根目录SQL_REFERENCE.md。客户意向为独立客户口径，手册SQL缺评分可能归LOW；4/8统计分界和案例5分界不能混用。标签统计按4.2保留SQL括号归并，计数按独立通话，覆盖不得用值计数相加替代；未知标签待归类。平均时长=total_seconds/analyze_call_count，展示分母。缺失不补零，零分母不计算比例。
-prepared/统计.json的aggregate_results包含加微、交叉、触达频次、热词等聚合结果，结合SQL_REFERENCE逐query理解；加微仅是标签记录，不证明成功添加，差额不用于推断D级客户原因。
-全部计划查询完成后才能prepare；全部取数和prepare完成后才分析。案例限量，保留完整ASR及引用，不外推总体。配置、SQL结果文件齐全不证明同一数据库快照，保留取数时间差异。
+   `python "<skill-dir>/scripts/workflow.py" build-chapter --run-dir "<run-dir>" --chapter chapters/NN.md`
 
-## 离线图表
+6. 六章通过后执行：
 
-prepare生成图表数据集和章节目录，不新增SQL或全量语义预处理。chart-data按数据集/标签定点读取，chart-config复制程序字段绑定；模型选择图与位置，不抄写数字。HTML内联Chart.js4.4.1及其许可证，打开报告无需网络；Python仍只依赖标准库。逐图分类轴、数值、分子分母及口径见references/图表数据与变量.md。
+   `python "<skill-dir>/scripts/workflow.py" build-report --run-dir "<run-dir>"`
+
+7. 发布前执行：
+
+   `python "<skill-dir>/scripts/workflow.py" validate-report --run-dir "<run-dir>"`
+
+## 按需读取
+
+- 写作任意章节前读 `prompts/00-通用规则.md`、对应章节 prompt 和 `references/markdown-contract.md`。
+- 选择图表时读 `references/chart-design-guide.md`；只有存在合适数据集时才添加图表。
+- 调整视觉时读 `references/report-design-guide.md`；调整交互时读 `references/interaction-guide.md`。
+- 查看数据字段时读 `references/prepared字段说明.md` 和 `references/图表数据说明.md`。
+
+HTML 视觉必须修改 `assets/` 的受控模板、CSS 或 JavaScript，不在章节正文中编写页面代码。
