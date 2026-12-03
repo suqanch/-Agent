@@ -1,59 +1,142 @@
 ---
 name: auto-weekly-report-v3-online
-description: 通过只读 MySQL 数据生成六章汽车行业营销周报，并在每章 Markdown 完成后生成可独立调试的交互式 HTML。适用于 V3 周报的取数、分析、章节写作、局部重建和最终发布。
+description: 基于企业通话统计、业务标签及真实对话生成六章汽车行业营销周报，通过结构化数据分析、用户洞察、话术分析和经营决策，输出包含交互式图表的HTML报告。
 ---
 
-# 汽车行业营销周报 V3 Online
+# 汽车行业营销周报
 
-沿用既有取数、预处理和六章分析边界，但不再使用固定报告渲染器。每个章节先写 Markdown，立即调用同级 `baoyu-markdown-to-html` Skill 生成独立 HTML；六章完整后使用同一构建链输出总报告。
+## 1. 任务目标
 
-## 必须保持的边界
+根据指定企业、统计周期及业务数据，分析本期经营表现、客户需求、沟通过程及话术质量，形成具有证据支持的经营判断与行动建议。
 
-- 数据库仅由 `collect` 阶段通过只读连接访问；写作阶段不重新查库。
-- `prepare` 仅产生分析输入；`charts` 仅产生 `chart_data/datasets.json`，不输出 HTML。
-- 模型在章节 Markdown 中不得写 `<script>`、`<style>`、事件属性或图表数值。图表只能用 `chart-data` 引用已有数据集。
-- 图表类型由分析目的和数据分布决定，不按章节硬编码。
-- 缺失数值保持缺失，不按 0 补齐。构建失败时不覆盖上一份成功 HTML。
+报告包含六个章节：
 
-## 执行流程
+| 章节 | 分析内容 |
+|---|---|
+| 01 经营总览 | 综合经营判断、风险与机会 |
+| 02 标签统计分析 | 标签分布、客户特征及业务关联 |
+| 03 用户洞察 | 客户需求、决策条件及行动意愿 |
+| 04 通话转化漏斗 | 通话触达、沟通结构及阶段损耗 |
+| 05 话术质量 | 沟通行为、回应策略及改进方法 |
+| 06 决策建议 | 行动优先级、执行方案及复盘指标 |
 
-将本 `SKILL.md` 所在目录解析为 `<skill-dir>`，将当前报告目录解析为
-`<run-dir>`。所有命令都通过唯一入口
-`python "<skill-dir>/scripts/workflow.py" <action>` 执行，不依赖当前工作目录。
+## 2. 执行流程
 
-`build-chapter`、`build-report` 和 `validate-report` 是 `workflow.py` 的
-action，不是 shell 脚本名。本 Skill 不提供也不使用
-`build-chapter.sh`、`build-report.sh` 或 `validate-report.sh`；不得搜索、
-猜测或创建这些文件。任务已给出具体命令时必须原样执行。
+将本SKILL.md所在目录作为`<skill-dir>`，当前报告运行目录作为`<run-dir>`。
 
-HTML 转换使用同级 `baoyu-markdown-to-html` Skill，但由
-`scripts/workflow.py` 内部调用。章节作者不直接运行 baoyu 脚本：
-`workflow.py` 还负责解析 `chart-data`、注入本地图表数据、套用 V3 模板、
-内联离线资产并原子替换产物；直接调用 baoyu 会绕过这些步骤。
-HTML Skill 默认位于 `<skill-dir>/../baoyu-markdown-to-html`，也可用
-`BAOYU_MARKDOWN_TO_HTML_DIR` 显式指定。
+### 2.1 数据准备
+
+通过`scripts/workflow.py`完成运行初始化、业务取数、图表数据生成及分析材料预处理。
+
+依次执行：
 
 1. `python "<skill-dir>/scripts/workflow.py" init`
 2. `python "<skill-dir>/scripts/workflow.py" collect --run-dir "<run-dir>"`
-3. `python "<skill-dir>/scripts/workflow.py" prepare --run-dir "<run-dir>"`
-4. `python "<skill-dir>/scripts/workflow.py" charts --run-dir "<run-dir>"`
-5. 按 `references/写作顺序.md` 和各章 prompt 写入 `chapters/NN.md`。每章写完立即执行：
+3. `python "<skill-dir>/scripts/workflow.py" charts --run-dir "<run-dir>"`
+4. `python "<skill-dir>/scripts/workflow.py" prepare --run-dir "<run-dir>"`
 
-   `python "<skill-dir>/scripts/workflow.py" build-chapter --run-dir "<run-dir>" --chapter chapters/NN.md`
+如果当前运行已经完成数据准备，直接使用已有prepared材料，不重复取数。
 
-6. 六章通过后执行：
+确认数据准备成功后进入分析阶段。
 
-   `python "<skill-dir>/scripts/workflow.py" build-report --run-dir "<run-dir>"`
+### 2.2 章节分析与写作
 
-7. 发布前执行：
+按照以下顺序执行：
 
-   `python "<skill-dir>/scripts/workflow.py" validate-report --run-dir "<run-dir>"`
+02 → 03专题分析 → 03章节汇总 → 04 → 05专题分析 → 05章节汇总 → 01 → 06
 
-## 按需读取
+其中：
 
-- 写作任意章节前读 `prompts/00-通用规则.md`、对应章节 prompt 和 `references/markdown-contract.md`。
-- 选择图表时读 `references/chart-design-guide.md`；只有存在合适数据集时才添加图表。
-- 调整视觉时读 `references/report-design-guide.md`；调整交互时读 `references/interaction-guide.md`。
-- 查看数据字段时读 `references/prepared字段说明.md` 和 `references/图表数据说明.md`。
+- 02、04根据结构化数据直接完成章节分析。
+- 03、05分别完成五个专题分析，再综合专题结果生成完整章节。
+- 01综合02—05的已完成分析结果。
+- 06综合01—05的经营发现，形成行动建议。
 
-HTML 视觉必须修改 `assets/` 的受控模板、CSS 或 JavaScript，不在章节正文中编写页面代码。
+03和05内部的专题任务相互独立，可根据运行环境顺序或并发执行。
+
+最终报告按照01—06的顺序展示。
+
+### 2.3 章节构建
+
+每章Markdown保存至`chapters/NN.md`后，执行：
+
+`python "<skill-dir>/scripts/workflow.py" build-chapter --run-dir "<run-dir>" --chapter chapters/NN.md`
+
+章节HTML输出至`html/chapters/NN.html`。
+
+章节Markdown和HTML成功生成后，该章节任务完成。
+
+### 2.4 报告构建
+
+全部章节完成后依次执行：
+
+`python "<skill-dir>/scripts/workflow.py" build-report --run-dir "<run-dir>"`
+
+`python "<skill-dir>/scripts/workflow.py" validate-report --run-dir "<run-dir>"`
+
+最终输出完整报告及验证结果。
+
+## 3. Prompt使用方式
+
+所有分析任务遵循`prompts/00-通用规则.md`，并根据当前任务读取对应Prompt。
+
+| 任务 | Prompt |
+|---|---|
+| 经营总览 | 01-经营总览.md |
+| 标签统计分析 | 02-标签统计分析.md |
+| 用户洞察专题分析 | 03-用户洞察-专题分析.md |
+| 用户洞察章节汇总 | 03-用户洞察-章节汇总.md |
+| 通话转化漏斗 | 04-通话转化漏斗.md |
+| 话术质量专题分析 | 05-话术质量-专题分析.md |
+| 话术质量章节汇总 | 05-话术质量-章节汇总.md |
+| 决策建议 | 06-决策建议.md |
+
+根据当前任务加载必要的Prompt和分析材料，不重复读取其他任务的提示词及原始数据。
+
+## 4. 数据与证据
+
+使用当前运行的prepared材料及已完成分析结果开展分析。
+
+数据字段、统计范围、单位、图表含义及相关限制以数据文件自身提供的说明为准。
+
+区分接口统计、SQL统计、抽样对话及已有AI分析的证据性质，不混用不同统计口径。
+
+数据库查询仅由取数阶段负责，分析阶段不重新查询数据库，不读取无关原始数据。
+
+## 5. 输出规范
+
+### 5.1 分析产物
+
+专题分析结果以JSON保存至`analysis/03/`或`analysis/05/`，具体结构遵循对应专题Prompt。
+
+章节正文使用中文Markdown，支持标题、段落、列表、引用、表格和普通链接。
+
+章节文件固定为`chapters/01.md`至`chapters/06.md`。
+
+### 5.2 图表
+
+使用当前章节已有的图表数据辅助分析。
+
+图表服务于经营发现，正文负责解释关键数据及其业务含义，不重复罗列完整图表数值。
+
+Markdown中的`chart-data`引用已有数据集，不重新生成或复制图表数值。
+
+图表描述包含唯一ID、分析目的、数据集ID及对应字段；字段绑定必须来自实际提供的数据。
+
+完整图表数值由构建程序读取`chart_data/datasets.json`。
+
+### 5.3 HTML构建
+
+模型负责分析及Markdown写作，不直接编写HTML页面、CSS、JavaScript或图表运行代码。
+
+HTML转换由`workflow.py`统一调用`baoyu-markdown-to-html`，并完成图表绑定、页面封装和离线资产注入。
+
+报告布局、图表样式及交互方式由`assets/`及构建程序负责。
+
+## 6. 完成条件
+
+- 分析结论能够回溯至本期数据或案例证据。
+- 专题分析及章节正文符合对应输出要求。
+- 图表与正文使用一致的数据来源。
+- 所有章节HTML成功构建并可独立查看。
+- 完整报告通过构建及验证流程。
